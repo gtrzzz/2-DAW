@@ -1,0 +1,95 @@
+/* ==========================================================================
+   carrito-envio.css - Estilos de las paginas carrito.html y envio.html
+   Hecho por: Ivan Gutierrez
+   Solo se carga en mis dos paginas, asi no cambia nada del catalogo ni de la
+   factura (las hace Juan Manuel Olmo). Va despues de estilos.css.
+   ========================================================================== */
+
+/* ---------- Copiado de features.css (ejemplo Features) ---------- */
+
+/* Cuadrado de color donde va el icono de cada columna */
+.feature-icon {
+  width: 4rem; /* ancho del cuadrado. rem = relativo al tamaño de letra de la pagina */
+  height: 4rem; /* alto. Para hacerlo mas grande subir los dos (por ejemplo 5rem) */
+  border-radius: 0.75rem; /* esquinas redondeadas. 50% lo haria un circulo */
+}
+
+/* ---------- Copiado de list-groups.css (ejemplo List groups) ---------- */
+
+/* Cada opcion del metodo de envio */
+.list-group-radio .list-group-item {
+  cursor: pointer; /* sale la manita al pasar el raton */
+  border-radius: 0.5rem; /* esquinas redondeadas */
+}
+
+/* El circulito del radio va por encima de la caja */
+.list-group-radio .form-check-input {
+  z-index: 2; /* z-index: lo que tiene mas numero se pone delante */
+  margin-top: -0.5em;
+}
+
+/* :hover = raton encima. :focus = seleccionado con el teclado */
+.list-group-radio .list-group-item:hover,
+.list-group-radio .list-group-item:focus {
+  background-color: var(--bs-secondary-bg); /* gris claro de Bootstrap */
+}
+
+/* Selector hermano adyacente (+): la caja que va justo despues del radio marcado (:checked) */
+.list-group-radio .form-check-input:checked + .list-group-item {
+  border-color: var(--color-marca); /* --color-marca esta definida en estilos.css (morado) */
+  box-shadow: 0 0 0 2px var(--color-marca); /* sombra sin desenfoque = parece un borde mas gordo */
+}
+
+/* ---------- Mis estilos ---------- */
+
+/* Migas de pan: cambiamos la barra "/" por una flecha */
+.breadcrumb-pasos {
+  --bs-breadcrumb-divider: "→"; /* variable de Bootstrap para el separador */
+  font-weight: 500;
+}
+
+/* Paso actual en negrita y morado */
+.breadcrumb-pasos .active {
+  color: var(--color-marca);
+  font-weight: bold;
+}
+
+/* Caja de aviso del envio gratis (jumbotron): borde izquierdo de color y degradado de fondo */
+.aviso-envio {
+  border-left: 6px solid var(--color-acento) !important; /* !important para ganar a la clase border de Bootstrap */
+  background-image: linear-gradient(90deg, var(--color-marca-claro), transparent);
+}
+
+/* En envio.html, debajo del resumen del carrito va la grafica. En estilos.css el resumen
+   es "sticky" (se queda fijo al bajar) y taparia la grafica, asi que aqui lo dejamos normal */
+#pagina-envio .resumen-carrito {
+  position: static; /* static = se mueve con la pagina como cualquier elemento */
+}
+
+/* Lienzo de la grafica: no mas alto de 300px */
+.grafica-carrito {
+  max-height: 300px;
+}
+
+/* Iconos de "Por que comprar": crecen un poco al pasar el raton por la columna */
+.feature .feature-icon {
+  transition: transform 0.2s; /* la animacion dura 0.2 segundos */
+}
+
+.feature:hover .feature-icon {
+  transform: scale(1.1); /* scale(1.1) = 10% mas grande */
+}
+
+/* Bloque "Basada en estos ejemplos" del pie */
+.basado-en {
+  max-width: 720px; /* no se hace mas ancho de 720px */
+}
+
+.basado-en ul {
+  list-style-type: square; /* viñetas cuadradas. Otros: disc (circulo), decimal (numeros), none */
+  padding-left: 1.25rem;
+}
+
+.basado-en a {
+  font-weight: 600;
+}

@@ -5,16 +5,17 @@
   Página: envio.html -> detalles de envío y pago
   Plantilla de partida: ejemplo "Checkout" de Bootstrap 5.3
   Autores: Iván Gutiérrez y Juan Manuel Olmo
+  Esta página la ha hecho: Iván Gutiérrez
 -->
 <html lang="es" data-bs-theme="auto">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="TiendaSur: envio.html -> detalles de envío y pago" />
     <meta
-      name="author"
-      content="Iván Gutiérrez y Juan Manuel Olmo"
+      name="description"
+      content="TiendaSur: envio.html -> detalles de envío y pago"
     />
+    <meta name="author" content="Iván Gutiérrez y Juan Manuel Olmo" />
     <meta name="generator" content="Astro v5.18.2" />
     <title>Envío · TiendaSur</title>
     <!-- Bootstrap y el script del modo claro/oscuro, copiados en la carpeta assets -->
@@ -99,8 +100,11 @@
     </style>
     <!-- Hoja de estilos propia: va la última para poder sobrescribir a Bootstrap -->
     <link href="css/estilos.css" rel="stylesheet" />
+    <!-- Estilos solo de carrito y envio (los mios). Van despues para poder cambiar lo anterior -->
+    <link href="css/carrito-envio.css" rel="stylesheet" />
   </head>
-  <body class="bg-body-tertiary">
+  <!-- bg-body-tertiary: fondo gris claro de toda la pagina (plantilla Checkout) -->
+  <body id="pagina-envio" class="bg-body-tertiary">
     <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
       <symbol id="check2" viewBox="0 0 16 16">
         <path
@@ -108,6 +112,7 @@
         ></path>
       </symbol>
       <symbol id="circle-half" viewBox="0 0 16 16">
+        <!-- los path son los que definen la forma del símbolo así que por eso se ve así-->
         <path
           d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"
         ></path>
@@ -196,20 +201,39 @@
         </li>
       </ul>
     </div>
+    <!-- container: caja centrada con margenes a los lados (en checkout.css se limita a 960px de ancho) -->
     <div class="container">
       <main>
-        <!-- ===== CABECERA (plantilla Checkout) con migas de pan para volver atrás ===== -->
+        <!-- ===================== CABECERA (plantilla Checkout) ===================== -->
+        <!-- py-5: mucho espacio arriba y abajo. text-center: texto centrado -->
         <div class="py-5 text-center">
-          <svg class="bi d-block mx-auto mb-4 logo-tienda" width="72" height="57" aria-hidden="true">
+          <!-- Logo: en la plantilla era una imagen de Bootstrap, aqui un icono de "check" -->
+          <svg
+            class="bi d-block mx-auto mb-4 logo-tienda"
+            width="72"
+            height="57"
+            aria-hidden="true"
+          >
             <use href="#check2"></use>
           </svg>
           <h1 class="h2">Detalles de envío</h1>
+
+          <!-- ===================== MIGAS DE PAN (ejemplo Breadcrumbs) =====================
+               Indica en que paso de la compra estamos. d-flex justify-content-center: centradas -->
           <nav aria-label="breadcrumb" class="d-flex justify-content-center">
-            <ol class="breadcrumb">
-              <li class="breadcrumb-item"><a href="index.html">Catálogo</a></li>
-              <li class="breadcrumb-item"><a href="carrito.html">Carrito</a></li>
-              <li class="breadcrumb-item active" aria-current="page">Envío</li>
-              <li class="breadcrumb-item"><a href="factura.html">Factura</a></li>
+            <ol class="breadcrumb breadcrumb-pasos p-3 bg-body rounded-3">
+              <li class="breadcrumb-item">
+                <a href="index.html">1. Catálogo</a>
+              </li>
+              <li class="breadcrumb-item">
+                <a href="carrito.html">2. Carrito</a>
+              </li>
+              <li class="breadcrumb-item active" aria-current="page">
+                3. Envío
+              </li>
+              <li class="breadcrumb-item">
+                <a href="factura.html">4. Factura</a>
+              </li>
             </ol>
           </nav>
           <p class="lead">
@@ -217,13 +241,38 @@
             marcan en rojo si intentas continuar sin completarlos.
           </p>
         </div>
+
+        <!-- ===================== AVISO (ejemplo Jumbotrons) =====================
+             Caja grande de color para destacar un mensaje. p-4: relleno. rounded-3: esquinas redondeadas -->
+        <div class="p-4 mb-5 bg-body rounded-3 border aviso-envio">
+          <h2 class="h4 fw-bold">Envío gratis a partir de 50 €</h2>
+          <p class="mb-3">
+            Tu pedido llega en 24/48 horas con el envío express o en 3-5 días
+            gratis con el estándar.
+          </p>
+          <!-- data-bs-toggle="modal" + data-bs-target="#modalCondiciones": abre la ventana con las condiciones -->
+          <button
+            type="button"
+            class="btn btn-outline-primary"
+            data-bs-toggle="modal"
+            data-bs-target="#modalCondiciones"
+          >
+            Ver condiciones de envío
+          </button>
+        </div>
+
+        <!-- row g-5: fila con mucha separacion entre las dos columnas -->
         <div class="row g-5">
-          <!-- ===== RESUMEN DEL CARRITO (columna derecha de la plantilla Checkout) ===== -->
+          <!-- ===================== RESUMEN DEL CARRITO (columna derecha de la plantilla Checkout) =====================
+               col-md-5 col-lg-4: ocupa 5 de 12 columnas en tablet (41%) y 4 de 12 en pantalla grande (33%).
+               order-md-last: en tablet o mas se coloca a la derecha aunque en el codigo vaya primero -->
           <div class="col-md-5 col-lg-4 order-md-last">
             <h4 class="d-flex justify-content-between align-items-center mb-3">
               <span class="text-primary">Tu carrito</span>
+              <!-- Badge (ejemplo Badges): numero de unidades -->
               <span class="badge bg-primary rounded-pill">4</span>
             </h4>
+            <!-- list-group: lista con cajitas (plantilla Checkout). Para añadir otro articulo copiar un li -->
             <ul class="list-group mb-3 resumen-carrito">
               <li class="list-group-item d-flex justify-content-between lh-sm">
                 <div>
@@ -246,6 +295,7 @@
                 </div>
                 <span class="text-body-secondary">29,90 €</span>
               </li>
+              <!-- bg-body-tertiary: fondo gris claro. text-success: texto verde -->
               <li
                 class="list-group-item d-flex justify-content-between bg-body-tertiary"
               >
@@ -259,6 +309,7 @@
                 <span>Total (EUR)</span> <strong>104,83 €</strong>
               </li>
             </ul>
+            <!-- input-group: el cuadro de texto y el boton pegados -->
             <form class="card p-2">
               <div class="input-group">
                 <input
@@ -269,22 +320,41 @@
                 <button type="submit" class="btn btn-secondary">Aplicar</button>
               </div>
             </form>
+
+            <!-- ===================== GRAFICA (ejemplo Dashboard) =====================
+                 Grafica de "donut" con Chart.js: que parte del total es cada cosa. Datos en js/grafica-envio.js -->
+            <div class="card p-3 mt-3">
+              <h5 class="mb-3">Reparto del total</h5>
+              <canvas id="graficaEnvio" height="220"></canvas>
+            </div>
           </div>
-          <!-- ===== FORMULARIO (plantilla Checkout): la validación la hace checkout.js ===== -->
+
+          <!-- ===================== FORMULARIO (plantilla Checkout) =====================
+               col-md-7 col-lg-8: ocupa 7 de 12 columnas en tablet (58%) y 8 de 12 en grande (66%).
+               needs-validation + novalidate: la validacion la hace js/checkout.js (pone en rojo lo que falta).
+               action="factura.html": si todo esta bien, al enviar va a la factura -->
           <div class="col-md-7 col-lg-8">
             <h4 class="mb-3">Dirección de envío</h4>
-            <form class="needs-validation" action="factura.html" method="get" novalidate>
+            <form
+              class="needs-validation"
+              action="factura.html"
+              method="get"
+              novalidate
+            >
+              <!-- row g-3: fila con separacion pequeña entre campos -->
               <div class="row g-3">
+                <!-- col-sm-6: ocupa el 50% de la pantalla a partir de movil grande. Para que ocupe todo poner col-12 -->
                 <div class="col-sm-6">
                   <label for="nombre" class="form-label">Nombre</label>
+                  <!-- required: campo obligatorio -->
                   <input
                     type="text"
                     class="form-control"
                     id="nombre"
                     name="nombre"
-                    placeholder=""
                     required
                   />
+                  <!-- invalid-feedback: mensaje rojo que sale si el campo esta mal -->
                   <div class="invalid-feedback">El nombre es obligatorio.</div>
                 </div>
                 <div class="col-sm-6">
@@ -294,13 +364,15 @@
                     class="form-control"
                     id="apellidos"
                     name="apellidos"
-                    placeholder=""
                     required
                   />
-                  <div class="invalid-feedback">Los apellidos son obligatorios.</div>
+                  <div class="invalid-feedback">
+                    Los apellidos son obligatorios.
+                  </div>
                 </div>
                 <div class="col-sm-6">
                   <label for="email" class="form-label">Email</label>
+                  <!-- type="email": comprueba que tenga formato de correo -->
                   <input
                     type="email"
                     class="form-control"
@@ -321,8 +393,11 @@
                     placeholder="600 000 000"
                     required
                   />
-                  <div class="invalid-feedback">El teléfono es obligatorio.</div>
+                  <div class="invalid-feedback">
+                    El teléfono es obligatorio.
+                  </div>
                 </div>
+                <!-- col-12: ocupa el 100% del ancho -->
                 <div class="col-12">
                   <label for="direccion" class="form-label">Dirección</label>
                   <input
@@ -333,11 +408,15 @@
                     placeholder="Calle Sierpes, 12"
                     required
                   />
-                  <div class="invalid-feedback">La dirección es obligatoria.</div>
+                  <div class="invalid-feedback">
+                    La dirección es obligatoria.
+                  </div>
                 </div>
                 <div class="col-12">
-                  <label for="direccion2" class="form-label">Piso, puerta...
-                    <span class="text-body-secondary">(Opcional)</span></label>
+                  <label for="direccion2" class="form-label"
+                    >Piso, puerta...
+                    <span class="text-body-secondary">(Opcional)</span></label
+                  >
                   <input
                     type="text"
                     class="form-control"
@@ -346,8 +425,10 @@
                     placeholder="2º B"
                   />
                 </div>
+                <!-- col-md-5 + col-md-4 + col-md-3 = 12: los tres campos en la misma fila desde tablet -->
                 <div class="col-md-5">
                   <label for="pais" class="form-label">País</label>
+                  <!-- form-select: desplegable con estilo de Bootstrap -->
                   <select class="form-select" id="pais" name="pais" required>
                     <option value="">Elige...</option>
                     <option>España</option>
@@ -357,7 +438,12 @@
                 </div>
                 <div class="col-md-4">
                   <label for="provincia" class="form-label">Provincia</label>
-                  <select class="form-select" id="provincia" name="provincia" required>
+                  <select
+                    class="form-select"
+                    id="provincia"
+                    name="provincia"
+                    required
+                  >
                     <option value="">Elige...</option>
                     <option>Sevilla</option>
                     <option>Cádiz</option>
@@ -369,34 +455,86 @@
                 </div>
                 <div class="col-md-3">
                   <label for="cp" class="form-label">Código postal</label>
+                  <!-- pattern="[0-9]{5}": solo deja 5 numeros -->
                   <input
                     type="text"
                     class="form-control"
                     id="cp"
                     name="cp"
-                    placeholder=""
                     pattern="[0-9]{5}"
                     required
                   />
-                  <div class="invalid-feedback">Código postal obligatorio.</div>
+                  <div class="invalid-feedback">5 números.</div>
                 </div>
               </div>
+
               <hr class="my-4" />
+
+              <!-- ===================== METODO DE ENVIO (ejemplo List groups, "list-group-radio") =====================
+                   Cada opcion es una caja que se puede pulsar entera. La elegida se marca con borde de color.
+                   d-grid gap-2: una caja debajo de otra con separacion -->
               <h4 class="mb-3">Método de envío</h4>
-              <div class="my-3 metodo-envio">
-                <div class="form-check">
-                  <input id="estandar" name="envio" type="radio" class="form-check-input" required />
-                  <label class="form-check-label" for="estandar">Estándar (3-5 días) - gratis</label>
+              <div
+                class="list-group list-group-radio d-grid gap-2 border-0 mb-3 metodo-envio"
+              >
+                <div class="position-relative">
+                  <!-- name="envio": las tres opciones tienen el mismo name, asi solo se puede elegir una -->
+                  <input
+                    class="form-check-input position-absolute top-50 end-0 me-3 fs-5"
+                    type="radio"
+                    name="envio"
+                    id="estandar"
+                    value="estandar"
+                    required
+                  />
+                  <label class="list-group-item py-3 pe-5" for="estandar">
+                    <strong class="fw-semibold">Estándar · gratis</strong>
+                    <span class="d-block small opacity-75"
+                      >Entrega en 3-5 días laborables</span
+                    >
+                  </label>
                 </div>
-                <div class="form-check">
-                  <input id="express" name="envio" type="radio" class="form-check-input" checked required />
-                  <label class="form-check-label" for="express">Express (24/48 h) - 4,99 €</label>
+                <div class="position-relative">
+                  <!-- checked: opcion marcada por defecto -->
+                  <input
+                    class="form-check-input position-absolute top-50 end-0 me-3 fs-5"
+                    type="radio"
+                    name="envio"
+                    id="express"
+                    value="express"
+                    checked
+                    required
+                  />
+                  <label class="list-group-item py-3 pe-5" for="express">
+                    <strong class="fw-semibold">Express · 4,99 €</strong>
+                    <!-- Badge (ejemplo Badges) -->
+                    <span class="badge text-bg-warning ms-1">Recomendado</span>
+                    <span class="d-block small opacity-75"
+                      >Entrega en 24/48 horas con aviso por SMS</span
+                    >
+                  </label>
                 </div>
-                <div class="form-check">
-                  <input id="recogida" name="envio" type="radio" class="form-check-input" required />
-                  <label class="form-check-label" for="recogida">Recogida en tienda - gratis</label>
+                <div class="position-relative">
+                  <input
+                    class="form-check-input position-absolute top-50 end-0 me-3 fs-5"
+                    type="radio"
+                    name="envio"
+                    id="recogida"
+                    value="recogida"
+                    required
+                  />
+                  <label class="list-group-item py-3 pe-5" for="recogida">
+                    <strong class="fw-semibold"
+                      >Recogida en tienda · gratis</strong
+                    >
+                    <span class="d-block small opacity-75"
+                      >Listo en 2 horas en TiendaSur Sevilla centro</span
+                    >
+                  </label>
                 </div>
               </div>
+
+              <!-- form-check: casillas de verificacion (plantilla Checkout) -->
               <div class="form-check">
                 <input
                   type="checkbox"
@@ -404,7 +542,8 @@
                   id="misma-direccion"
                 />
                 <label class="form-check-label" for="misma-direccion"
-                  >La dirección de facturación es la misma que la de envío</label
+                  >La dirección de facturación es la misma que la de
+                  envío</label
                 >
               </div>
               <div class="form-check">
@@ -417,47 +556,79 @@
                   >Guardar estos datos para la próxima vez</label
                 >
               </div>
+
               <hr class="my-4" />
+
+              <!-- ===================== PAGO (plantilla Checkout) ===================== -->
               <h4 class="mb-3">Pago</h4>
               <div class="my-3">
                 <div class="form-check">
-                  <input id="tarjeta" name="pago" type="radio" class="form-check-input" checked required />
+                  <input
+                    id="tarjeta"
+                    name="pago"
+                    type="radio"
+                    class="form-check-input"
+                    checked
+                    required
+                  />
                   <label class="form-check-label" for="tarjeta">Tarjeta</label>
                 </div>
                 <div class="form-check">
-                  <input id="bizum" name="pago" type="radio" class="form-check-input" required />
+                  <input
+                    id="bizum"
+                    name="pago"
+                    type="radio"
+                    class="form-check-input"
+                    required
+                  />
                   <label class="form-check-label" for="bizum">Bizum</label>
                 </div>
                 <div class="form-check">
-                  <input id="paypal" name="pago" type="radio" class="form-check-input" required />
+                  <input
+                    id="paypal"
+                    name="pago"
+                    type="radio"
+                    class="form-check-input"
+                    required
+                  />
                   <label class="form-check-label" for="paypal">PayPal</label>
                 </div>
               </div>
+              <!-- gy-3: separacion vertical entre filas de campos -->
               <div class="row gy-3">
+                <!-- col-md-6: el 50% de la pantalla desde tablet -->
                 <div class="col-md-6">
-                  <label for="titular" class="form-label">Titular de la tarjeta</label>
+                  <label for="titular" class="form-label"
+                    >Titular de la tarjeta</label
+                  >
                   <input
                     type="text"
                     class="form-control"
                     id="titular"
                     name="titular"
-                    placeholder=""
                     required
                   />
+                  <small class="text-body-secondary"
+                    >Nombre completo como aparece en la tarjeta</small
+                  >
                   <div class="invalid-feedback">El titular es obligatorio.</div>
                 </div>
                 <div class="col-md-6">
-                  <label for="num-tarjeta" class="form-label">Número de tarjeta</label>
+                  <label for="num-tarjeta" class="form-label"
+                    >Número de tarjeta</label
+                  >
                   <input
                     type="text"
                     class="form-control"
                     id="num-tarjeta"
                     name="num-tarjeta"
-                    placeholder=""
                     required
                   />
-                  <div class="invalid-feedback">El número de tarjeta es obligatorio.</div>
+                  <div class="invalid-feedback">
+                    El número de tarjeta es obligatorio.
+                  </div>
                 </div>
+                <!-- col-md-3: el 25% de la pantalla desde tablet -->
                 <div class="col-md-3">
                   <label for="caducidad" class="form-label">Caducidad</label>
                   <input
@@ -477,13 +648,69 @@
                     class="form-control"
                     id="cvv"
                     name="cvv"
-                    placeholder=""
                     required
                   />
                   <div class="invalid-feedback">Código obligatorio.</div>
                 </div>
               </div>
+
               <hr class="my-4" />
+
+              <!-- ===================== PREGUNTAS FRECUENTES (acordeon del ejemplo Cheatsheet) =====================
+                   Cada pregunta se abre y se cierra al pulsarla. data-bs-parent: al abrir una se cierran las demas -->
+              <h4 class="mb-3">Preguntas frecuentes</h4>
+              <div class="accordion mb-4" id="preguntasEnvio">
+                <div class="accordion-item">
+                  <h2 class="accordion-header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#pregunta1"
+                      aria-expanded="false"
+                      aria-controls="pregunta1"
+                    >
+                      ¿Puedo cambiar la dirección después de pagar?
+                    </button>
+                  </h2>
+                  <div
+                    id="pregunta1"
+                    class="accordion-collapse collapse"
+                    data-bs-parent="#preguntasEnvio"
+                  >
+                    <div class="accordion-body">
+                      Sí, mientras el pedido no haya salido del almacén.
+                      Escríbenos y la cambiamos.
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-item">
+                  <h2 class="accordion-header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#pregunta2"
+                      aria-expanded="false"
+                      aria-controls="pregunta2"
+                    >
+                      ¿Qué pasa si no estoy en casa?
+                    </button>
+                  </h2>
+                  <div
+                    id="pregunta2"
+                    class="accordion-collapse collapse"
+                    data-bs-parent="#preguntasEnvio"
+                  >
+                    <div class="accordion-body">
+                      El repartidor lo intenta otra vez al día siguiente o lo
+                      deja en un punto de recogida cercano.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- w-100: el boton ocupa todo el ancho. type="submit": envia el formulario -->
               <button class="w-100 btn btn-primary btn-lg" type="submit">
                 Confirmar pedido
               </button>
@@ -491,14 +718,113 @@
           </div>
         </div>
       </main>
-      <!-- ===== PIE (plantilla Checkout) ===== -->
+
+      <!-- ===================== VENTANA MODAL (ejemplo Modals) =====================
+           Oculta hasta que se pulsa "Ver condiciones de envío". modal-dialog-centered: centrada en la pantalla -->
+      <div
+        class="modal fade"
+        id="modalCondiciones"
+        tabindex="-1"
+        aria-labelledby="modalCondicionesTitulo"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content rounded-4 shadow">
+            <div class="modal-header border-bottom-0">
+              <h1 class="modal-title fs-5" id="modalCondicionesTitulo">
+                Condiciones de envío
+              </h1>
+              <!-- btn-close: la X para cerrar -->
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Cerrar"
+              ></button>
+            </div>
+            <div class="modal-body py-0">
+              <ul>
+                <li>Envíos a España peninsular y Portugal.</li>
+                <li>Estándar gratis en pedidos de más de 50 €.</li>
+                <li>Devoluciones gratis durante 30 días.</li>
+              </ul>
+            </div>
+            <div
+              class="modal-footer flex-column align-items-stretch w-100 gap-2 pb-3 border-top-0"
+            >
+              <button
+                type="button"
+                class="btn btn-lg btn-primary"
+                data-bs-dismiss="modal"
+              >
+                Entendido
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== PIE (plantilla Checkout) ===================== -->
       <footer class="my-5 pt-5 text-body-secondary text-center">
-        <p class="mb-1">&copy; 2026 TiendaSur · Iván Gutiérrez y Juan Manuel Olmo</p>
+        <p class="mb-1">
+          &copy; 2026 TiendaSur · Iván Gutiérrez y Juan Manuel Olmo
+        </p>
+        <!-- list-inline: lista con los elementos en la misma linea -->
         <ul class="list-inline">
           <li class="list-inline-item"><a href="index.html">Catálogo</a></li>
           <li class="list-inline-item"><a href="carrito.html">Carrito</a></li>
           <li class="list-inline-item"><a href="factura.html">Factura</a></li>
         </ul>
+        <!-- En que nos hemos basado para hacer esta pagina -->
+        <div class="basado-en small text-start mx-auto mt-4 pt-3 border-top">
+          <p class="mb-1">
+            <strong>Página hecha por Iván Gutiérrez.</strong> Basada en estos
+            ejemplos de Bootstrap 5.3:
+          </p>
+          <ul class="mb-0">
+            <li>
+              <a href="https://getbootstrap.com/docs/5.3/examples/checkout/"
+                >Checkout</a
+              >: estructura de la página, formulario con validación, resumen del
+              carrito y pie
+            </li>
+            <li>
+              <a href="https://getbootstrap.com/docs/5.3/examples/breadcrumbs/"
+                >Breadcrumbs</a
+              >: migas de pan con los pasos de la compra
+            </li>
+            <li>
+              <a href="https://getbootstrap.com/docs/5.3/examples/jumbotrons/"
+                >Jumbotrons</a
+              >: caja de aviso del envío gratis
+            </li>
+            <li>
+              <a href="https://getbootstrap.com/docs/5.3/examples/list-groups/"
+                >List groups</a
+              >: opciones del método de envío
+            </li>
+            <li>
+              <a href="https://getbootstrap.com/docs/5.3/examples/dashboard/"
+                >Dashboard</a
+              >: gráfica con Chart.js
+            </li>
+            <li>
+              <a href="https://getbootstrap.com/docs/5.3/examples/modals/"
+                >Modals</a
+              >: ventana con las condiciones de envío
+            </li>
+            <li>
+              <a href="https://getbootstrap.com/docs/5.3/examples/cheatsheet/"
+                >Cheatsheet</a
+              >: acordeón de preguntas frecuentes
+            </li>
+            <li>
+              <a href="https://getbootstrap.com/docs/5.3/examples/badges/"
+                >Badges</a
+              >: etiquetas de unidades y "Recomendado"
+            </li>
+          </ul>
+        </div>
       </footer>
     </div>
     <script
@@ -507,5 +833,13 @@
     ></script>
     <!-- Script original de la plantilla: valida el formulario -->
     <script src="js/checkout.js" class="astro-vvvwv3sm"></script>
+    <!-- Chart.js: libreria para dibujar graficas (la misma que usa el ejemplo Dashboard). Necesita internet -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/chart.js@4.3.2/dist/chart.umd.js"
+      integrity="sha384-eI7PSr3L1XLISH8JdDII5YN/njoSsxfbrkCTnJrzXt+ENP5MOVBxD+l6sEG4zoLp"
+      crossorigin="anonymous"
+    ></script>
+    <!-- Mi script con los datos de la grafica -->
+    <script src="js/grafica-envio.js"></script>
   </body>
 </html>
