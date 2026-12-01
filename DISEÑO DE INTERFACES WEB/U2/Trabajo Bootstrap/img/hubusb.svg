@@ -1,0 +1,17 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#efe7fb"/>
+      <stop offset="100%" stop-color="#d7c4f5"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg2)"/>
+  <rect x="90" y="95" width="220" height="90" rx="18" fill="#6f42c1"/>
+  <rect x="105" y="110" width="190" height="60" rx="10" fill="#f8f5ff"/>
+  <rect x="125" y="125" width="30" height="30" rx="6" fill="#e8def8"/>
+  <rect x="165" y="125" width="30" height="30" rx="6" fill="#e8def8"/>
+  <rect x="205" y="125" width="30" height="30" rx="6" fill="#e8def8"/>
+  <rect x="245" y="125" width="30" height="30" rx="6" fill="#e8def8"/>
+  <circle cx="200" y="210" r="8" fill="#59339d"/>
+  <text x="200" y="255" text-anchor="middle" font-family="Segoe UI,Arial" font-size="20" fill="#4a2c82" font-weight="600">Hub USB-C</text>
+</svg>

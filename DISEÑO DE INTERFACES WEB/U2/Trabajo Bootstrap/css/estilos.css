@@ -148,6 +148,32 @@ a[href^="https"] {
   vertical-align: middle;
 }
 
+/* Sección de ventajas (ejemplo Features de Bootstrap) */
+.feature-icon {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 0.75rem;
+}
+
+#ventajas-tienda .feature-icon {
+  box-shadow: 0 0.5rem 1rem rgba(111, 66, 193, 0.2);
+}
+
+#ventajas-tienda p {
+  color: var(--bs-secondary-color);
+}
+
+/* Gráfica de factura */
+#graficaIva {
+  min-height: 260px;
+}
+
+/* Sticky footer: asegurar altura completa en layouts con sidebar/dashboard */
+html.h-100,
+body.h-100 {
+  min-height: 100%;
+}
+
 /* ---------- 4. IMÁGENES ---------- */
 
 /* Imagen de cada artículo: misma proporción siempre y recortada sin deformar */

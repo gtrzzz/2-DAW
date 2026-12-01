@@ -6,7 +6,7 @@
   Plantilla de partida: ejemplo "Dashboard" de Bootstrap 5.3
   Autores: Iván Gutiérrez y Juan Manuel Olmo
 -->
-<html lang="es" data-bs-theme="auto">
+<html lang="es" data-bs-theme="auto" class="h-100">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -100,8 +100,8 @@
     <!-- Hoja de estilos propia: va la última para poder sobrescribir a Bootstrap -->
     <link href="css/estilos.css" rel="stylesheet" />
   </head>
-  <body id="pagina-factura">
-    <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+  <body id="pagina-factura" class="d-flex flex-column h-100">
+    <svg xmlns="http://www.w3.org/2000/svg" class="d-none">s
       <symbol id="check2" viewBox="0 0 16 16">
         <path
           d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
@@ -334,8 +334,8 @@
         />
       </div>
     </header>
-    <div class="container-fluid">
-      <div class="row">
+    <div class="container-fluid flex-grow-1 d-flex flex-column">
+      <div class="row flex-grow-1">
         <div
           class="sidebar border border-end col-md-3 col-lg-2 p-0 bg-body-tertiary"
         >
@@ -476,7 +476,7 @@
             </div>
           </div>
         </div>
-        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 d-flex flex-column">
           <!-- ===== TÍTULO Y BOTONES (plantilla Dashboard) ===== -->
           <div
             class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom"
@@ -502,6 +502,16 @@
           <div class="alert alert-success" role="alert">
             ¡Pedido confirmado! Te hemos enviado una copia de la factura por email.
           </div>
+          <!-- ===== GRÁFICA (ejemplo Dashboard de Bootstrap + Chart.js): desglose base e IVA ===== -->
+          <section class="my-4">
+            <h2 class="h4">Desglose: base imponible e IVA</h2>
+            <p class="text-body-secondary small">La línea morada muestra la base de cada concepto y la línea naranja el IVA (21 %) correspondiente.</p>
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <canvas class="w-100" id="graficaIva" height="260" aria-label="Gráfica de líneas con base imponible e IVA por concepto" role="img"></canvas>
+              </div>
+            </div>
+          </section>
           <!-- En la plantilla aquí iba la gráfica (canvas). La cambiamos por los datos de la factura -->
           <div class="row g-3 mb-4 datos-factura">
             <div class="col-md-4">
@@ -596,7 +606,110 @@
               </tfoot>
             </table>
           </div>
-          <p class="text-body-secondary small mt-4">
+          <!-- ===== PLANES DE FACTURACIÓN (inspirado en el ejemplo Pricing de Bootstrap) ===== -->
+          <h2 class="h4 mt-5 mb-3">Planes de facturación</h2>
+          <p class="text-body-secondary mb-4">Además de la compra puntual, TiendaSur ofrece planes para empresas y profesionales que necesitan facturas recurrentes.</p>
+          <div class="row row-cols-1 row-cols-md-3 mb-4 text-center">
+            <div class="col">
+              <div class="card mb-4 rounded-3 shadow-sm">
+                <div class="card-header py-3">
+                  <h4 class="my-0 fw-normal">Básico</h4>
+                </div>
+                <div class="card-body">
+                  <h3 class="card-title pricing-card-title">0 €<small class="text-body-secondary fw-light">/mes</small></h3>
+                  <ul class="list-unstyled mt-3 mb-4">
+                    <li>Factura digital en PDF</li>
+                    <li>Historial de 3 meses</li>
+                    <li>Soporte por email</li>
+                    <li>1 dirección de envío</li>
+                  </ul>
+                  <button type="button" class="w-100 btn btn-lg btn-outline-primary">Plan actual</button>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card mb-4 rounded-3 shadow-sm border-primary">
+                <div class="card-header py-3 text-bg-primary border-primary">
+                  <h4 class="my-0 fw-normal">Profesional</h4>
+                </div>
+                <div class="card-body">
+                  <h3 class="card-title pricing-card-title">9 €<small class="text-body-secondary fw-light">/mes</small></h3>
+                  <ul class="list-unstyled mt-3 mb-4">
+                    <li>Facturas ilimitadas</li>
+                    <li>Historial completo</li>
+                    <li>Soporte prioritario</li>
+                    <li>Varias direcciones de envío</li>
+                  </ul>
+                  <button type="button" class="w-100 btn btn-lg btn-primary">Elegir plan</button>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card mb-4 rounded-3 shadow-sm">
+                <div class="card-header py-3">
+                  <h4 class="my-0 fw-normal">Empresa</h4>
+                </div>
+                <div class="card-body">
+                  <h3 class="card-title pricing-card-title">29 €<small class="text-body-secondary fw-light">/mes</small></h3>
+                  <ul class="list-unstyled mt-3 mb-4">
+                    <li>Facturación mensual agrupada</li>
+                    <li>Gestor de cuenta dedicado</li>
+                    <li>Soporte telefónico</li>
+                    <li>Exportación contable</li>
+                  </ul>
+                  <button type="button" class="w-100 btn btn-lg btn-outline-primary">Contactar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="h4 mb-3">Comparativa de planes</h2>
+          <div class="table-responsive mb-4">
+            <table class="table text-center align-middle">
+              <thead>
+                <tr>
+                  <th style="width: 34%"></th>
+                  <th style="width: 22%">Básico</th>
+                  <th style="width: 22%">Profesional</th>
+                  <th style="width: 22%">Empresa</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" class="text-start">Factura en PDF</th>
+                  <td><svg class="bi" width="24" height="24" role="img" aria-label="Incluido"><use xlink:href="#check"></use></svg></td>
+                  <td><svg class="bi" width="24" height="24" role="img" aria-label="Incluido"><use xlink:href="#check"></use></svg></td>
+                  <td><svg class="bi" width="24" height="24" role="img" aria-label="Incluido"><use xlink:href="#check"></use></svg></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-start">Historial completo</th>
+                  <td></td>
+                  <td><svg class="bi" width="24" height="24" role="img" aria-label="Incluido"><use xlink:href="#check"></use></svg></td>
+                  <td><svg class="bi" width="24" height="24" role="img" aria-label="Incluido"><use xlink:href="#check"></use></svg></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-start">Varias direcciones</th>
+                  <td></td>
+                  <td><svg class="bi" width="24" height="24" role="img" aria-label="Incluido"><use xlink:href="#check"></use></svg></td>
+                  <td><svg class="bi" width="24" height="24" role="img" aria-label="Incluido"><use xlink:href="#check"></use></svg></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-start">Soporte telefónico</th>
+                  <td></td>
+                  <td></td>
+                  <td><svg class="bi" width="24" height="24" role="img" aria-label="Incluido"><use xlink:href="#check"></use></svg></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-start">Exportación contable</th>
+                  <td></td>
+                  <td></td>
+                  <td><svg class="bi" width="24" height="24" role="img" aria-label="Incluido"><use xlink:href="#check"></use></svg></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="text-body-secondary small mt-auto pt-4 mb-0">
             TiendaSur · Trabajo de Bootstrap de Iván Gutiérrez y Juan Manuel Olmo · Plantilla de partida: Dashboard
           </p>
         </main>
@@ -606,6 +719,63 @@
       src="assets/dist/js/bootstrap.bundle.min.js"
       class="astro-vvvwv3sm"
     ></script>
-    <!-- Quitamos Chart.js y dashboard.js: solo servían para la gráfica -->
+    <!-- Chart.js (ejemplo Dashboard de Bootstrap) para la gráfica de base e IVA -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script>
+      (() => {
+        'use strict';
+        const ctx = document.getElementById('graficaIva');
+        if (!ctx) return;
+        new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: ['Auriculares', 'Mochila', 'Botella térmica', 'Envío express'],
+            datasets: [
+              {
+                label: 'Base imponible (€)',
+                data: [33.05, 24.75, 24.71, 4.12],
+                borderColor: '#6f42c1',
+                backgroundColor: 'rgba(111, 66, 193, 0.1)',
+                borderWidth: 3,
+                pointBackgroundColor: '#6f42c1',
+                tension: 0.3,
+                fill: true
+              },
+              {
+                label: 'IVA 21% (€)',
+                data: [6.94, 5.20, 5.19, 0.87],
+                borderColor: '#fd7e14',
+                backgroundColor: 'rgba(253, 126, 20, 0.08)',
+                borderWidth: 3,
+                pointBackgroundColor: '#fd7e14',
+                tension: 0.3,
+                fill: true
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { display: true },
+              tooltip: {
+                callbacks: {
+                  label: (context) => context.dataset.label + ': ' + context.parsed.y.toFixed(2) + ' €'
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                ticks: {
+                  callback: (value) => value + ' €'
+                }
+              }
+            }
+          }
+        });
+      })();
+    </script>
   </body>
 </html>
