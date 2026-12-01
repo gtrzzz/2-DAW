@@ -5,14 +5,10 @@
    factura (las hace Juan Manuel Olmo). Va despues de estilos.css.
    ========================================================================== */
 
-/* ---------- Copiado de features.css (ejemplo Features) ---------- */
-
-/* Cuadrado de color donde va el icono de cada columna */
-.feature-icon {
-  width: 4rem; /* ancho del cuadrado. rem = relativo al tamaño de letra de la pagina */
-  height: 4rem; /* alto. Para hacerlo mas grande subir los dos (por ejemplo 5rem) */
-  border-radius: 0.75rem; /* esquinas redondeadas. 50% lo haria un circulo */
-}
+/* ---------- Ejemplo Features ----------
+   El tamaño del cuadrado del icono (.feature-icon) ya esta en estilos.css (lo puso Olmo
+   para el catalogo), asi que aqui no se repite. Para hacerlo mas grande: cambiar alli
+   width y height (por ejemplo 5rem) */
 
 /* ---------- Copiado de list-groups.css (ejemplo List groups) ---------- */
 
@@ -80,16 +76,5 @@
   transform: scale(1.1); /* scale(1.1) = 10% mas grande */
 }
 
-/* Bloque "Basada en estos ejemplos" del pie */
-.basado-en {
-  max-width: 720px; /* no se hace mas ancho de 720px */
-}
-
-.basado-en ul {
-  list-style-type: square; /* viñetas cuadradas. Otros: disc (circulo), decimal (numeros), none */
-  padding-left: 1.25rem;
-}
-
-.basado-en a {
-  font-weight: 600;
-}
+/* El bloque "Basada en estos ejemplos" del pie (.basado-en) esta en estilos.css
+   porque lo usan las cuatro paginas */

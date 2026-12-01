@@ -148,11 +148,11 @@ a[href^="https"] {
   vertical-align: middle;
 }
 
-/* Sección de ventajas (ejemplo Features de Bootstrap) */
+/* Sección de ventajas (ejemplo Features de Bootstrap). Se usa en catálogo y carrito */
 .feature-icon {
-  width: 4rem;
-  height: 4rem;
-  border-radius: 0.75rem;
+  width: 4rem; /* ancho del cuadrado. rem = relativo al tamaño de letra de la página */
+  height: 4rem; /* alto. Para hacerlo más grande subir los dos (por ejemplo 5rem) */
+  border-radius: 0.75rem; /* esquinas redondeadas. 50% lo haría un círculo */
 }
 
 #ventajas-tienda .feature-icon {
@@ -172,6 +172,20 @@ a[href^="https"] {
 html.h-100,
 body.h-100 {
   min-height: 100%;
+}
+
+/* Bloque "Basada en estos ejemplos" del pie de las cuatro páginas */
+.basado-en {
+  max-width: 720px; /* no se hace más ancho de 720px */
+}
+
+.basado-en ul {
+  list-style-type: square; /* viñetas cuadradas. Otros: disc (círculo), decimal (números), none */
+  padding-left: 1.25rem;
+}
+
+.basado-en a {
+  font-weight: 600;
 }
 
 /* ---------- 4. IMÁGENES ---------- */

@@ -7,7 +7,8 @@
   Autores: Iván Gutiérrez y Juan Manuel Olmo
   Esta página la ha hecho: Iván Gutiérrez
 -->
-<html lang="es" data-bs-theme="auto">
+<!-- STICKY FOOTER (ejemplo Sticky footer): h-100 = la pagina ocupa el 100% del alto de la ventana -->
+<html lang="es" data-bs-theme="auto" class="h-100">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -104,7 +105,8 @@
     <link href="css/carrito-envio.css" rel="stylesheet" />
   </head>
   <!-- bg-body-tertiary: fondo gris claro de toda la pagina (plantilla Checkout) -->
-  <body id="pagina-envio" class="bg-body-tertiary">
+  <!-- STICKY FOOTER: d-flex flex-column = los hijos del body van en columna. h-100 = alto de la ventana -->
+  <body id="pagina-envio" class="bg-body-tertiary d-flex flex-column h-100">
     <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
       <symbol id="check2" viewBox="0 0 16 16">
         <path
@@ -202,7 +204,10 @@
       </ul>
     </div>
     <!-- container: caja centrada con margenes a los lados (en checkout.css se limita a 960px de ancho) -->
-    <div class="container">
+    <!-- STICKY FOOTER: este div crece para llenar la pantalla.
+         d-flex flex-column: lo de dentro (main y footer) va uno debajo de otro.
+         flex-grow-1: crece hasta ocupar el alto que sobre. flex-shrink-0: no se encoge si la pagina es larga -->
+    <div class="container d-flex flex-column flex-grow-1 flex-shrink-0">
       <main>
         <!-- ===================== CABECERA (plantilla Checkout) ===================== -->
         <!-- py-5: mucho espacio arriba y abajo. text-center: texto centrado -->
@@ -765,7 +770,9 @@
       </div>
 
       <!-- ===================== PIE (plantilla Checkout) ===================== -->
-      <footer class="my-5 pt-5 text-body-secondary text-center">
+      <!-- STICKY FOOTER: mt-auto = margen de arriba automatico, empuja el pie hasta abajo del todo.
+           mb-5: margen abajo. pt-5: espacio por dentro arriba -->
+      <footer class="mt-auto mb-5 pt-5 text-body-secondary text-center">
         <p class="mb-1">
           &copy; 2026 TiendaSur · Iván Gutiérrez y Juan Manuel Olmo
         </p>
@@ -822,6 +829,11 @@
               <a href="https://getbootstrap.com/docs/5.3/examples/badges/"
                 >Badges</a
               >: etiquetas de unidades y "Recomendado"
+            </li>
+            <li>
+              <a href="https://getbootstrap.com/docs/5.3/examples/sticky-footer/"
+                >Sticky footer</a
+              >: el pie se queda siempre abajo de la pantalla
             </li>
           </ul>
         </div>

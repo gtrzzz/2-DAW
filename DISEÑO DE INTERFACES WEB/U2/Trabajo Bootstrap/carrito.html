@@ -7,7 +7,8 @@
   Autores: Iván Gutiérrez y Juan Manuel Olmo
   Esta página la ha hecho: Iván Gutiérrez
 -->
-<html lang="es" data-bs-theme="auto">
+<!-- STICKY FOOTER (ejemplo Sticky footer): h-100 = la pagina ocupa el 100% del alto de la ventana -->
+<html lang="es" data-bs-theme="auto" class="h-100">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -103,7 +104,8 @@
     <!-- Estilos solo de carrito y envio (los mios). Van despues para poder cambiar lo anterior -->
     <link href="css/carrito-envio.css" rel="stylesheet" />
   </head>
-  <body id="pagina-carrito">
+  <!-- STICKY FOOTER: d-flex flex-column = los hijos del body van en columna. h-100 = alto de la ventana -->
+  <body id="pagina-carrito" class="d-flex flex-column h-100">
     <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
       <symbol id="check2" viewBox="0 0 16 16">
         <path
@@ -223,7 +225,10 @@
     </svg>
 
     <!-- container: caja centrada con margenes a los lados. py-3: espacio arriba y abajo (padding vertical) -->
-    <div class="container py-3">
+    <!-- STICKY FOOTER: este div crece para llenar la pantalla.
+         d-flex flex-column: lo de dentro (main y footer) va uno debajo de otro.
+         flex-grow-1: crece hasta ocupar el alto que sobre. flex-shrink-0: no se encoge si la pagina es larga -->
+    <div class="container py-3 d-flex flex-column flex-grow-1 flex-shrink-0">
       <!-- ===================== CABECERA (plantilla Pricing) ===================== -->
       <header>
         <!-- d-flex: pone los elementos en fila. flex-column: en movil uno debajo de otro.
@@ -532,7 +537,9 @@
 
       <!-- ===================== PIE (plantilla Pricing): columnas de enlaces =====================
            col-12: en movil ocupa todo el ancho. col-6: la mitad (50%). col-md: desde tablet se reparten a partes iguales -->
-      <footer class="pt-4 my-md-5 pt-md-5 border-top">
+      <!-- STICKY FOOTER: mt-auto = margen de arriba automatico, empuja el pie hasta abajo del todo
+           aunque haya poco contenido. Si se quita mt-auto el pie se queda pegado al contenido -->
+      <footer class="pt-4 mt-auto mb-md-5 pt-md-5 border-top">
         <div class="row">
           <div class="col-12 col-md">
             <strong class="d-block mb-2 marca">TiendaSur</strong>
@@ -573,6 +580,7 @@
             <li><a href="https://getbootstrap.com/docs/5.3/examples/features/">Features</a>: columnas con iconos</li>
             <li><a href="https://getbootstrap.com/docs/5.3/examples/modals/">Modals</a>: ventana para confirmar al quitar un artículo</li>
             <li><a href="https://getbootstrap.com/docs/5.3/examples/badges/">Badges</a>: etiquetas de número de artículos y "Elegido"</li>
+            <li><a href="https://getbootstrap.com/docs/5.3/examples/sticky-footer/">Sticky footer</a>: el pie se queda siempre abajo de la pantalla</li>
           </ul>
         </div>
       </footer>

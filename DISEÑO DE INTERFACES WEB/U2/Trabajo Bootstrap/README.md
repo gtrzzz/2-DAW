@@ -14,14 +14,14 @@ ha cambiado el contenido. Encima va una hoja de estilos propia, `css/estilos.css
 
 ## Páginas y plantilla de cada una
 
-| Página | Plantilla de partida | Qué tiene |
-| --- | --- | --- |
-| `index.html` | **Album** | Catálogo: 9 artículos en tarjetas (rejilla de 1, 2 o 3 columnas según la pantalla), menú desplegable con enlaces a las demás páginas |
-| `carrito.html` | **Pricing** | Las tarjetas de precios son ahora las opciones de envío. La tabla "Compare plans" es la tabla del carrito con subtotal y total |
-| `envio.html` | **Checkout** | Formulario de dirección de envío, método de envío y pago, con validación (`checkout.js`). A la derecha, el resumen del carrito |
-| `factura.html` | **Dashboard** | Menú lateral de "Mi cuenta", datos de vendedor/cliente/envío (en lugar de la gráfica) y tabla con las líneas de la factura, base imponible, IVA y total. Botón para imprimir |
+| Página | Hecha por | Plantilla de partida | Otros ejemplos usados | Qué tiene |
+| --- | --- | --- | --- | --- |
+| `index.html` | Juan Manuel Olmo | **Album** | Features, Badges, Sticky footer | Catálogo de 11 artículos en tarjetas (1, 2 o 3 columnas según la pantalla), sección "¿Por qué comprar en TiendaSur?" |
+| `carrito.html` | Iván Gutiérrez | **Pricing** | Breadcrumbs, Dashboard (gráfica), Features, Modals, Badges, Sticky footer | Opciones de envío en tarjetas, tabla del carrito, gráfica de gasto por artículo, ventana para confirmar al quitar un artículo |
+| `envio.html` | Iván Gutiérrez | **Checkout** | Breadcrumbs, Jumbotrons, List groups, Dashboard (gráfica), Modals, Cheatsheet (acordeón), Badges, Sticky footer | Formulario de envío y pago con validación, resumen del carrito, gráfica del reparto del total, preguntas frecuentes |
+| `factura.html` | Juan Manuel Olmo | **Dashboard** | Pricing, Sticky footer | Menú lateral "Mi cuenta", datos de la factura, tabla con base imponible, IVA y total, gráfica de base e IVA, planes de facturación |
 
-Todas las páginas están enlazadas entre sí (menú de cada plantilla, botones y migas de pan).
+Todas las páginas están enlazadas entre sí (menú de cada plantilla, botones y migas de pan). Al final del pie de cada página se indica quién la ha hecho y en qué ejemplos se basa.
 
 ## Estructura de carpetas
 
@@ -30,12 +30,16 @@ Trabajo Bootstrap/
 ├── index.html, carrito.html, envio.html, factura.html
 ├── assets/        Bootstrap 5.3 (css y js) y color-modes.js, copiados de los ejemplos
 ├── css/
-│   ├── estilos.css    hoja de estilos PROPIA
-│   ├── pricing.css    CSS original de la plantilla Pricing
-│   ├── checkout.css   CSS original de la plantilla Checkout
-│   └── dashboard.css  CSS original de la plantilla Dashboard
-├── js/checkout.js     JS original de la plantilla Checkout (validación)
-└── img/               imágenes de los artículos (SVG)
+│   ├── estilos.css        hoja de estilos PROPIA (la usan las cuatro páginas)
+│   ├── carrito-envio.css  estilos propios solo de carrito y envío
+│   ├── pricing.css        CSS original de la plantilla Pricing
+│   ├── checkout.css       CSS original de la plantilla Checkout
+│   └── dashboard.css      CSS original de la plantilla Dashboard
+├── js/
+│   ├── checkout.js        JS original de la plantilla Checkout (validación)
+│   ├── grafica-carrito.js datos de la gráfica del carrito (Chart.js)
+│   └── grafica-envio.js   datos de la gráfica de envío (Chart.js)
+└── img/                   imágenes de los artículos (SVG)
 ```
 
 ## Contenidos del tema en `css/estilos.css`
@@ -50,4 +54,4 @@ Trabajo Bootstrap/
 
 ## Cómo verlo
 
-Abrir `index.html` en el navegador. No hace falta internet: Bootstrap está dentro de la carpeta `assets`.
+Abrir `index.html` en el navegador. Bootstrap está dentro de la carpeta `assets`, así que funciona sin internet, salvo las gráficas: Chart.js se carga desde un CDN (igual que en el ejemplo Dashboard).

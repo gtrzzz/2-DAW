@@ -101,7 +101,14 @@
     <link href="css/estilos.css" rel="stylesheet" />
   </head>
   <body id="pagina-factura" class="d-flex flex-column h-100">
-    <svg xmlns="http://www.w3.org/2000/svg" class="d-none">s
+    <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+      <!-- Icono "check" (copiado del ejemplo Pricing): lo usa la tabla "Comparativa de planes" -->
+      <symbol id="check" viewBox="0 0 16 16">
+        <title>Check</title>
+        <path
+          d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
+        ></path>
+      </symbol>
       <symbol id="check2" viewBox="0 0 16 16">
         <path
           d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
@@ -710,8 +717,17 @@
           </div>
 
           <p class="text-body-secondary small mt-auto pt-4 mb-0">
-            TiendaSur · Trabajo de Bootstrap de Iván Gutiérrez y Juan Manuel Olmo · Plantilla de partida: Dashboard
+            TiendaSur · Trabajo de Bootstrap de Iván Gutiérrez y Juan Manuel Olmo
           </p>
+          <!-- En que nos hemos basado para hacer esta pagina (mismo bloque que en carrito y envio) -->
+          <div class="basado-en small text-body-secondary mt-3 pt-3 mb-4 border-top">
+            <p class="mb-1"><strong>Página hecha por Juan Manuel Olmo.</strong> Basada en estos ejemplos de Bootstrap 5.3:</p>
+            <ul class="mb-0">
+              <li><a href="https://getbootstrap.com/docs/5.3/examples/dashboard/">Dashboard</a>: estructura de la página, menú lateral, tabla de la factura y gráfica con Chart.js</li>
+              <li><a href="https://getbootstrap.com/docs/5.3/examples/pricing/">Pricing</a>: tarjetas y tabla de los planes de facturación</li>
+              <li><a href="https://getbootstrap.com/docs/5.3/examples/sticky-footer/">Sticky footer</a>: el pie se queda siempre abajo de la pantalla</li>
+            </ul>
+          </div>
         </main>
       </div>
     </div>
