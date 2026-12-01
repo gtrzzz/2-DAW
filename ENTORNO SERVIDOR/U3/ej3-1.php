@@ -1,5 +1,23 @@
-```php
 <?php
+
+$visitas = isset($_COOKIE['visitas']) ? (int) $_COOKIE['visitas'] + 1 : 1;
+setcookie('visitas', (string) $visitas, time() + 3600 * 24 * 30, '/');
+// Al principio del archivo, antes de cualquier HTML
+if (isset($_GET['borrar'])) {
+    setcookie('visitas', '', time() - 3600, '/');
+    unset($_COOKIE['visitas']);
+
+    $tabDestino = $_GET['tab'] ?? '1';
+    if (!in_array($tabDestino, ['1','2','3','4','5','6','7','8'], true)) {
+        $tabDestino = '1';
+    }
+
+    header('Location: ?tab=' . $tabDestino);
+    exit;
+}
+
+
+
 
 /* ==========================================================
    CONFIGURACIÓN DE LAS PESTAÑAS
@@ -947,11 +965,14 @@ $emoticonos = [
 
         <?php endif; ?>
 
-    </section>
+        </section>
+
+    <form method="get">
+        <input type="hidden" name="tab" value="<?= htmlspecialchars($tab) ?>">
+        <button type="submit" name="borrar" value="1">Borrar cookies</button>
+    </form>
 
 </main>
 
 </body>
-
 </html>
-```

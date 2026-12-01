@@ -1,284 +1,355 @@
-/* =========================================================
-   Trabajo de Bootstrap - Web de compras de artículos
-   Hoja de estilos propia (se carga DESPUÉS de Bootstrap
-   para poder sobrescribir o completar sus estilos).
+/* ==========================================================================
+   estilos.css - Hoja de estilos propia de TiendaSur
+   Trabajo de Bootstrap - Diseño de Interfaces Web (2º DAW)
+   Autores: Iván Gutiérrez y Juan Manuel Olmo
 
-   Índice:
-     1. Variables (colores y medidas comunes)
-     2. Estilos generales (body, tipografía)
-     3. Barra de navegación
-     4. Cabecera / hero
-     5. Tarjetas de producto
-     6. Tablas (carrito y factura)
-     7. Formulario de envío
-     8. Listas
-     9. Pie de página
-    10. Diseño adaptable (media queries) e impresión
-   ========================================================= */
+   Se carga DESPUÉS de Bootstrap y del CSS de cada plantilla, así que estas
+   reglas pueden sobrescribirlos. Está ordenada por apartados del tema:
+     1. Variables y selector universal
+     2. Texto
+     3. Selectores (etiqueta, clase, id, descendiente, hijo, atributo,
+        pseudo-clases y pseudo-elementos)
+     4. Imágenes
+     5. Tablas
+     6. Contenedores (modelo de caja, bordes, sombras, flexbox)
+     7. Media queries (pantallas pequeñas e impresión)
+   ========================================================================== */
 
-/* ---------- 1. Variables ----------
-   Uso de propiedades personalizadas de CSS para no repetir
-   colores. Se mezclan formatos de color: hex, rgb() y hsl(). */
+/* ---------- 1. VARIABLES Y SELECTOR UNIVERSAL ---------- */
+
+/* Pseudo-clase :root -> variables CSS con los colores de la tienda */
 :root {
-  --color-principal: #1f6f78;            /* hexadecimal */
-  --color-secundario: rgb(255, 159, 67); /* rgb */
-  --color-fondo: hsl(200, 25%, 97%);     /* hsl */
-  --color-texto: #2d3436;
-  --radio: 0.75rem;                      /* rem: relativo a la fuente raíz */
-  --sombra: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --color-marca: #6f42c1;          /* hexadecimal */
+  --color-marca-claro: rgb(232, 222, 248); /* rgb() */
+  --color-acento: hsl(39, 100%, 50%);       /* hsl() */
+  --sombra-suave: 0 0.5rem 1rem rgba(0, 0, 0, 0.12); /* rgba() con transparencia */
+  --radio: 0.75rem;
 }
 
-/* ---------- 2. Estilos generales ---------- */
+/* Selector universal: el ancho incluye padding y borde (Bootstrap ya lo hace, lo dejamos explícito) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ---------- 2. PROPIEDADES DE TEXTO ---------- */
+
 /* Selector de etiqueta */
 body {
-  background-color: var(--color-fondo);
-  color: var(--color-texto);
-  font-family: "Segoe UI", system-ui, sans-serif;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   line-height: 1.6;
-  /* min-height en vh: el body ocupa al menos toda la altura de la pantalla */
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
 }
 
-/* El main crece para que el footer quede siempre abajo */
-main {
-  flex: 1;
-}
-
-/* Selector de varias etiquetas a la vez (agrupado) */
 h1,
-h2,
-h3 {
+h2 {
+  letter-spacing: -0.02em;   /* espacio entre letras */
+}
+
+/* Nombre de la tienda */
+.marca {
   font-weight: 700;
-  letter-spacing: 0.02em; /* em: relativo a la fuente del propio elemento */
+  color: var(--color-marca);
+  text-transform: uppercase; /* todo en mayúsculas */
+  letter-spacing: 0.08em;
 }
 
-/* Pseudo-elemento ::after para subrayar los títulos de sección */
-.titulo-seccion::after {
-  content: "";
-  display: block;
-  width: 60px;
-  height: 4px;
-  margin-top: 0.4rem;
-  background-color: var(--color-secundario);
-  border-radius: 2px;
-}
-
-/* ---------- 3. Barra de navegación ---------- */
-/* Selector de id */
-#barra-principal {
-  background-color: var(--color-principal);
-}
-
-/* Selector descendiente + pseudo-clase :hover */
-#barra-principal .nav-link:hover {
-  color: var(--color-secundario) !important;
-}
-
-/* Selector de clase combinado: enlace activo del menú */
-#barra-principal .nav-link.active {
-  font-weight: 600;
-  border-bottom: 2px solid var(--color-secundario);
-}
-
-/* ---------- 4. Cabecera / hero ---------- */
-.hero {
-  /* Degradado lineal de fondo */
-  background: linear-gradient(135deg, var(--color-principal), #134e54);
-  color: #fff;
-  /* Altura en unidades de viewport */
-  min-height: 40vh;
-  display: flex;
-  align-items: center;
-}
-
-.hero p {
+/* Precio de cada artículo del catálogo */
+.precio {
   font-size: 1.15rem;
-  max-width: 40ch; /* ch: ancho de un carácter "0" */
+  font-weight: bold;
+  color: var(--color-marca);
+  white-space: nowrap;       /* el precio no se parte en dos líneas */
 }
 
-/* ---------- 5. Tarjetas de producto ---------- */
+/* Descripción de las tarjetas: se corta con "..." si es muy larga */
+.tarjeta-producto .card-text {
+  text-align: justify;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* Sombra de texto en el título de la portada del catálogo */
+#pagina-catalogo main h1 {
+  text-shadow: 1px 1px 2px rgba(111, 66, 193, 0.35);
+}
+
+/* ---------- 3. SELECTORES ---------- */
+
+/* Selector de id: barra del Album con el color de la tienda en vez de negro */
+#pagina-catalogo .navbar {
+  background: linear-gradient(90deg, #2b1d4a, var(--color-marca)) !important;
+}
+
+/* Selector hijo (>): solo los enlaces que son hijos directos del menú */
+.menu-paginas > a {
+  position: relative;
+  font-weight: 500;
+}
+
+/* Selector de atributo: el enlace de la página actual (aria-current) */
+.menu-paginas > a[aria-current="page"] {
+  color: var(--color-marca) !important;
+}
+
+/* Pseudo-elemento ::after: línea debajo del enlace activo */
+.menu-paginas > a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.2rem;
+  height: 2px;
+  background-color: var(--color-marca);
+}
+
+/* Pseudo-clase :hover + transición */
+.menu-paginas > a:hover {
+  color: var(--color-marca) !important;
+}
+
+/* Selector descendiente + pseudo-elemento ::before: flecha delante de cada enlace del pie */
+footer li a::before {
+  content: "› ";
+  color: var(--color-acento);
+}
+
+/* Selector de atributo con ^= : enlaces externos (empiezan por https) */
+a[href^="https"] {
+  text-decoration-style: dotted;
+}
+
+/* Pseudo-clase :focus en los campos del formulario de envío */
+.needs-validation .form-control:focus,
+.needs-validation .form-select:focus {
+  border-color: var(--color-marca);
+  box-shadow: 0 0 0 0.2rem var(--color-marca-claro);
+}
+
+/* Selector de atributo [required]: asterisco en las etiquetas de campos obligatorios.
+   Selector hermano adyacente (+) no sirve aquí porque el label va antes, así que
+   usamos :has() -> "la etiqueta de un div que contiene un campo obligatorio" */
+.needs-validation div:has(> [required]) > .form-label::after {
+  content: " *";
+  color: #dc3545;
+}
+
+/* Pseudo-clase :checked + hermano adyacente (+): la opción de envío elegida en negrita */
+.metodo-envio .form-check-input:checked + .form-check-label {
+  font-weight: bold;
+  color: var(--color-marca);
+}
+
+/* Selector de clase compuesto: badge "Nuevo" de las tarjetas */
+.badge.etiqueta-nuevo {
+  font-size: 0.65em;
+  vertical-align: middle;
+}
+
+/* ---------- 4. IMÁGENES ---------- */
+
+/* Imagen de cada artículo: misma proporción siempre y recortada sin deformar */
+.tarjeta-producto .card-img-top {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;          /* recorta sin estirar */
+  object-position: center;
+  transition: filter 0.3s, transform 0.3s;
+}
+
+/* Al pasar el ratón por la tarjeta la imagen se aclara y crece un poco */
+.tarjeta-producto {
+  overflow: hidden;           /* para que la imagen al crecer no se salga */
+}
+
+.tarjeta-producto:hover .card-img-top {
+  filter: brightness(1.1) saturate(1.2);
+  transform: scale(1.04);
+}
+
+/* Miniaturas redondas en la tabla del carrito */
+img.miniatura {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--color-marca-claro);
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+
+/* Logo del formulario de envío (svg) */
+.logo-tienda {
+  color: var(--color-marca);
+}
+
+/* ---------- 5. TABLAS ---------- */
+
+/* Tabla del carrito (viene de la tabla "Compare plans" del Pricing) */
+.tabla-carrito {
+  border-collapse: collapse;   /* bordes simples entre celdas */
+  caption-side: bottom;        /* el título de la tabla va debajo */
+}
+
+.tabla-carrito th,
+.tabla-carrito td {
+  vertical-align: middle;
+  padding: 0.75rem 0.5rem;
+}
+
+.tabla-carrito thead th {
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  color: var(--color-marca);
+  border-bottom: 2px solid var(--color-marca);
+}
+
+/* Pseudo-clase :nth-child -> filas pares con fondo de color (efecto cebra) */
+.tabla-carrito tbody tr:nth-child(even) {
+  background-color: var(--color-marca-claro);
+}
+
+.tabla-carrito tbody tr:nth-child(even) > * {
+  background-color: transparent; /* Bootstrap pone fondo en las celdas */
+}
+
+/* Campo de cantidad estrecho y centrado */
+.tabla-carrito .cantidad {
+  width: 5rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Tabla de la factura (viene de la tabla del Dashboard) */
+.tabla-factura {
+  caption-side: top;
+  border: 1px solid var(--bs-border-color);
+}
+
+/* Columnas numéricas (cantidad, precio, importe) alineadas a la derecha.
+   :nth-child(n+3) = de la tercera columna en adelante */
+.tabla-factura th:nth-child(n + 3),
+.tabla-factura td:nth-child(n + 3),
+.tabla-factura tfoot td {
+  text-align: right;
+}
+
+.tabla-factura tfoot th {
+  text-align: right;
+  font-weight: normal;
+}
+
+/* Fila del total en las dos tablas */
+.fila-total th,
+.fila-total td {
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-top: 2px solid var(--color-marca);
+}
+
+/* ---------- 6. CONTENEDORES ---------- */
+
+/* Tarjetas del catálogo: modelo de caja, bordes redondeados y sombra */
 .tarjeta-producto {
   border: none;
   border-radius: var(--radio);
-  box-shadow: var(--sombra);
-  overflow: hidden;
-  /* Transición suave al pasar el ratón */
+  box-shadow: var(--sombra-suave);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .tarjeta-producto:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+  transform: translateY(-4px);
+  box-shadow: 0 1rem 2rem rgba(111, 66, 193, 0.25);
 }
 
-/* Zona superior con el icono del producto (en lugar de imagen) */
-.imagen-producto {
-  height: 160px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 4rem;
-  color: var(--color-principal);
-  background-color: hsl(186, 40%, 90%);
-}
-
-.precio {
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: var(--color-principal);
-}
-
-/* Precio antiguo tachado */
-.precio-antiguo {
-  text-decoration: line-through;
-  color: #999;
-  font-size: 0.9rem;
-}
-
-/* Botón propio con el color secundario */
-.btn-tienda {
-  background-color: var(--color-secundario);
-  color: #fff;
-  font-weight: 600;
-  border: none;
-}
-
-.btn-tienda:hover,
-.btn-tienda:focus {
-  background-color: rgb(235, 135, 40);
-  color: #fff;
-}
-
-/* ---------- 6. Tablas (carrito y factura) ---------- */
-.tabla-tienda {
-  border-collapse: collapse;
-  caption-side: top;
-}
-
-.tabla-tienda caption {
-  font-weight: 600;
-  color: var(--color-texto);
-}
-
-/* Selector de hijo directo (>) para la cabecera */
-.tabla-tienda > thead th {
-  background-color: var(--color-principal);
-  color: #fff;
-  text-transform: uppercase;
-  font-size: 0.85rem;
-}
-
-/* Pseudo-clase :nth-child para alternar el color de las filas */
-.tabla-tienda tbody tr:nth-child(even) {
-  background-color: hsl(186, 30%, 96%);
-}
-
-/* Celdas numéricas alineadas a la derecha */
-.tabla-tienda .numero {
-  text-align: right;
-  white-space: nowrap;
-}
-
-/* Campo de cantidad estrecho */
-.cantidad {
-  width: 4.5rem;
-}
-
-/* Caja del resumen del pedido */
-.resumen {
+/* Las tres tarjetas de envío del Pricing con la misma altura */
+#pagina-carrito .card {
+  height: calc(100% - 1.5rem);
   border-radius: var(--radio);
-  box-shadow: var(--sombra);
-  border-top: 5px solid var(--color-secundario);
 }
 
-/* ---------- 7. Formulario de envío ---------- */
-/* Selector de atributo: campos obligatorios */
-input[required],
-select[required] {
-  border-left: 4px solid var(--color-principal);
-}
-
-/* Pseudo-clase :focus para resaltar el campo activo */
-.form-control:focus,
-.form-select:focus {
-  border-color: var(--color-secundario);
-  box-shadow: 0 0 0 0.2rem rgba(255, 159, 67, 0.25);
-}
-
-/* Opción de envío: tarjeta seleccionable */
-.opcion-envio {
-  border: 2px solid #dee2e6;
-  border-radius: var(--radio);
-  padding: 1rem;
-  cursor: pointer;
-}
-
-/* Pseudo-clase :has() para marcar la opción elegida */
-.opcion-envio:has(input:checked) {
-  border-color: var(--color-principal);
-  background-color: hsl(186, 40%, 95%);
-}
-
-/* ---------- 8. Listas ---------- */
-/* Lista de ventajas con viñeta personalizada */
-.lista-ventajas {
-  list-style-type: none;
-  padding-left: 0;
-}
-
-.lista-ventajas li::before {
-  content: "✔ ";
-  color: var(--color-secundario);
-  font-weight: 700;
-}
-
-/* Lista numerada con números romanos (pasos de compra) */
-.lista-pasos {
-  list-style-type: upper-roman;
-  list-style-position: inside;
-}
-
-/* ---------- 9. Pie de página ---------- */
-footer {
-  background-color: #1b2a2f;
-  color: #cfd8dc;
-  font-size: 0.9rem;
-}
-
-footer a {
-  color: #cfd8dc;
-  text-decoration: none;
-}
-
-footer a:hover {
-  color: var(--color-secundario);
-  text-decoration: underline;
-}
-
-/* ---------- 10. Diseño adaptable e impresión ---------- */
-/* En pantallas pequeñas se reduce el título del hero */
-@media (max-width: 576px) {
-  .hero h1 {
-    font-size: 1.8rem;
-  }
-
-  .imagen-producto {
-    height: 120px;
-    font-size: 3rem;
+/* Resumen del carrito en el formulario de envío: se queda fijo al bajar */
+@media (min-width: 768px) {
+  .resumen-carrito {
+    position: sticky;
+    top: 1rem;
   }
 }
 
-/* Al imprimir la factura se ocultan menú, pie y botones */
+/* Cajas de datos de la factura con borde de color a la izquierda */
+.datos-factura .border {
+  border-left: 4px solid var(--color-marca) !important;
+  background-color: var(--bs-tertiary-bg);
+}
+
+/* Contenedor del formulario: ancho máximo en ch (caracteres) para la intro */
+#pagina-envio .lead {
+  max-width: 60ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Botones principales con el color de la tienda (sobrescribe a Bootstrap) */
+.btn-primary {
+  --bs-btn-bg: var(--color-marca);
+  --bs-btn-border-color: var(--color-marca);
+  --bs-btn-hover-bg: #59339d;
+  --bs-btn-hover-border-color: #59339d;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--color-marca);
+  --bs-btn-border-color: var(--color-marca);
+  --bs-btn-hover-bg: var(--color-marca);
+  --bs-btn-hover-border-color: var(--color-marca);
+}
+
+.text-bg-primary,
+.bg-primary {
+  background-color: var(--color-marca) !important;
+}
+
+.border-primary {
+  border-color: var(--color-marca) !important;
+}
+
+.text-primary {
+  color: var(--color-marca) !important;
+}
+
+/* ---------- 7. MEDIA QUERIES ---------- */
+
+/* Móvil: textos un poco más pequeños y tabla más compacta */
+@media (max-width: 575.98px) {
+  .display-4 {
+    font-size: 2.2rem;
+  }
+
+  .tabla-carrito th,
+  .tabla-carrito td {
+    padding: 0.4rem 0.25rem;
+  }
+
+  img.miniatura {
+    display: none;
+  }
+}
+
+/* Impresión: al imprimir la factura se ocultan el menú y los botones */
 @media print {
-  #barra-principal,
-  footer,
-  .no-imprimir {
+  header,
+  .sidebar,
+  .btn-toolbar,
+  .alert,
+  .dropdown {
     display: none !important;
   }
 
-  body {
-    background-color: #fff;
+  main {
+    width: 100% !important;
+    margin: 0 !important;
   }
 }

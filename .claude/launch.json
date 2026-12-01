@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "trabajo-bootstrap",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8765", "--directory", "DISEÑO DE INTERFACES WEB/U2/Trabajo Bootstrap"],
+      "port": 8765
+    }
+  ]
+}
