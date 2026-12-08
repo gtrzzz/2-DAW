@@ -1,0 +1,90 @@
+<!doctype html>
+<!-- Fuente del PDF de la Tarea 1 (Despliegue, Unidad 2). Se imprime con Edge headless. -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Práctica Unidad 2 - Hosts virtuales en Apache - Gutiérrez Mateos, Iván</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; color: #1e293b; line-height: 1.45; }
+  .portada { height: 250mm; display: flex; flex-direction: column; justify-content: center; text-align: center; page-break-after: always; }
+  .portada .mod { color: #64748b; text-transform: uppercase; letter-spacing: .06em; }
+  .portada h1 { font-size: 24pt; color: #0f4c81; margin: 6mm 0 10mm; }
+  .portada table { margin: 0 auto; font-size: 11.5pt; }
+  .portada td { padding: 1.2mm 3mm; text-align: left; }
+  .portada td:first-child { color: #64748b; text-align: right; }
+  h2 { color: #0f4c81; border-bottom: 2px solid #0f4c81; padding-bottom: 1mm; font-size: 13.5pt; margin-top: 7mm; }
+  section { page-break-before: always; }
+  pre { background: #f8fafc; border: 1px solid #e2e8f0; border-left: 3px solid #0f4c81; padding: 3mm; font: 8.5pt/1.4 Consolas, monospace; white-space: pre-wrap; }
+  figure { margin: 3mm 0 5mm; page-break-inside: avoid; }
+  figure img { max-width: 100%; max-height: 110mm; border: 1px solid #cbd5e1; display: block; margin: 0 auto; }
+  figcaption { text-align: center; font-size: 8.5pt; color: #64748b; margin-top: 1mm; }
+  table.datos { border-collapse: collapse; width: 100%; font-size: 9.5pt; }
+  table.datos th, table.datos td { border: 1px solid #cbd5e1; padding: 1.2mm 2mm; text-align: left; }
+  table.datos th { background: #e2e8f0; }
+</style>
+</head>
+<body>
+
+<div class="portada">
+  <div class="mod">Despliegue de Aplicaciones Web (0614) · 2º DAW</div>
+  <h1>Actividad práctica Unidad 2<br>Configuración de hosts virtuales en Apache</h1>
+  <table>
+    <tr><td>Alumno</td><td>Iván Gutiérrez Mateos</td></tr>
+    <tr><td>Centro</td><td>IES Kursaal</td></tr>
+    <tr><td>Sistema</td><td>Windows 11 · Apache 2.4.58 (XAMPP)</td></tr>
+    <tr><td>Sitios</td><td>sucursal1.local y sucursal2.local</td></tr>
+  </table>
+</div>
+
+<h2>Paso 1 · Carpetas y páginas web</h2>
+<p>He usado el Apache que trae XAMPP (Apache 2.4.58), así que la raíz de publicación es <code>C:\xampp\htdocs</code> en lugar de <code>C:\Apache24\htdocs</code>. Ahí he creado dos carpetas, cada una con su <code>index.html</code>, un título distinto y mi nombre:</p>
+<table class="datos">
+  <tr><th>Sitio</th><th>Carpeta (DocumentRoot)</th><th>Título</th></tr>
+  <tr><td>sucursal1.local</td><td>C:\xampp\htdocs\sucursal1\index.html</td><td>Bienvenido a la Sucursal 1</td></tr>
+  <tr><td>sucursal2.local</td><td>C:\xampp\htdocs\sucursal2\index.html</td><td>Bienvenido a la Sucursal 2</td></tr>
+</table>
+
+<h2>Paso 2 · Resolución local (archivo hosts)</h2>
+<p>Los dominios <code>.local</code> no existen en Internet, así que he añadido al final de <code>C:\Windows\System32\drivers\etc\hosts</code>, con el Bloc de notas abierto como administrador, dos líneas que los hacen apuntar a mi propio equipo (127.0.0.1):</p>
+<pre>127.0.0.1 sucursal1.local www.sucursal1.local
+127.0.0.1 sucursal2.local www.sucursal2.local</pre>
+<figure><img src="capturas/1_hosts.jpg"><figcaption>Captura 1 · Archivo hosts modificado con los dos dominios apuntando a 127.0.0.1</figcaption></figure>
+
+<section>
+<h2>Paso 3 · VirtualHosts en Apache</h2>
+<p>En XAMPP la línea <code>Include conf/extra/httpd-vhosts.conf</code> de <code>httpd.conf</code> ya viene habilitada (sin <code>#</code>), así que solo he tenido que añadir los bloques al final de <code>C:\xampp\apache\conf\extra\httpd-vhosts.conf</code>. Apache usa el primer VirtualHost como sitio por defecto, así que he puesto antes uno para <code>localhost</code>: de lo contrario, <code>http://localhost</code> mostraría la Sucursal 1.</p>
+<pre>&lt;VirtualHost *:80&gt;
+    DocumentRoot "C:/xampp/htdocs"
+    ServerName localhost
+&lt;/VirtualHost&gt;
+
+&lt;VirtualHost *:80&gt;
+    DocumentRoot "C:/xampp/htdocs/sucursal1"
+    ServerName www.sucursal1.local
+    ServerAlias sucursal1.local
+&lt;/VirtualHost&gt;
+
+&lt;VirtualHost *:80&gt;
+    DocumentRoot "C:/xampp/htdocs/sucursal2"
+    ServerName www.sucursal2.local
+    ServerAlias sucursal2.local
+&lt;/VirtualHost&gt;</pre>
+<figure><img src="capturas/2a_httpd-vhosts.jpg"><figcaption>Captura 2 (a) · Los dos bloques &lt;VirtualHost&gt; con DocumentRoot, ServerName y ServerAlias en httpd-vhosts.conf</figcaption></figure>
+</section>
+
+<section>
+<p>Para comprobar la sintaxis he ejecutado <code>httpd.exe -t</code> en <code>C:\xampp\apache\bin</code>, que devuelve <strong>Syntax OK</strong>. También he ejecutado <code>httpd.exe -S</code>, que lista los hosts virtuales cargados: aparecen <code>www.sucursal1.local</code> y <code>www.sucursal2.local</code> con sus alias. Después he reiniciado Apache para aplicar los cambios.</p>
+<figure><img src="capturas/2b_httpd_-t.jpg"><figcaption>Captura 2 (b) · httpd.exe -t devuelve "Syntax OK" y httpd.exe -S muestra los dos VirtualHost</figcaption></figure>
+</section>
+
+<section>
+<h2>Comprobación en el navegador</h2>
+<p>Con Apache en marcha, cada dominio sirve su propia carpeta por HTTP (la barra de direcciones indica "No seguro" porque es <code>http://</code>, no <code>file://</code>):</p>
+<figure><img src="capturas/3_sucursal1.jpg"><figcaption>Captura 3 · http://sucursal1.local muestra la Sucursal 1 con mi nombre</figcaption></figure>
+<figure><img src="capturas/4_sucursal2.jpg"><figcaption>Captura 4 · http://sucursal2.local muestra la Sucursal 2 con mi nombre</figcaption></figure>
+<p>Con esto un solo servidor Apache, con una sola IP y el puerto 80, atiende dos sitios distintos: decide cuál servir según el nombre que llega en la cabecera <code>Host</code> de la petición HTTP (hosts virtuales basados en nombre).</p>
+</section>
+
+</body>
+</html>
