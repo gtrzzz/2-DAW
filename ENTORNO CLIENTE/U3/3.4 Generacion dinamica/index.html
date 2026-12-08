@@ -1,0 +1,58 @@
+<!doctype html>
+<!--
+  Tarea 3.4 - Generación dinámica de textos y marcado en el documento
+  Actividades 3.4.1, 3.4.2 y 3.4.3 en una sola página (cada una en su sección).
+  Autor: Iván Gutiérrez Mateos
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.4 - Generación dinámica del DOM</title>
+  <link rel="stylesheet" href="estilos.css">
+  <style>
+    section { margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid #e2e8f0; }
+    .contenedor { min-height: 2.5rem; margin-top: 0.8rem; padding: 0.6rem 1rem; background: #f1f5f9; border-left: 4px solid #0f4c81; }
+    input[type="text"] { width: 100%; max-width: 520px; }
+  </style>
+</head>
+<body>
+  <h1>3.4 · Generación dinámica del DOM</h1>
+
+  <!-- ===================== 3.4.1 ===================== -->
+  <section>
+    <h2>3.4.1 · Generar lista con createElement</h2>
+    <button id="btnGenerarLista">Generar Lista</button>
+    <div id="contenedorLista" class="contenedor"></div>
+  </section>
+
+  <!-- ===================== 3.4.2 ===================== -->
+  <section>
+    <h2>3.4.2 · Lista de tareas (append, prepend, replaceChildren)</h2>
+    <ul id="listaTareas">
+      <li>Tarea inicial</li>
+    </ul>
+    <input type="text" id="textoTarea" placeholder="Escribe una tarea">
+    <div>
+      <button id="btnFinal">Añadir al final</button>
+      <button id="btnPrincipio">Añadir al principio</button>
+      <button id="btnReiniciar">Reiniciar lista</button>
+    </div>
+  </section>
+
+  <!-- ===================== 3.4.3 ===================== -->
+  <section>
+    <h2>3.4.3 · textContent vs innerHTML</h2>
+    <input type="text" id="textoInsertar"
+      value='<strong>Texto en Negrita</strong> y <span style="color:red;">Color Rojo</span>'>
+    <div>
+      <button id="btnSeguro">Insertar como Texto Seguro</button>
+      <button id="btnHtml">Insertar como HTML</button>
+    </div>
+    <div id="destino" class="contenedor"></div>
+    <p id="explicacion"></p>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<!--
+  Tarea 3.1 - Actividades 3.1.1 y 3.1.2 (Math.random, crypto y función genérica)
+  Autor: Iván Gutiérrez Mateos
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.1.1 y 3.1.2 - Números aleatorios</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <h1>3.1.1 y 3.1.2 · Números aleatorios</h1>
+
+  <h2>Actividad 3.1.1 · Rangos de Math.random()</h2>
+  <table>
+    <thead>
+      <tr><th>Función</th><th>Rango [min, max]</th><th>Decimales</th><th>Por qué</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>funcionA</td><td>[10, 20]</td><td>0</td><td>floor(r·11) da 0..10 y se suma 10</td></tr>
+      <tr><td>funcionB</td><td>[0, 1]</td><td>1</td><td>0..10 dividido entre 10 → 0.0, 0.1 … 1.0</td></tr>
+      <tr><td>funcionC</td><td>[5, 15]</td><td>2</td><td>500..1500 dividido entre 100 → 5.00 … 15.00</td></tr>
+      <tr><td>funcionD</td><td>[1, 6]</td><td>0</td><td>floor(r·6) da 0..5 y se suma 1 (un dado)</td></tr>
+      <tr><td>funcionE</td><td>[-1, 1]</td><td>3</td><td>-1000..1000 dividido entre 1000 → -1.000 … 1.000</td></tr>
+      <tr><td>numeroA</td><td>[0, 100]</td><td>0</td><td>floor(r·101) da 0..100</td></tr>
+      <tr><td>numeroB</td><td>[0, 1]</td><td>0</td><td>floor(r·2) da 0 o 1 (cara o cruz)</td></tr>
+      <tr><td>F</td><td>[0, 1]</td><td>Hasta ~16</td><td>Entero 0..2⁵³-1 dividido entre el máximo: decimal continuo</td></tr>
+    </tbody>
+  </table>
+
+  <p>Pulsa para comprobarlo con 10.000 tiradas de cada función (mínimo y máximo obtenidos):</p>
+  <button id="btnComprobar">Comprobar rangos (Math.random)</button>
+  <button id="btnComprobarSegura">Comprobar rangos (crypto)</button>
+  <div id="salidaRangos" class="salida">Sin ejecutar.</div>
+
+  <h2>Actividad 3.1.2 · generarAleatorio(min, max, decimales, modo)</h2>
+  <label>Mínimo <input id="min" type="number" step="any" value="0.125"></label>
+  <label>Máximo <input id="max" type="number" step="any" value="0.875"></label>
+  <label>Decimales <input id="dec" type="number" min="0" value="3"></label>
+  <label>Modo
+    <select id="modo">
+      <option value="normal">normal (Math.random)</option>
+      <option value="segura">segura (cryptoRandomFloat)</option>
+    </select>
+  </label>
+  <button id="btnGenerar">Generar</button>
+  <div id="salidaGenerar" class="salida">Sin ejecutar.</div>
+
+  <script src="aleatorios.js"></script>
+  <script>
+    // Prueba de rangos: ejecuta cada función muchas veces y guarda el mínimo y el máximo
+    function probarRangos(funciones) {
+      let texto = "";
+      for (const [nombre, fn] of Object.entries(funciones)) {
+        let min = Infinity, max = -Infinity;
+        for (let i = 0; i < 10000; i++) {
+          const n = fn();
+          if (n < min) min = n;
+          if (n > max) max = n;
+        }
+        texto += `${nombre.padEnd(8)} → mín ${min}   máx ${max}\n`;
+      }
+      document.getElementById("salidaRangos").textContent = texto;
+    }
+
+    document.getElementById("btnComprobar").addEventListener("click", () =>
+      probarRangos({ funcionA, funcionB, funcionC, funcionD, funcionE, numeroA, numeroB, F })
+    );
+    document.getElementById("btnComprobarSegura").addEventListener("click", () =>
+      probarRangos(segura)
+    );
+
+    document.getElementById("btnGenerar").addEventListener("click", () => {
+      const salida = document.getElementById("salidaGenerar");
+      try {
+        const n = generarAleatorio(
+          Number(document.getElementById("min").value),
+          Number(document.getElementById("max").value),
+          Number(document.getElementById("dec").value),
+          document.getElementById("modo").value
+        );
+        salida.className = "salida";
+        salida.textContent = `Resultado: ${n}  (typeof: ${typeof n})`;
+      } catch (e) {
+        salida.className = "salida error";
+        salida.textContent = `Error: ${e.message}`;
+      }
+    });
+  </script>
+</body>
+</html>

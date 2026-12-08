@@ -1,0 +1,34 @@
+/* Estilos comunes de las actividades de la tarea 3.7 */
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 820px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  line-height: 1.5;
+  color: #1e293b;
+}
+h1 { color: #0f4c81; }
+button {
+  padding: 0.5rem 1rem;
+  margin: 0.25rem 0.25rem 0.25rem 0;
+  border: none;
+  border-radius: 6px;
+  background: #0f4c81;
+  color: #fff;
+  cursor: pointer;
+}
+button:hover { background: #0b3a63; }
+input, select { padding: 0.4rem; margin: 0.25rem 0; }
+label { display: block; margin-top: 0.6rem; }
+.salida {
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  background: #f1f5f9;
+  border-left: 4px solid #0f4c81;
+  white-space: pre-wrap;
+  font-family: Consolas, monospace;
+}
+.error { border-left-color: #dc2626; color: #991b1b; background: #fef2f2; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #cbd5e1; padding: 0.4rem 0.6rem; text-align: left; }
+th { background: #e2e8f0; }

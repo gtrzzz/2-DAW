@@ -1,0 +1,84 @@
+<!doctype html>
+<!--
+  Tarea 3.3 - Actividad 3.3.4: control de una ventana secundaria (window.open)
+  Autor: Iván Gutiérrez Mateos
+  Nota: Chrome y Edge solo dejan mover y redimensionar ventanas abiertas con
+  window.open() como ventana emergente (con medidas), no pestañas normales.
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.3.4 - Ventana principal</title>
+  <link rel="stylesheet" href="ej3-3.css">
+  <style>
+    button { padding: 0.5rem 1rem; margin: 0.25rem; border: none; border-radius: 6px; background: #0f4c81; color: #fff; cursor: pointer; }
+    #estado { margin-top: 1rem; padding: 0.8rem; background: #f1f5f9; border-left: 4px solid #0f4c81; font-family: Consolas, monospace; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>3.3.4 · Ventana principal</h1>
+
+  <button id="btnAbrir">Abrir ventana auxiliar</button>
+  <button id="btnAgrandar">Agrandar +40 px</button>
+  <button id="btnBajar">Bajar 30 px</button>
+  <button id="btnFoco">Traer al frente</button>
+  <button id="btnCerrar">Cerrar</button>
+
+  <div id="estado">Ventana auxiliar sin abrir.</div>
+
+  <script>
+    "use strict";
+    let auxiliar = null; // referencia a la ventana secundaria
+    const estado = document.getElementById("estado");
+
+    function informar(texto) {
+      estado.textContent = texto;
+    }
+
+    /** Comprueba que la ventana existe y no se ha cerrado antes de usarla. */
+    function ventanaDisponible() {
+      if (!auxiliar || auxiliar.closed) {
+        informar("Primero abre la ventana auxiliar.");
+        return false;
+      }
+      return true;
+    }
+
+    document.getElementById("btnAbrir").addEventListener("click", () => {
+      auxiliar = window.open("auxiliar.html", "auxiliar", "width=500,height=400,left=100,top=100");
+      // Si el bloqueador de pop-ups actúa, window.open devuelve null (o una ventana ya cerrada)
+      if (!auxiliar || auxiliar.closed || typeof auxiliar.closed === "undefined") {
+        informar("⚠ El navegador ha bloqueado la ventana emergente. Permite los pop-ups para este sitio.");
+      } else {
+        informar("Ventana auxiliar abierta (500 × 400 px).");
+      }
+    });
+
+    document.getElementById("btnAgrandar").addEventListener("click", () => {
+      if (!ventanaDisponible()) return;
+      auxiliar.resizeBy(40, 40); // +40 px de ancho y de alto
+      // El sistema operativo tarda un momento en aplicar el cambio: se leen las medidas después
+      setTimeout(() => informar(`Agrandada: ${auxiliar.outerWidth} × ${auxiliar.outerHeight} px`), 300);
+    });
+
+    document.getElementById("btnBajar").addEventListener("click", () => {
+      if (!ventanaDisponible()) return;
+      auxiliar.moveBy(0, 30); // 30 px hacia abajo
+      setTimeout(() => informar(`Movida: posición (${auxiliar.screenX}, ${auxiliar.screenY})`), 300);
+    });
+
+    document.getElementById("btnFoco").addEventListener("click", () => {
+      if (!ventanaDisponible()) return;
+      auxiliar.focus();
+      informar("Ventana auxiliar traída al frente.");
+    });
+
+    document.getElementById("btnCerrar").addEventListener("click", () => {
+      if (!ventanaDisponible()) return;
+      auxiliar.close();
+      informar("Ventana auxiliar cerrada.");
+    });
+  </script>
+</body>
+</html>

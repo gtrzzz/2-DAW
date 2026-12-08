@@ -1,0 +1,74 @@
+<!doctype html>
+<!--
+  Tarea 3.1 - Actividad 3.1.3: Validador de facturación y conversión numérica
+  Autor: Iván Gutiérrez Mateos
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.1.3 - Validador de facturación</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <h1>3.1.3 · Validador de facturación</h1>
+
+  <form id="formFactura">
+    <label>Precio sin IVA (admite "12,50", "12.50" o "12,50 €")
+      <input id="precio" type="text" value=" 12,50 € ">
+    </label>
+    <label>IVA (%)
+      <input id="iva" type="text" value="21">
+    </label>
+    <button type="submit">Calcular</button>
+  </form>
+  <div id="resultado" class="salida">Introduce un precio y pulsa Calcular.</div>
+
+  <script>
+    "use strict";
+
+    /**
+     * Limpia un texto numérico: quita espacios con trim(), cambia la coma por punto
+     * y descarta caracteres sobrantes al final (por ejemplo "€").
+     * parseFloat() lee el número del principio y se para en el primer carácter no válido.
+     * @param {string} texto
+     * @returns {number} El número leído o NaN.
+     */
+    function limpiarNumero(texto) {
+      const normalizado = texto.trim().replace(",", ".");
+      return Number.parseFloat(normalizado);
+    }
+
+    document.getElementById("formFactura").addEventListener("submit", (e) => {
+      e.preventDefault(); // que no se recargue la página
+      const salida = document.getElementById("resultado");
+
+      const precio = limpiarNumero(document.getElementById("precio").value);
+      // Si el IVA viene vacío se usa 21 por defecto
+      const ivaTexto = document.getElementById("iva").value.trim();
+      const iva = ivaTexto === "" ? 21 : limpiarNumero(ivaTexto);
+
+      // Validación estricta: tiene que ser un número real, finito y positivo
+      if (Number.isNaN(precio) || !Number.isFinite(precio) || precio <= 0) {
+        salida.className = "salida error";
+        salida.textContent = "El precio no es una cifra positiva válida.";
+        return;
+      }
+      if (Number.isNaN(iva) || !Number.isFinite(iva) || iva < 0) {
+        salida.className = "salida error";
+        salida.textContent = "El porcentaje de IVA no es válido.";
+        return;
+      }
+
+      const cuotaIva = precio * iva / 100;
+      const pvp = precio + cuotaIva;
+
+      salida.className = "salida";
+      salida.textContent =
+        `Base imponible: ${precio.toFixed(2)} €\n` +
+        `IVA (${iva} %):   ${cuotaIva.toFixed(2)} €\n` +
+        `PVP total:      ${pvp.toFixed(2)} €`;
+    });
+  </script>
+</body>
+</html>

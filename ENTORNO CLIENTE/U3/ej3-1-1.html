@@ -1,0 +1,30 @@
+<!doctype html>
+<!--
+  Tarea 3.1.1 - Gestor de plazos de matrícula con Temporal
+  Autor: Iván Gutiérrez Mateos
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.1.1 - Gestor de plazos con Temporal</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 820px; margin: 2rem auto; padding: 0 1rem; color: #1e293b; }
+    h1 { color: #0f4c81; }
+    #salida { padding: 1rem; background: #f1f5f9; border-left: 4px solid #0f4c81; white-space: pre-wrap; font-family: Consolas, monospace; }
+  </style>
+  <script>
+    // Si el navegador no tiene Temporal de forma nativa, se carga el polyfill oficial
+    if (typeof Temporal === "undefined") {
+      document.write('<script src="https://cdn.jsdelivr.net/npm/@js-temporal/polyfill@0.5.1/dist/index.umd.js"><\/script>');
+      document.write("<script>window.Temporal = temporal.Temporal;<\/script>");
+    }
+  </script>
+</head>
+<body>
+  <h1>3.1.1 · Gestor de plazos de matrícula (Temporal)</h1>
+  <p>IES Kursaal · Calendario de pruebas libres y reclamaciones. También se muestra en la consola (F12).</p>
+  <div id="salida"></div>
+  <script src="ej3-1-1.js"></script>
+</body>
+</html>

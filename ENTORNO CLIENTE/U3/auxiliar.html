@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- Tarea 3.3 - Actividad 3.3.4: ventana secundaria abierta desde principal.html -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>3.3.4 - Ventana auxiliar</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 1.5rem; background: #e0f2fe; color: #0c4a6e; }
+    #medidas { font-family: Consolas, monospace; }
+  </style>
+</head>
+<body>
+  <h1>Ventana auxiliar</h1>
+  <p>Esta ventana se controla desde la principal.</p>
+  <p id="medidas"></p>
+  <script>
+    // Muestra el tamaño y la posición actuales; se actualiza al moverla o redimensionarla
+    function actualizar() {
+      document.getElementById("medidas").textContent =
+        `Tamaño: ${outerWidth} × ${outerHeight} px · Posición: (${screenX}, ${screenY})`;
+    }
+    actualizar();
+    window.addEventListener("resize", actualizar);
+    setInterval(actualizar, 500); // moveBy() no lanza ningún evento
+  </script>
+</body>
+</html>

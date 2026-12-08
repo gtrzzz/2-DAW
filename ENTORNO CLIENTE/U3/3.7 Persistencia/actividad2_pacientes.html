@@ -1,0 +1,71 @@
+<!doctype html>
+<!--
+  Tarea 3.7 - Actividad 3.7.2: la actividad 3.5.1 (alta de pacientes) con persistencia
+  en sessionStorage o localStorage, a elección del usuario.
+  Autor: Iván Gutiérrez Mateos
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.7.2 - Alta de pacientes persistente</title>
+  <link rel="stylesheet" href="estilos.css">
+  <style>
+    dialog { border: none; border-radius: 10px; padding: 1.5rem; width: min(420px, 90vw); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); }
+    dialog::backdrop { background: rgba(15, 23, 42, 0.55); } /* fondo oscurecido: no se puede usar */
+    dialog label { display: block; margin-top: 0.8rem; }
+    dialog input, dialog select { width: 100%; box-sizing: border-box; }
+    .acciones { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1.2rem; }
+    .secundario { background: #64748b; }
+    #aviso { margin-top: 0.8rem; color: #475569; }
+  </style>
+</head>
+<body>
+  <h1>Clínica · Alta de pacientes</h1>
+  <button id="btn-abrir-modal">➕ Nueva cita</button>
+  <!-- 3.7.2: dónde se guardan las citas -->
+  <label>Guardar las citas en
+    <select id="almacen">
+      <option value="local">localStorage (permanente)</option>
+      <option value="session">sessionStorage (solo esta pestaña)</option>
+    </select>
+  </label>
+  <button id="btn-borrar" class="secundario">Borrar todas las citas</button>
+  <p id="aviso"></p>
+
+  <table id="tabla-pacientes">
+    <thead>
+      <tr><th>ID</th><th>Nombre completo</th><th>Especialidad</th><th>Fecha</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <dialog id="modal-paciente">
+    <!-- method="dialog": al enviar, el formulario cierra el diálogo sin recargar la página -->
+    <form method="dialog" id="form-paciente">
+      <h2>Nueva cita</h2>
+      <label>Nombre completo
+        <input type="text" name="nombre" required>
+      </label>
+      <label>Especialidad
+        <select name="especialidad">
+          <option>Cardiología</option>
+          <option>Dermatología</option>
+          <option>Traumatología</option>
+          <option>Pediatría</option>
+        </select>
+      </label>
+      <label>Fecha de cita
+        <input type="date" name="fecha" required>
+      </label>
+      <div class="acciones">
+        <!-- formnovalidate: "Cancelar" cierra aunque los campos estén vacíos -->
+        <button type="submit" value="cancelar" formnovalidate class="secundario">Cancelar</button>
+        <button type="submit" value="guardar">Guardar cita</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="actividad2_pacientes.js"></script>
+</body>
+</html>

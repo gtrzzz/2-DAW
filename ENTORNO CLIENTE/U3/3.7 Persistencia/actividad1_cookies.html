@@ -1,0 +1,44 @@
+<!doctype html>
+<!--
+  Tarea 3.7 - Actividad 3.7.1: probar la biblioteca utilidades-cookies.js
+  Autor: Iván Gutiérrez Mateos
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.7.1 - Utilidades de cookies</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <h1>3.7.1 · Utilidades de cookies</h1>
+  <label>Valor para la cookie "alumnoActual"
+    <input id="valor" type="text" value="Ana López; 2º DAW">
+  </label>
+  <button id="btnGuardar">setCookie (7 días)</button>
+  <button id="btnLeer">getCookie</button>
+  <button id="btnBorrar">deleteCookie</button>
+  <div id="salida" class="salida">Sin acciones todavía.</div>
+
+  <script src="utilidades-cookies.js"></script>
+  <script>
+    "use strict";
+    const salida = document.getElementById("salida");
+    const mostrar = (accion) => {
+      salida.textContent =
+        `${accion}\n\ngetCookie("alumnoActual") → ${JSON.stringify(getCookie("alumnoActual"))}\n` +
+        `document.cookie → "${document.cookie}"`;
+    };
+
+    document.getElementById("btnGuardar").addEventListener("click", () => {
+      setCookie("alumnoActual", document.getElementById("valor").value, 7, "/");
+      mostrar("Cookie guardada (el valor va codificado con encodeURIComponent).");
+    });
+    document.getElementById("btnLeer").addEventListener("click", () => mostrar("Lectura de la cookie."));
+    document.getElementById("btnBorrar").addEventListener("click", () => {
+      deleteCookie("alumnoActual", "/");
+      mostrar("Cookie borrada con max-age=0.");
+    });
+  </script>
+</body>
+</html>

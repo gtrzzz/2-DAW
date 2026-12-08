@@ -1,0 +1,82 @@
+<!doctype html>
+<!--
+  Tarea 3.2 - Actividad 3.2.3: Monitor de conectividad (online / offline)
+  Autor: Iván Gutiérrez Mateos
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.2.3 - Network Status Monitor</title>
+  <link rel="stylesheet" href="estilos.css">
+  <style>
+    #indicador {
+      display: inline-block;
+      margin: 1rem 0;
+      padding: 0.8rem 1.4rem;
+      border-radius: 999px;
+      color: #fff;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .online { background: #16a34a; }
+    .offline { background: #dc2626; }
+    #btnSoporte { background: #b91c1c; }
+  </style>
+</head>
+<body>
+  <h1>3.2.3 · Network Status Monitor</h1>
+  <p>Para probarlo: DevTools (F12) → pestaña <strong>Network</strong> → desplegable <em>No throttling</em> → <strong>Offline</strong>.</p>
+
+  <div id="indicador">Comprobando…</div>
+
+  <h2>Registro de cortes de red</h2>
+  <table>
+    <thead><tr><th>#</th><th>Evento</th><th>Fecha y hora (Temporal)</th></tr></thead>
+    <tbody id="registro"></tbody>
+  </table>
+
+  <p><button id="btnSoporte">🚨 Ir a soporte técnico</button></p>
+
+  <script>
+    "use strict";
+    const indicador = document.getElementById("indicador");
+    const registro = document.getElementById("registro");
+    let contador = 0;
+
+    /** Cambia el color y el texto del indicador según el estado de la red. */
+    function pintarEstado(conectado) {
+      indicador.className = conectado ? "online" : "offline";
+      indicador.textContent = conectado ? "Conexión Estable" : "Sin Conexión";
+    }
+
+    /** Añade una fila a la tabla con la fecha y hora exactas del evento. */
+    function registrar(evento) {
+      // Temporal.Now.plainDateTimeISO() da la fecha y hora locales actuales
+      const ahora = Temporal.Now.plainDateTimeISO().round({ smallestUnit: "second" });
+      const fila = registro.insertRow();
+      fila.insertCell().textContent = ++contador;
+      fila.insertCell().textContent = evento;
+      fila.insertCell().textContent = ahora.toLocaleString("es-ES");
+    }
+
+    // Eventos de ventana que pide el enunciado
+    window.ononline = () => {
+      pintarEstado(true);
+      registrar("✅ Conexión recuperada");
+    };
+    window.onoffline = () => {
+      pintarEstado(false);
+      registrar("❌ Corte de red");
+    };
+
+    // Estado inicial al cargar la página
+    pintarEstado(navigator.onLine);
+
+    // replace() sustituye la página actual en el historial: con "Atrás" no se vuelve aquí
+    document.getElementById("btnSoporte").addEventListener("click", () => {
+      location.replace("soporte.html");
+    });
+  </script>
+</body>
+</html>

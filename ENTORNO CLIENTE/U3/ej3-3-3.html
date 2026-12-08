@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!--
+  Tarea 3.3 - Actividad 3.3.3: ejemplo completo de manipulación de clases, ampliado con
+  A) estado de error (replace + CSS) y B) texto dinámico del botón de modo oscuro (contains).
+  Autor: Iván Gutiérrez Mateos
+-->
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.3.3 - Práctica Básica: classList</title>
+  <!-- 1. Framework base -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <!-- 2. Nuestros estilos personalizados -->
+  <link rel="stylesheet" href="ej3-3-3.css">
+</head>
+<body>
+  <main class="container">
+    <h2>Panel de Control Básico</h2>
+
+    <!-- Botones de acción -->
+    <div role="group">
+      <button id="btn-oscuro" class="secondary">Modo Oscuro</button>
+      <button id="btn-ocultar" class="contrast">Ocultar / Mostrar</button>
+      <button id="btn-exito">Completar Tarea</button>
+      <!-- A) Nuevo botón de error -->
+      <button id="btn-error">Marcar Error</button>
+      <button id="btn-borde" class="outline">Resaltar</button>
+      <button id="btn-reset" class="secondary outline">Reiniciar</button>
+    </div>
+
+    <!-- Elemento objetivo que cambiará de estado -->
+    <article id="tarjeta" class="caja estado-pendiente">
+      Estado actual: Tarea pendiente de revisión.
+    </article>
+  </main>
+
+  <!-- Cargamos el script al final del body -->
+  <script src="ej3-3-3.js"></script>
+</body>
+</html>

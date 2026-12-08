@@ -1,0 +1,61 @@
+<!doctype html>
+<!--
+  Tarea 3.2 - Actividades 3.2.1 (auditar entorno) y 3.2.2 (analizador de URLs)
+  Autor: Iván Gutiérrez Mateos
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.2.1 y 3.2.2 - BOM</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <h1>3.2.1 · Auditar entorno</h1>
+  <button id="btnAuditar">Auditar Entorno</button>
+  <div id="auditoria" class="salida">Pulsa el botón para leer los datos del BOM.</div>
+
+  <h1>3.2.2 · Analizador de URLs</h1>
+  <p>Prueba a añadir parámetros a la dirección, por ejemplo <code>?curso=2&amp;modulo=DWEC</code>, y pulsa Recargar.</p>
+  <table id="tablaUrl">
+    <tbody></tbody>
+  </table>
+  <button id="btnRecargar">Recargar página (location.reload)</button>
+
+  <script>
+    "use strict";
+
+    // ---------------- 3.2.1: datos del navegador (navigator), ventana (window) y monitor (screen)
+    document.getElementById("btnAuditar").addEventListener("click", () => {
+      document.getElementById("auditoria").textContent =
+        `Idioma del navegador:      ${navigator.language}\n` +
+        `¿Conectado a internet?:    ${navigator.onLine ? "Sí" : "No"}\n` +
+        `Ventana (interior):        ${window.innerWidth} × ${window.innerHeight} px\n` +
+        `Resolución del monitor:    ${screen.width} × ${screen.height} px`;
+    });
+
+    // ---------------- 3.2.2: descomponer la URL actual con window.location
+    function analizarUrl() {
+      const params = new URLSearchParams(location.search);
+      // Listado de parámetros "clave = valor"; si no hay, se indica
+      const listado = [...params].map(([clave, valor]) => `${clave} = ${valor}`).join("<br>") || "(sin parámetros)";
+
+      const filas = [
+        ["URL completa (href)", location.href],
+        ["Protocolo", location.protocol],
+        ["Servidor (hostname)", location.hostname],
+        ["Puerto", location.port || "(por defecto)"],
+        ["Ruta (pathname)", decodeURIComponent(location.pathname)],
+        ["Búsqueda (search)", location.search || "(vacía)"],
+        ["Parámetros", listado],
+      ];
+      document.querySelector("#tablaUrl tbody").innerHTML = filas
+        .map(([nombre, valor]) => `<tr><th>${nombre}</th><td>${valor}</td></tr>`)
+        .join("");
+    }
+    analizarUrl();
+
+    document.getElementById("btnRecargar").addEventListener("click", () => location.reload());
+  </script>
+</body>
+</html>

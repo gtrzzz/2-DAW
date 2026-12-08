@@ -1,0 +1,76 @@
+<!doctype html>
+<!--
+  Tarea 3.7 - Actividad 3.7.3: lista de tareas pendientes persistente con localStorage
+  Autor: Iván Gutiérrez Mateos
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.7.3 - Tareas pendientes de clase</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <h1>3.7.3 · Tareas pendientes de clase</h1>
+  <p>Recarga la página (F5) o cierra el navegador: las tareas siguen ahí.</p>
+  <input id="nuevaTarea" type="text" placeholder="Nueva tarea">
+  <button id="btnAnadir">Añadir</button>
+  <button id="btnLimpiar">Limpiar Todo</button>
+  <ul id="lista"></ul>
+  <div id="json" class="salida"></div>
+
+  <script>
+    "use strict";
+    const CLAVE = "tareas_clase";
+    const lista = document.getElementById("lista");
+    const campo = document.getElementById("nuevaTarea");
+
+    /** Lee el array guardado. Si no hay nada (o está corrupto) devuelve []. */
+    function leerTareas() {
+      try {
+        return JSON.parse(localStorage.getItem(CLAVE)) ?? [];
+      } catch {
+        return [];
+      }
+    }
+
+    /** localStorage solo guarda texto: el array se convierte con JSON.stringify. */
+    function guardarTareas(tareas) {
+      localStorage.setItem(CLAVE, JSON.stringify(tareas));
+    }
+
+    /** Reconstruye la lista del DOM a partir del array. */
+    function pintar() {
+      const tareas = leerTareas();
+      lista.replaceChildren(
+        ...tareas.map((t) => {
+          const li = document.createElement("li");
+          li.textContent = t;
+          return li;
+        })
+      );
+      document.getElementById("json").textContent =
+        `localStorage["${CLAVE}"] = ${localStorage.getItem(CLAVE) ?? "null"}`;
+    }
+
+    document.getElementById("btnAnadir").addEventListener("click", () => {
+      const texto = campo.value.trim();
+      if (!texto) return;
+      const tareas = leerTareas();
+      tareas.push(texto);
+      guardarTareas(tareas);
+      campo.value = "";
+      pintar();
+    });
+
+    document.getElementById("btnLimpiar").addEventListener("click", () => {
+      localStorage.removeItem(CLAVE); // borra la clave del almacenamiento
+      lista.replaceChildren(); // y vacía el contenedor del DOM
+      pintar();
+    });
+
+    // Al cargar la página se reconstruye la lista desde localStorage
+    pintar();
+  </script>
+</body>
+</html>

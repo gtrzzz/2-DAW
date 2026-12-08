@@ -1,0 +1,98 @@
+<!doctype html>
+<!--
+  Tarea 3.7 - Actividad 3.7.4: carrito de compras reactivo multipestaña
+  Autor: Iván Gutiérrez Mateos
+  Abre esta página en DOS pestañas: lo que añadas en una aparece en la otra al instante.
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.7.4 - Carrito multipestaña</title>
+  <link rel="stylesheet" href="estilos.css">
+  <style>
+    .productos { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .resumen { font-size: 1.2rem; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+  <h1>3.7.4 · Tienda de componentes del departamento</h1>
+  <div class="productos" id="productos"></div>
+
+  <p class="resumen">Artículos: <strong id="numArticulos">0</strong> · Total: <strong id="total">0.00 €</strong></p>
+  <table>
+    <thead><tr><th>ID</th><th>Producto</th><th>Precio</th></tr></thead>
+    <tbody id="tablaCarrito"></tbody>
+  </table>
+  <p><button id="btnVaciar">Vaciar carrito</button></p>
+  <p id="sync"></p>
+
+  <script>
+    "use strict";
+    const CLAVE = "carrito_tienda";
+    const CATALOGO = [
+      { id: 101, nombre: "Cable Cat 6A", precio: 4.5 },
+      { id: 102, nombre: "Switch 8 puertos", precio: 24.9 },
+      { id: 103, nombre: "Ratón USB", precio: 9.95 },
+      { id: 104, nombre: "Memoria USB 64 GB", precio: 7.2 },
+    ];
+
+    function leerCarrito() {
+      try {
+        return JSON.parse(localStorage.getItem(CLAVE)) ?? [];
+      } catch {
+        return [];
+      }
+    }
+
+    /** Pinta la tabla, el número de artículos y el importe total. */
+    function pintarCarrito() {
+      const carrito = leerCarrito();
+      document.getElementById("tablaCarrito").replaceChildren(
+        ...carrito.map((p) => {
+          const fila = document.createElement("tr");
+          for (const v of [p.id, p.nombre, `${p.precio.toFixed(2)} €`]) {
+            const td = document.createElement("td");
+            td.textContent = v;
+            fila.appendChild(td);
+          }
+          return fila;
+        })
+      );
+      const total = carrito.reduce((suma, p) => suma + p.precio, 0);
+      document.getElementById("numArticulos").textContent = carrito.length;
+      document.getElementById("total").textContent = `${total.toFixed(2)} €`;
+    }
+
+    // Botones del catálogo
+    for (const producto of CATALOGO) {
+      const boton = document.createElement("button");
+      boton.textContent = `+ ${producto.nombre} (${producto.precio.toFixed(2)} €)`;
+      boton.addEventListener("click", () => {
+        const carrito = leerCarrito();
+        carrito.push(producto);
+        localStorage.setItem(CLAVE, JSON.stringify(carrito));
+        pintarCarrito();
+      });
+      document.getElementById("productos").appendChild(boton);
+    }
+
+    document.getElementById("btnVaciar").addEventListener("click", () => {
+      localStorage.removeItem(CLAVE);
+      pintarCarrito();
+    });
+
+    // El evento "storage" salta en las OTRAS pestañas del mismo sitio cuando cambia
+    // localStorage (no en la que hizo el cambio). Así se sincronizan sin recargar.
+    window.addEventListener("storage", (e) => {
+      if (e.key === CLAVE || e.key === null) {
+        pintarCarrito();
+        const hora = new Date().toLocaleTimeString("es-ES");
+        document.getElementById("sync").textContent = `🔄 Sincronizado desde otra pestaña a las ${hora}`;
+      }
+    });
+
+    pintarCarrito();
+  </script>
+</body>
+</html>

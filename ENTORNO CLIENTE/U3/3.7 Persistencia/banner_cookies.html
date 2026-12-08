@@ -1,0 +1,76 @@
+<!doctype html>
+<!--
+  Tarea 3.7 - Actividad 3.7.5: banner de consentimiento RGPD con cookies
+  Autor: Iván Gutiérrez Mateos
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.7.5 - Banner de cookies RGPD</title>
+  <link rel="stylesheet" href="estilos.css">
+  <style>
+    #banner {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      display: none; /* oculto hasta que el script decida mostrarlo */
+      padding: 1rem 1.5rem;
+      background: #0f172a;
+      color: #f8fafc;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.3);
+    }
+    #banner p { margin: 0 0 0.6rem; }
+    #btnRechazar { background: #64748b; }
+  </style>
+</head>
+<body>
+  <h1>3.7.5 · Consentimiento de cookies</h1>
+  <p>Estado de la cookie <code>rgpd_consentimiento</code>: <strong id="estado"></strong></p>
+  <button id="btnRestablecer">Restablecer Consentimiento</button>
+
+  <div id="banner" role="dialog" aria-label="Aviso de cookies">
+    <p>🍪 Usamos cookies propias para recordar tus preferencias. ¿Aceptas su uso?</p>
+    <button id="btnAceptar">Aceptar Todas</button>
+    <button id="btnRechazar">Rechazar</button>
+  </div>
+
+  <script>
+    "use strict";
+    const banner = document.getElementById("banner");
+
+    /** Devuelve el valor de la cookie de consentimiento o null. */
+    function leerConsentimiento() {
+      const fila = document.cookie.split(";").map((c) => c.trim())
+        .find((c) => c.startsWith("rgpd_consentimiento="));
+      return fila ? fila.split("=")[1] : null;
+    }
+
+    /** Muestra u oculta el banner según exista o no la cookie. */
+    function comprobar() {
+      const valor = leerConsentimiento();
+      banner.style.display = valor ? "none" : "block";
+      document.getElementById("estado").textContent = valor ?? "no existe (se muestra el banner)";
+    }
+
+    // Aceptar: cookie persistente de 30 días (30 × 24 × 3600 = 2592000 s)
+    document.getElementById("btnAceptar").addEventListener("click", () => {
+      document.cookie = "rgpd_consentimiento=aceptado; max-age=2592000; path=/; SameSite=Lax";
+      comprobar();
+    });
+
+    // Rechazar: cookie de SESIÓN (sin max-age): desaparece al cerrar el navegador
+    document.getElementById("btnRechazar").addEventListener("click", () => {
+      document.cookie = "rgpd_consentimiento=rechazado; path=/; SameSite=Lax";
+      comprobar();
+    });
+
+    // Restablecer (para pruebas): borrar la cookie con max-age=0
+    document.getElementById("btnRestablecer").addEventListener("click", () => {
+      document.cookie = "rgpd_consentimiento=; max-age=0; path=/";
+      comprobar();
+    });
+
+    comprobar(); // al cargar el documento
+  </script>
+</body>
+</html>

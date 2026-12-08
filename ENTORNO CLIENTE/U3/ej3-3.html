@@ -1,17 +1,33 @@
 <!doctype html>
-<html lang="en">
+<!--
+  Tarea 3.3 - Actividades 3.3.1 (cambiar aspecto con classList) y 3.3.2 (subir al inicio)
+  Autor: Iván Gutiérrez Mateos
+  Las actividades 3.3.3 y 3.3.4 están en ej3-3-3.html y principal.html.
+-->
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>3.3.1 y 3.3.2 - Apariencia y desplazamiento</title>
     <link rel="stylesheet" href="ej3-3.css" />
-    <script src="ej3-3.js"></script>
+    <!-- defer: el script se ejecuta cuando el HTML ya está cargado -->
+    <script src="ej3-3.js" defer></script>
   </head>
   <body>
     <h1>Ejercicio 3.3</h1>
+
+    <!-- 3.3.1: la caja tiene su aspecto inicial gracias a la clase .caja -->
+    <h2>3.3.1 · Cambiar el aspecto de una caja</h2>
     <div id="ej1">
-      <button id="btn1">Botón 1</button>
-      <button id="btn2">Botón 2</button>
+      <button id="btn1">Cambiar aspecto</button>
+      <button id="btn2">Restablecer</button>
     </div>
+    <div id="caja" class="caja">Caja</div>
+
+    <!-- 3.3.2: texto largo para que aparezca la barra de desplazamiento -->
+    <h2>3.3.2 · Documento extenso</h2>
+    <div id="texto"></div>
+
+    <button id="btnSubir" class="flotante">⬆ Subir al inicio</button>
   </body>
 </html>

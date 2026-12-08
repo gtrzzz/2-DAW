@@ -1,0 +1,116 @@
+<!doctype html>
+<!--
+  Tarea 3.7 - Actividad 3.7.6: asistente de matrícula multipaso con sessionStorage
+  Autor: Iván Gutiérrez Mateos
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.7.6 - Asistente de matrícula</title>
+  <link rel="stylesheet" href="estilos.css">
+  <style>
+    fieldset { border: 1px solid #cbd5e1; border-radius: 8px; padding: 1rem 1.2rem; }
+    .oculto { display: none; }
+    .modulo { display: inline-block; margin-right: 1rem; }
+    .modulo input { margin-right: 0.3rem; }
+    #error { color: #b91c1c; }
+  </style>
+</head>
+<body>
+  <h1>3.7.6 · Matrícula DWEC</h1>
+
+  <fieldset id="fase1">
+    <legend>Paso 1 de 2 · Datos personales</legend>
+    <label>Nombre <input id="nombre" type="text"></label>
+    <label>DNI <input id="dni" type="text"></label>
+    <p id="error"></p>
+    <button id="btnSiguiente">Siguiente</button>
+  </fieldset>
+
+  <fieldset id="fase2" class="oculto">
+    <legend>Paso 2 de 2 · Módulos solicitados</legend>
+    <div id="modulos"></div>
+    <p>
+      <button id="btnAtras">Atrás</button>
+      <button id="btnConfirmar">Confirmar Matrícula</button>
+    </p>
+  </fieldset>
+
+  <div id="resumen" class="salida oculto"></div>
+
+  <script>
+    "use strict";
+    const CLAVE_PASO1 = "matricula_paso1";
+    const CLAVE_FASE = "matricula_fase"; // en qué paso estaba el usuario
+    const MODULOS = ["DWEC", "DWES", "DIW", "Despliegue", "IPE II"];
+
+    const $ = (id) => document.getElementById(id);
+
+    // Checkboxes de los módulos
+    $("modulos").replaceChildren(
+      ...MODULOS.map((m) => {
+        const label = document.createElement("label");
+        label.className = "modulo";
+        const check = document.createElement("input");
+        check.type = "checkbox";
+        check.value = m;
+        label.append(check, m);
+        return label;
+      })
+    );
+
+    /** Muestra la fase indicada (1 o 2) y la recuerda en sessionStorage. */
+    function mostrarFase(n) {
+      $("fase1").classList.toggle("oculto", n !== 1);
+      $("fase2").classList.toggle("oculto", n !== 2);
+      sessionStorage.setItem(CLAVE_FASE, String(n));
+    }
+
+    // ---------- Paso 1 -> Paso 2
+    $("btnSiguiente").addEventListener("click", () => {
+      const datos = { nombre: $("nombre").value.trim(), dni: $("dni").value.trim() };
+      if (!datos.nombre || !datos.dni) {
+        $("error").textContent = "Rellena el nombre y el DNI.";
+        return;
+      }
+      $("error").textContent = "";
+      sessionStorage.setItem(CLAVE_PASO1, JSON.stringify(datos));
+      mostrarFase(2);
+    });
+
+    // ---------- Paso 2 -> Paso 1 (con los datos recuperados)
+    $("btnAtras").addEventListener("click", () => {
+      restaurarPaso1();
+      mostrarFase(1);
+    });
+
+    // ---------- Confirmar: resumen y limpieza de sessionStorage
+    $("btnConfirmar").addEventListener("click", () => {
+      const datos = JSON.parse(sessionStorage.getItem(CLAVE_PASO1));
+      const elegidos = [...document.querySelectorAll("#modulos input:checked")].map((c) => c.value);
+      $("resumen").textContent =
+        `✅ Matrícula confirmada\n\nNombre: ${datos.nombre}\nDNI: ${datos.dni}\n` +
+        `Módulos: ${elegidos.length ? elegidos.join(", ") : "(ninguno)"}`;
+      $("resumen").classList.remove("oculto");
+      $("fase2").classList.add("oculto");
+      sessionStorage.removeItem(CLAVE_PASO1);
+      sessionStorage.removeItem(CLAVE_FASE);
+    });
+
+    function restaurarPaso1() {
+      const guardado = sessionStorage.getItem(CLAVE_PASO1);
+      if (guardado) {
+        const datos = JSON.parse(guardado);
+        $("nombre").value = datos.nombre;
+        $("dni").value = datos.dni;
+      }
+    }
+
+    // ---------- Al cargar (también tras F5): restaurar la fase en la que estaba
+    restaurarPaso1();
+    const fase = sessionStorage.getItem(CLAVE_FASE);
+    mostrarFase(fase === "2" && sessionStorage.getItem(CLAVE_PASO1) ? 2 : 1);
+  </script>
+</body>
+</html>

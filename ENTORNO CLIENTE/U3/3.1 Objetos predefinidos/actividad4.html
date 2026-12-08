@@ -1,0 +1,74 @@
+<!doctype html>
+<!--
+  Tarea 3.1 - Actividad 3.1.4: Generador de matrículas y cripto-identificadores
+  Autor: Iván Gutiérrez Mateos
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3.1.4 - Matrículas y cripto-identificadores</title>
+  <link rel="stylesheet" href="estilos.css">
+  <style>
+    .matricula {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.4rem 1rem;
+      border: 3px solid #111;
+      border-radius: 6px;
+      font: bold 2rem Consolas, monospace;
+      letter-spacing: 0.2rem;
+      background: #fff;
+    }
+    .matricula::before { content: "E "; color: #fff; background: #1d4ed8; padding: 0 0.3rem; margin-right: 0.5rem; }
+  </style>
+</head>
+<body>
+  <h1>3.1.4 · Matrículas y cripto-identificadores</h1>
+
+  <button id="btnMatricula">Generar Matrícula Española (DGT)</button>
+  <button id="btnId">Generar Cripto-Identificador (UUID)</button>
+
+  <div><span id="matricula" class="matricula">0000 BBB</span></div>
+  <div id="salida" class="salida">Pulsa un botón.</div>
+
+  <script>
+    "use strict";
+
+    // Consonantes permitidas por la DGT: sin vocales, sin Ñ y sin Q
+    const LETRAS_DGT = "BCDFGHJKLMNPRSTVWXYZ";
+
+    /** Entero seguro en [0, max) usando la API Crypto del navegador. */
+    function enteroSeguro(max) {
+      const buffer = new Uint32Array(1);
+      crypto.getRandomValues(buffer);
+      return Math.floor((buffer[0] / 4294967296) * max);
+    }
+
+    /** Devuelve una matrícula del tipo "0427 BCD". */
+    function generarMatricula() {
+      // 4 cifras: 0..9999, rellenando con ceros a la izquierda si hace falta
+      const numeros = String(enteroSeguro(10000)).padStart(4, "0");
+      let letras = "";
+      for (let i = 0; i < 3; i++) {
+        letras += LETRAS_DGT[enteroSeguro(LETRAS_DGT.length)];
+      }
+      return `${numeros} ${letras}`;
+    }
+
+    document.getElementById("btnMatricula").addEventListener("click", () => {
+      const m = generarMatricula();
+      document.getElementById("matricula").textContent = m;
+      document.getElementById("salida").textContent =
+        `Matrícula generada: ${m}\n¿Formato válido?: ${/^\d{4} [BCDFGHJKLMNPRSTVWXYZ]{3}$/.test(m)}`;
+    });
+
+    document.getElementById("btnId").addEventListener("click", () => {
+      // UUID v4 criptográficamente seguro (en vez de Math.random(), que es predecible)
+      const id = crypto.randomUUID();
+      document.getElementById("salida").textContent =
+        `Identificador seguro: ${id}\nLongitud: ${id.length} caracteres`;
+    });
+  </script>
+</body>
+</html>
