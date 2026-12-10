@@ -1,0 +1,14 @@
+/* Paleta 1 · "Estrecho": sobria y de confianza */
+:root {
+    --color-fondo: #f5f8fa;          /* Blanco espuma */
+    --color-superficie: #ffffff;
+    --color-principal: #0b2a4a;      /* Azul Estrecho */
+    --color-secundario: #14b8c4;     /* Turquesa Atlántico */
+    --color-neutro: #e8d9b5;         /* Arena de Tarifa */
+    --color-acento: #ff6b4a;         /* Coral */
+    --color-texto: #0b2a4a;
+    --color-texto-suave: #4a6075;
+    --color-borde: #d9e2ea;
+    --color-sobre-principal: #ffffff; /* texto encima del color principal */
+    --degradado-hero: linear-gradient(135deg, #0b2a4a 0%, #0f4a6e 55%, #14b8c4 120%);
+}

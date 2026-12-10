@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Levanter</title>
+<style>
+  @page { size: A4; margin: 1.6cm 1.8cm 1.7cm 1.8cm;
+    @bottom-right { content: counter(page); font: 9pt Calibri, Carlito, Arial, sans-serif; color: #666; }
+    @bottom-left { content: "Levanter · Tarea 3 · El entorno y la competencia"; font: 9pt Calibri, Carlito, Arial, sans-serif; color: #888; } }
+  * { box-sizing: border-box; }
+  body { font-family: Calibri, Carlito, "Helvetica Neue", Arial, sans-serif; font-size: 10pt; line-height: 1.32; color: #111; margin: 0; }
+  h1 { font-size: 22pt; margin: 0 0 2pt; color: #1F3864; letter-spacing: .5pt; }
+  .sub { font-size: 12pt; color: #2E75B6; margin: 0 0 14pt; }
+  .meta { font-size: 10pt; color: #333; border-top: 2px solid #1F3864; border-bottom: 1px solid #ccc; padding: 6pt 0; margin-bottom: 16pt; }
+  h2 { font-size: 13pt; color: #1F3864; border-bottom: 1.5px solid #2E75B6; padding-bottom: 2pt; margin: 12pt 0 5pt; break-after: avoid; }
+  h3 { font-size: 10.5pt; color: #2E75B6; margin: 7pt 0 2pt; break-after: avoid; }
+  p { margin: 0 0 5pt; text-align: justify; }
+  ul { margin: 0 0 5pt; padding-left: 15pt; }
+  li { margin-bottom: 2pt; text-align: justify; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.8pt; margin: 3pt 0 7pt; break-inside: avoid; }
+  table.split { break-inside: auto; } tr { break-inside: avoid; }
+  thead { display: table-header-group; }
+  th { background: #DEEAF6; text-align: left; }
+  th, td { border: .5pt solid #9aa; padding: 2.5pt 4pt; vertical-align: top; }
+  .c { text-align: center; }
+  .toc { font-size: 10.5pt; margin: 0 0 14pt; }
+  .toc h2 { margin-top: 0; }
+  .toc div { display: flex; margin: 3pt 0; }
+  .toc div.s { padding-left: 14pt; font-size: 10pt; color: #333; margin: 1.5pt 0; }
+  .toc span.t { flex: none; }
+  .toc span.d { flex: 1; border-bottom: 1px dotted #999; margin: 0 4pt 3pt; }
+  .toc span.n { flex: none; }
+  .box { background: #F3F7FB; border-left: 3px solid #2E75B6; padding: 5pt 8pt; margin: 4pt 0 7pt; }
+  .pb { break-before: page; }
+  .small { font-size: 8.5pt; color: #555; }
+</style>
+</head>
+<body>
+
+<h1>LEVANTER</h1>
+<p class="sub">Tarea 3 — El entorno y la competencia</p>
+<div class="meta"><b>Autor:</b> Iván Gutiérrez Mateos &nbsp;·&nbsp; <b>Ciclo:</b> 2º Desarrollo de Aplicaciones Web Y &nbsp;·&nbsp; <b>Profesora:</b> Carmen Amado García &nbsp;·&nbsp; <b>Fecha:</b> diciembre de 2026</div>
+
+<div class="toc">
+  <h2>Índice</h2>
+  <div><span class="t">1. Análisis del macroentorno (PEST)</span><span class="d"></span><span class="n">1</span></div>
+  <div><span class="t">2. Análisis del microentorno (5 fuerzas de Porter)</span><span class="d"></span><span class="n">2</span></div>
+  <div><span class="t">3. Entorno sencillo o cambiante</span><span class="d"></span><span class="n">3</span></div>
+  <div><span class="t">4. Las mejores empresas del sector y la competencia directa</span><span class="d"></span><span class="n">4</span></div>
+  <div><span class="t">5. Matriz DAFO y estrategias CAME</span><span class="d"></span><span class="n">5</span></div>
+  <div><span class="t">6. Plan de empresa: El entorno y la competencia</span><span class="d"></span><span class="n">6</span></div>
+</div>
+
+<p><b>Recordatorio del proyecto:</b> Levanter es una estación IoT de bajo coste (≈ 80 € de material, venta entre 99 y 149 €) que mide en tiempo real la calidad del agua (temperatura, pH, sólidos disueltos y turbidez) y del aire (temperatura, humedad, CO₂ equivalente, compuestos volátiles y partículas) y muestra los datos en un panel web con histórico y alertas. Sus primeros clientes son centros educativos y piscinas comunitarias de la zona del Estrecho (Campo de Gibraltar y provincia de Cádiz).</p>
+
+<h2>1. Análisis del macroentorno (PEST)</h2>
+<h3>a) Factores políticos: ¿hay estabilidad política y social? ¿Hay subvenciones?</h3>
+<ul>
+  <li><b>Estabilidad:</b> España y la Unión Europea ofrecen un marco político y jurídico estable para crear una empresa. Aunque hay polarización política, las normas que afectan a Levanter (seguridad de los productos, protección de datos, medio ambiente) vienen en su mayoría de la UE y no cambian con cada gobierno.</li>
+  <li><b>Políticas favorables:</b> la Ley 7/2021 de Cambio Climático, el Pacto Verde Europeo y la digitalización de la administración impulsan la medición ambiental. La normativa sanitaria de piscinas (RD 742/2013) y la de calidad del aire interior (RITE) obligan a controlar el agua y la ventilación.</li>
+  <li><b>Zona del Estrecho:</b> el Campo de Gibraltar es una zona fronteriza con planes específicos de desarrollo de la Junta de Andalucía y del Estado, y hay una gran sensibilidad social hacia la calidad del aire por la presencia del polo industrial y portuario de la Bahía de Algeciras.</li>
+  <li><b>Subvenciones:</b> tarifa plana de autónomos (80 €/mes el primer año), capitalización del paro, préstamos de ENISA, ayudas NEOTEC del CDTI a empresas de base tecnológica, Kit Digital (pendiente de nueva convocatoria) y ayudas al autoempleo de la Junta de Andalucía y de Andalucía Emprende (CADE).</li>
+</ul>
+<h3>b) Factores económicos: ¿existe crisis en tu sector? ¿Hay desempleo?</h3>
+<ul>
+  <li><b>El sector no está en crisis:</b> el mercado del Internet de las Cosas (IoT) y de la monitorización ambiental crece cada año, impulsado por las ciudades inteligentes, la agricultura de precisión y la preocupación por la salud.</li>
+  <li><b>Coste de los componentes:</b> los microcontroladores y sensores son cada vez más baratos, aunque su precio depende de proveedores asiáticos, del tipo de cambio euro/dólar y de posibles aranceles.</li>
+  <li><b>Desempleo:</b> la provincia de Cádiz tiene una de las tasas de paro más altas de España (en torno al 20 %). Esto es una dificultad (menor poder de compra de algunos clientes), pero también una oportunidad: hay personal técnico disponible para contratar y ayudas al autoempleo para jóvenes.</li>
+  <li><b>Presupuestos públicos ajustados:</b> colegios y ayuntamientos tienen poco dinero, lo que favorece a un producto barato como Levanter frente a los equipos profesionales.</li>
+</ul>
+<h3>c) Factores sociales: ¿están cambiando los gustos de los clientes?</h3>
+<ul>
+  <li><b>Sí.</b> Tras la pandemia, la sociedad presta mucha más atención a la ventilación y al aire que se respira en aulas y espacios cerrados.</li>
+  <li>Crece la <b>conciencia medioambiental</b> y la exigencia de transparencia: familias, vecinos y usuarios quieren ver datos, no solo promesas.</li>
+  <li>Los clientes están acostumbrados a <b>controlarlo todo desde el móvil</b> (domótica, relojes inteligentes) y esperan lo mismo de su piscina o de su aula.</li>
+  <li>Se valora cada vez más lo <b>local, sostenible y reparable</b>.</li>
+</ul>
+<h3>d) Factores tecnológicos: ¿hay cambios tecnológicos que influyan en mi empresa?</h3>
+<ul>
+  <li><b>Sí, y muy rápidos:</b> aparecen nuevos microcontroladores (ESP32-S3, ESP32-C6) con más potencia y menor consumo, sensores más precisos y baratos y nuevas formas de comunicación (Wi-Fi 6, LoRaWAN para largas distancias, Matter para domótica).</li>
+  <li>La <b>inteligencia artificial</b> permite predecir cuándo un parámetro se va a salir de rango o detectar sensores averiados.</li>
+  <li>Nuevas exigencias de <b>ciberseguridad</b> para dispositivos conectados (Reglamento Delegado 2022/30 y Reglamento de Ciberresiliencia de la UE) obligan a diseñar equipos seguros y actualizables.</li>
+  <li>Todo esto obliga a Levanter a <b>actualizarse constantemente</b>, pero también abarata y mejora el producto.</li>
+</ul>
+
+<h2>2. Análisis del microentorno (5 fuerzas de Porter)</h2>
+<h3>1º) Grado de competencia entre las empresas actuales</h3>
+<ul>
+  <li><b>a) ¿Muchas o pocas empresas?</b> Hay bastantes empresas en el sector, pero repartidas en nichos: equipos profesionales caros (Libelium, Kunak, Xylem), medidores de aire interior (Aranet, Airthings, IQAir), analizadores de piscina (Blue Connect de Fluidra) y plataformas para aficionados (ThingSpeak). <b>Muy pocas miden agua y aire a la vez a un precio bajo.</b></li>
+  <li><b>b) ¿Está creciendo el sector?</b> Sí. La monitorización ambiental y el IoT crecen por la normativa, la digitalización y la preocupación por la salud.</li>
+  <li><b>c) ¿Tu producto es similar a otros?</b> En parte: cada sensor por separado existe en el mercado. Lo diferente es reunir agua y aire en un solo equipo, con panel propio, sin cuota y por menos de 150 €.</li>
+  <li><b>d) ¿Las otras empresas pueden vender más de lo que venden?</b> Sí. Las grandes empresas tienen capacidad de producción de sobra; si detectan un mercado rentable, podrían bajar precios o sacar un modelo similar.</li>
+  <li><b>e) Barreras de salida:</b> son <b>bajas</b>. No hay local ni maquinaria cara; el stock de componentes es pequeño y se puede revender, y el software se puede reutilizar. La principal barrera es el compromiso de soporte y garantía con los clientes que ya tienen estaciones instaladas.</li>
+</ul>
+<h3>2º) ¿Hay posibilidad de que entren nuevos competidores?</h3>
+<ul>
+  <li><b>a) Inversión necesaria para entrar:</b> baja (unos pocos miles de euros para prototipos, marcado CE y web). Por eso la amenaza de nuevos competidores es <b>alta</b>.</li>
+  <li><b>b) ¿Pueden ofrecer un producto distinto?</b> Sí: estaciones solo de aire o solo de agua, equipos más precisos o con conexión LoRa o 4G.</li>
+  <li><b>c) Acceso a los canales de distribución:</b> sí. La venta online (Amazon, web propia) está al alcance de cualquiera; los canales más difíciles son los contratos públicos y las tiendas de piscinas, donde cuenta tener contactos y referencias.</li>
+  <li><b>d) ¿Requisitos legales exigentes?</b> Moderados: marcado CE (equipos radioeléctricos y RoHS), registro como productor RAEE, ciberseguridad y RGPD. Suponen tiempo y dinero, pero no impiden entrar.</li>
+</ul>
+<h3>3º) Productos sustitutivos</h3>
+<p>Sí existen productos que cubren la misma necesidad sin ser iguales: tiras reactivas y kits de gotas, fotómetros manuales, medidores portátiles de pH o CO₂, <b>análisis en laboratorio</b>, <b>controladores automáticos de dosificación</b> de piscinas (que miden y corrigen el pH), los <b>datos públicos de calidad del aire</b> de la Junta de Andalucía o las apps del tiempo, y simplemente abrir las ventanas por rutina o contratar una empresa de mantenimiento que mide a mano.</p>
+<h3>4º) Poder de los proveedores</h3>
+<ul>
+  <li><b>a) ¿Muchos proveedores?</b> Sí: distribuidores de electrónica nacionales y europeos (Mouser, DigiKey, RS, tiendas españolas de electrónica) y fabricantes asiáticos (AliExpress, LCSC). El ESP32 lo fabrica una sola empresa (Espressif), pero se vende en cientos de placas distintas.</li>
+  <li><b>b) ¿Se puede cambiar de proveedor?</b> Sí, casi todos los componentes son estándar y tienen equivalentes. Solo las sondas de pH de calidad tienen menos alternativas.</li>
+  <li><b>c) Volumen de compra:</b> al principio Levanter compra poco, por lo que <b>no tiene fuerza para negociar</b> precios. El poder de los proveedores es <b>medio</b>: no pueden imponer condiciones porque hay alternativas, pero tampoco hay descuentos por volumen.</li>
+</ul>
+<h3>5º) Poder de los clientes</h3>
+<ul>
+  <li><b>a) ¿Son escasos?</b> No: hay muchos clientes potenciales (cientos de centros educativos y miles de comunidades con piscina en Andalucía), así que ninguno por sí solo tiene un poder decisivo.</li>
+  <li><b>b) ¿Pueden comprar otro producto similar?</b> Sí, pueden elegir otros medidores o seguir midiendo a mano, por lo que hay que convencerles con precio y servicio.</li>
+  <li><b>c) ¿Compran mucho y negocian precios?</b> La mayoría compra 1–5 unidades y no negocia. Los <b>ayuntamientos y las empresas de mantenimiento</b> que gestionan muchas piscinas sí compran en volumen o por licitación y pueden exigir descuentos. El poder de los clientes es <b>medio</b>.</li>
+</ul>
+<table>
+  <tr><th style="width:30%">Fuerza de Porter</th><th style="width:14%">Intensidad</th><th>Conclusión</th></tr>
+  <tr><td>Rivalidad entre competidores</td><td class="c">Media</td><td>Muchas empresas, pero pocas en el mismo hueco (agua + aire + bajo precio).</td></tr>
+  <tr><td>Amenaza de nuevos competidores</td><td class="c">Alta</td><td>Entrar cuesta poco; hay que ganar clientes y marca rápido.</td></tr>
+  <tr><td>Amenaza de sustitutivos</td><td class="c">Media</td><td>Medir a mano es barato pero incómodo y poco fiable.</td></tr>
+  <tr><td>Poder de los proveedores</td><td class="c">Media</td><td>Muchas alternativas, pero poco volumen de compra.</td></tr>
+  <tr><td>Poder de los clientes</td><td class="c">Media</td><td>Muchos clientes pequeños; los grandes compradores negocian precio.</td></tr>
+</table>
+
+<h2>3. Entorno sencillo o cambiante</h2>
+<ul>
+  <li><b>a) ¿Muchos o pocos cambios?</b> <b>Muchos.</b> La tecnología (microcontroladores, sensores, comunicaciones, IA) evoluciona cada pocos meses, la normativa de ciberseguridad y de productos conectados se está endureciendo y aparecen nuevos competidores constantemente.</li>
+  <li><b>b) ¿Se requieren muchos conocimientos?</b> Sí. Hace falta saber de electrónica, programación de firmware y web, química básica del agua, normativa (CE, RGPD) y gestión de empresa, y hay que <b>actualizarse constantemente</b>.</li>
+  <li><b>c) ¿Uno o varios mercados?</b> Varios: educación, piscinas, agricultura, ayuntamientos y particulares, cada uno con necesidades distintas, y con posibilidad de vender fuera de la provincia y de España gracias a la venta online.</li>
+  <li><b>d) ¿Mucha competencia y hay que responder rápido?</b> Sí. Los competidores sacan nuevos modelos y funciones cada año (apps, integración con asistentes de voz, IA), por lo que hay que mejorar el producto continuamente.</li>
+</ul>
+<div class="box"><b>Conclusión:</b> Levanter se mueve en un <b>entorno cambiante</b>. Por eso la empresa debe ser flexible, con un diseño modular que permita cambiar sensores y actualizar el software por Wi-Fi sin cambiar el equipo completo.</div>
+
+<h2>4. Las mejores empresas del sector y la competencia directa</h2>
+<h3>1º, 2º y 3º) Las mejores empresas del sector</h3>
+<table>
+  <tr><th style="width:17%">Empresa</th><th>Qué hace bien (puntos fuertes)</th><th style="width:33%">Punto débil que Levanter puede mejorar</th></tr>
+  <tr><td><b>Kunak</b> (Navarra)</td><td>Estaciones profesionales de calidad del aire con gran precisión, plataforma en la nube muy completa y clientes en decenas de países. Mucha credibilidad ante administraciones.</td><td>Precio de miles de euros más cuota: inalcanzable para colegios o comunidades. No mide agua.</td></tr>
+  <tr><td><b>Libelium</b> (Zaragoza)</td><td>Pionera en IoT, catálogo enorme de sensores (agua, aire, suelo), muy buena documentación y red de partners.</td><td>Orientada a grandes proyectos de ciudades inteligentes; compleja de instalar y cara para un cliente pequeño.</td></tr>
+  <tr><td><b>Aranet</b> (Letonia)</td><td>Medidor de CO₂ muy fiable, batería de años, pantalla de tinta electrónica y app sencilla. Muy buena reputación en colegios.</td><td>Solo mide aire interior; para tener histórico en la nube y alertas de varios equipos hace falta comprar más accesorios.</td></tr>
+</table>
+<h3>Mi competencia directa</h3>
+<p>La competencia directa de Levanter no son las grandes empresas de estaciones profesionales, sino los productos que compran hoy <b>sus mismos clientes</b> (colegios y piscinas comunitarias de la zona):</p>
+<table>
+  <tr><th style="width:15%">4º) Qué necesito saber</th><th>Aranet4 (SAF Tehnika)</th><th>Blue Connect (Blueriiot – Fluidra)</th><th>Empresas locales de mantenimiento de piscinas</th></tr>
+  <tr><td><b>a) Cuántos y dónde</b></td><td>Fabricante letón; se vende en toda Europa por Amazon y distribuidores.</td><td>Empresa belga integrada en el grupo español Fluidra (AstralPool); se vende en tiendas de piscinas de toda España.</td><td>Decenas de pymes y autónomos en el Campo de Gibraltar y la Costa del Sol.</td></tr>
+  <tr><td><b>b) Tamaño y ventas</b></td><td>Empresa mediana que cotiza en bolsa; cientos de miles de medidores vendidos.</td><td>Respaldo de una multinacional líder mundial en piscinas, con miles de millones de euros de facturación.</td><td>Pequeñas empresas (1–10 trabajadores) con contratos por temporada.</td></tr>
+  <tr><td><b>c) Productos, calidad, precio y venta</b></td><td>Medidor de CO₂, temperatura y humedad; calidad alta; ≈ 200–250 €. Venta online.</td><td>Boya flotante que mide pH, ORP (desinfección) y temperatura del agua; ≈ 180–300 € y funciones extra por suscripción. Tienda física y online.</td><td>Visitas periódicas con medición manual (tiras o fotómetro), dosificación y limpieza; contrato de 80–200 €/mes en temporada.</td></tr>
+  <tr><td><b>d) Publicidad y marketing</b></td><td>Prensa especializada, recomendaciones de expertos en ventilación y reseñas en Amazon.</td><td>Marketing de marca Fluidra, catálogos y recomendación del vendedor de la tienda de piscinas.</td><td>Boca a boca entre administradores de fincas; poca presencia online.</td></tr>
+  <tr><td><b>e) Satisfacción de clientes</b></td><td>Muy alta (valoraciones de 4,5/5 aprox.).</td><td>Buena, aunque hay quejas por la duración de la sonda, la recalibración y las funciones de pago.</td><td>Variable: depende de la seriedad de cada empresa; quejas por falta de registros y visitas poco frecuentes.</td></tr>
+  <tr><td><b>f) Estrategia de mercado</b></td><td>Crecer e innovar (nuevos modelos y sensores de radón).</td><td>Innovar e integrar en el ecosistema de Fluidra.</td><td>Estable: mantener su cartera de comunidades.</td></tr>
+  <tr><td><b>g) Fuertes / débiles</b></td><td>+ Fiabilidad, autonomía, marca.<br>− Solo aire, precio, sin agua.</td><td>+ Marca, red de tiendas, app cuidada.<br>− Solo agua, cuotas, sonda que se degrada.</td><td>+ Cercanía y servicio completo.<br>− Manual, sin datos en tiempo real ni alertas.</td></tr>
+</table>
+<h3>5º) Conclusiones</h3>
+<ul>
+  <li><b>a) Qué hace mejor la competencia:</b> tiene marca conocida, productos muy pulidos (diseño, apps nativas, batería), redes de distribución y más presupuesto en marketing. <b>Qué puede hacer mejor Levanter:</b> medir agua y aire en un solo equipo, precio más bajo, sin cuotas obligatorias, código abierto y datos propiedad del cliente, y soporte cercano y en persona en la zona.</li>
+  <li><b>b) Cambios en la idea original:</b> se mantienen los clientes iniciales (colegios y piscinas comunitarias), pero se refuerzan tres puntos: (1) las <b>empresas de mantenimiento de piscinas</b> pasan de ser competencia a ser <b>socios y revendedores</b>, porque Levanter les permite vigilar más piscinas con menos visitas; (2) se añade una <b>app web instalable en el móvil (PWA)</b> y un diseño más cuidado para competir con las apps de Aranet y Blue Connect; (3) se prioriza la <b>durabilidad y fácil sustitución de la sonda de pH</b>, que es la principal queja de los clientes de la competencia.</li>
+</ul>
+
+<h2>5. Matriz DAFO y estrategias CAME</h2>
+<table>
+  <tr><th style="width:50%">DEBILIDADES (internas)</th><th>AMENAZAS (externas)</th></tr>
+  <tr><td>
+    <ul>
+      <li><b>Personales:</b> un solo emprendedor, joven y sin experiencia empresarial ni comercial; poco tiempo al compaginar con los estudios.</li>
+      <li><b>Tecnológicas:</b> sensores de bajo coste con menor precisión que los profesionales; sonda de pH con vida limitada; producto aún sin marcado CE.</li>
+      <li><b>Capital:</b> poco dinero para stock, certificaciones y publicidad; marca desconocida.</li>
+    </ul></td><td>
+    <ul>
+      <li><b>Competencia:</b> grandes empresas (Fluidra, Aranet) podrían lanzar un equipo similar más barato; productos asiáticos de muy bajo precio.</li>
+      <li><b>Nuevos competidores</b> con facilidad para entrar.</li>
+      <li><b>Otros factores:</b> subida del precio de componentes o aranceles; normativa de ciberseguridad y CE cada vez más exigente; presupuestos públicos ajustados y compras lentas en la administración; paro y baja renta en la provincia.</li>
+    </ul></td></tr>
+  <tr><th>FORTALEZAS (internas)</th><th>OPORTUNIDADES (externas)</th></tr>
+  <tr><td>
+    <ul>
+      <li>Único producto asequible que mide <b>agua y aire</b> en un mismo equipo.</li>
+      <li><b>Precio</b> entre 2 y 10 veces inferior a la competencia y sin cuota obligatoria.</li>
+      <li>Conocimientos técnicos propios (hardware y software): rapidez para adaptar el producto.</li>
+      <li>Diseño <b>modular y reparable</b>, actualizable por Wi-Fi.</li>
+      <li>Cercanía: empresa local con soporte en persona y en español.</li>
+      <li>Costes fijos muy bajos (sin local, hosting ya disponible).</li>
+    </ul></td><td>
+    <ul>
+      <li>Normativa que obliga a controlar agua de piscinas y aire interior.</li>
+      <li>Mayor preocupación social por la salud, la ventilación y el medio ambiente.</li>
+      <li>Sector IoT en crecimiento y componentes cada vez más baratos.</li>
+      <li>Subvenciones para emprendedores y empresas tecnológicas; tarifa plana.</li>
+      <li>Zona con muchas piscinas comunitarias, invernaderos y gran sensibilidad por la calidad del aire (polo industrial de la Bahía de Algeciras).</li>
+      <li><b>Futuro inmediato:</b> digitalización de la administración, fondos europeos verdes y uso de IA para predecir problemas.</li>
+    </ul></td></tr>
+</table>
+<h3>Estrategias CAME</h3>
+<table>
+  <tr><th style="width:24%">Estrategia</th><th>Acciones concretas</th></tr>
+  <tr><td><b>CORREGIR las debilidades</b></td><td>Formarse en gestión y ventas (cursos de Andalucía Emprende) y buscar un mentor; calibrar cada estación y entregar un certificado de calibración; elegir sondas de pH de mejor calidad y ofrecer repuestos baratos; obtener el marcado CE antes de vender en volumen; conseguir financiación con la tarifa plana, la capitalización del paro y ENISA; crear marca con instalaciones piloto y testimonios.</td></tr>
+  <tr><td><b>AFRONTAR las amenazas</b></td><td>Diferenciarse por servicio cercano, datos propios del cliente y medición combinada agua + aire, algo difícil de copiar para un fabricante lejano; diversificar proveedores de componentes y mantener un pequeño stock de seguridad; diseñar con seguridad desde el principio (cifrado, actualizaciones) para cumplir la normativa; fidelizar rápido a los primeros clientes y aliarse con empresas de mantenimiento para cerrar el paso a nuevos competidores; ofrecer pago fraccionado a clientes con poco presupuesto.</td></tr>
+  <tr><td><b>MANTENER las fortalezas</b></td><td>Conservar el precio bajo controlando costes; seguir mejorando el diseño modular y el panel web; mantener el código abierto y los datos en manos del cliente; cuidar la atención personalizada aunque la empresa crezca.</td></tr>
+  <tr><td><b>EXPLOTAR las oportunidades</b></td><td>Comunicar que Levanter ayuda a cumplir el RD 742/2013 y el RITE con informes listos para la inspección; dirigirse a colegios con campañas sobre ventilación y salud; solicitar las ayudas disponibles; crear un mapa público de calidad del aire de la zona del Estrecho con los datos de los clientes que lo autoricen; incorporar alertas predictivas con IA como servicio Pro.</td></tr>
+</table>
+
+<h2>6. Plan de empresa: El entorno y la competencia</h2>
+<h3>El macroentorno</h3>
+<p>Levanter nace en un entorno político estable, dentro de la Unión Europea, donde las políticas medioambientales (Ley 7/2021 de Cambio Climático, Pacto Verde Europeo) y la normativa sanitaria de piscinas (RD 742/2013) y de calidad del aire interior (RITE) obligan a controlar el agua y el aire. Existen ayudas para emprender, como la tarifa plana de autónomos, la capitalización del paro, los préstamos de ENISA, las ayudas NEOTEC y los programas de la Junta de Andalucía. Económicamente, el sector del IoT y la monitorización ambiental no está en crisis, sino en crecimiento, y los componentes son cada vez más baratos, aunque dependen de proveedores asiáticos. La provincia de Cádiz tiene un paro elevado, lo que limita el poder de compra pero ofrece personal disponible y ayudas al autoempleo. Socialmente, tras la pandemia ha crecido la preocupación por la ventilación, la salud y el medio ambiente, y los clientes esperan controlarlo todo desde el móvil. Tecnológicamente, los cambios son constantes: nuevos microcontroladores, sensores más precisos, IA para predecir problemas y nuevas exigencias de ciberseguridad.</p>
+<h3>El microentorno</h3>
+<p>La rivalidad en el sector es media: hay muchas empresas, pero repartidas en nichos (equipos profesionales caros, medidores de aire interior, analizadores de piscina) y casi ninguna ofrece agua y aire juntos a bajo precio. La amenaza de nuevos competidores es alta, porque entrar requiere poca inversión y la venta online está al alcance de todos, aunque el marcado CE, el RGPD y la ciberseguridad suponen ciertas barreras. Existen sustitutivos como las tiras reactivas, los medidores portátiles, los controladores de dosificación de piscinas o los datos públicos de calidad del aire. El poder de los proveedores es medio, porque hay muchas alternativas pero Levanter compra poco volumen, y el poder de los clientes también es medio: la mayoría son pequeños compradores, pero ayuntamientos y empresas de mantenimiento pueden negociar. Las barreras de salida son bajas. Se trata de un <b>entorno cambiante</b>, con mucha innovación tecnológica, cambios normativos, varios mercados posibles y competidores que lanzan novedades cada año, por lo que la empresa necesita actualizarse continuamente y ser flexible.</p>
+<h3>La competencia</h3>
+<p>Las mejores empresas del sector son Kunak y Libelium, empresas españolas con estaciones profesionales de gran precisión, y Aranet, referente en medidores de CO₂ para colegios. Destacan por su fiabilidad, su plataforma y su reputación, pero son caras o miden solo el aire. La competencia directa de Levanter son los productos que hoy compran sus clientes: el medidor Aranet4 (≈ 200–250 €, solo aire), el analizador de piscinas Blue Connect del grupo Fluidra (≈ 180–300 € más funciones de pago, solo agua) y las empresas locales de mantenimiento de piscinas, que miden a mano. La competencia es mejor en marca, diseño, apps y distribución; Levanter puede ser mejor en precio, en medir agua y aire en un único equipo, en no cobrar cuotas obligatorias y en ofrecer un servicio cercano. Tras este análisis, mantenemos los clientes iniciales, pero convertimos a las empresas de mantenimiento en socios revendedores, añadimos una app web instalable en el móvil y priorizamos la durabilidad y la fácil sustitución de la sonda de pH.</p>
+<h3>Análisis DAFO y CAME</h3>
+<p>Las principales <b>debilidades</b> de Levanter son tener un único emprendedor sin experiencia comercial, sensores de menor precisión que los profesionales, la falta de marcado CE todavía y el poco capital y una marca desconocida. Las <b>amenazas</b> vienen tanto de la competencia (grandes empresas o productos asiáticos que copien la idea, nuevos competidores) como de otros factores (precio de componentes, normativa cada vez más exigente, presupuestos públicos ajustados). Sus <b>fortalezas</b> son ser el único producto asequible que mide agua y aire, el precio bajo sin cuotas, el conocimiento técnico propio, el diseño modular y la cercanía. Las <b>oportunidades</b> son la normativa que obliga a medir, la preocupación social por la salud, el crecimiento del IoT, las subvenciones y una zona con muchas piscinas y gran sensibilidad por la calidad del aire. Siguiendo la matriz CAME, <b>corregiremos</b> las debilidades con formación, calibración certificada, sondas de calidad, marcado CE y financiación; <b>afrontaremos</b> las amenazas diferenciándonos por el servicio cercano y los datos abiertos, diversificando proveedores y aliándonos con empresas de mantenimiento; <b>mantendremos</b> el precio bajo, el diseño modular y la atención personalizada, y <b>explotaremos</b> las oportunidades ofreciendo informes listos para inspección, campañas sobre ventilación en colegios, un mapa público de calidad del aire de la zona del Estrecho y alertas predictivas con IA.</p>
+
+</body>
+</html>

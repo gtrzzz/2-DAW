@@ -10,11 +10,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="TiendaSur: index.html -> catálogo de artículos" />
     <meta
-      name="author"
-      content="Iván Gutiérrez y Juan Manuel Olmo"
+      name="description"
+      content="TiendaSur: index.html -> catálogo de artículos"
     />
+    <meta name="author" content="Iván Gutiérrez y Juan Manuel Olmo" />
     <meta name="generator" content="Astro v5.18.2" />
     <title>Catálogo · TiendaSur</title>
     <!-- Bootstrap y el script del modo claro/oscuro, copiados en la carpeta assets -->
@@ -101,18 +101,31 @@
   <body id="pagina-catalogo" class="d-flex flex-column h-100">
     <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
       <symbol id="cart" viewBox="0 0 16 16">
-        <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l.84 4.479 9.144-.459L13.89 4H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"></path>
+        <path
+          d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l.84 4.479 9.144-.459L13.89 4H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"
+        ></path>
       </symbol>
       <symbol id="truck" viewBox="0 0 16 16">
-        <path d="M0 3.5A1.5 1.5 0 0 1 1.5 2h9A1.5 1.5 0 0 1 12 3.5V5h1.02a1.5 1.5 0 0 1 1.17.563l1.481 1.85a1.5 1.5 0 0 1 .329.938V10.5a1.5 1.5 0 0 1-1.5 1.5H14a2 2 0 1 1-4 0H5a2 2 0 1 1-3.998-.085A1.5 1.5 0 0 1 0 10.5v-7zm1.294 7.456A2 2 0 0 1 4.732 11h5.536a2 2 0 0 1 .732-.732V3.5a.5.5 0 0 0-.5-.5h-9a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .294.456zM12 10a2 2 0 0 1 1.732 1h.768a.5.5 0 0 0 .5-.5V8.35a.5.5 0 0 0-.11-.312l-1.48-1.85A.5.5 0 0 0 13.02 6H12v4zm-9 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm9 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"></path>
+        <path
+          d="M0 3.5A1.5 1.5 0 0 1 1.5 2h9A1.5 1.5 0 0 1 12 3.5V5h1.02a1.5 1.5 0 0 1 1.17.563l1.481 1.85a1.5 1.5 0 0 1 .329.938V10.5a1.5 1.5 0 0 1-1.5 1.5H14a2 2 0 1 1-4 0H5a2 2 0 1 1-3.998-.085A1.5 1.5 0 0 1 0 10.5v-7zm1.294 7.456A2 2 0 0 1 4.732 11h5.536a2 2 0 0 1 .732-.732V3.5a.5.5 0 0 0-.5-.5h-9a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .294.456zM12 10a2 2 0 0 1 1.732 1h.768a.5.5 0 0 0 .5-.5V8.35a.5.5 0 0 0-.11-.312l-1.48-1.85A.5.5 0 0 0 13.02 6H12v4zm-9 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm9 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"
+        ></path>
       </symbol>
       <symbol id="shield-lock" viewBox="0 0 16 16">
-        <path d="M5.338 1.59a61 61 0 0 0-2.837.856.48.48 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.7 10.7 0 0 0 2.287 2.233c.346.244.652.42.893.533.12.057.218.095.293.118a.6.6 0 0 0 .101.025.6.6 0 0 0 .1-.025c.076-.023.174-.061.294-.118.24-.113.547-.29.893-.533a10.7 10.7 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.465 9.99a11.8 11.8 0 0 1-2.517 2.453 7 7 0 0 1-1.048.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7 7 0 0 1-1.048-.625 11.8 11.8 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43 63 63 0 0 1 5.072.56z"></path>
-        <path d="M9.5 6.5a1.5 1.5 0 0 1-1 1.415l.385 1.99a.5.5 0 0 1-.491.595h-.788a.5.5 0 0 1-.49-.595l.384-1.99a1.5 1.5 0 1 1 2-1.415z"></path>
+        <path
+          d="M5.338 1.59a61 61 0 0 0-2.837.856.48.48 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.7 10.7 0 0 0 2.287 2.233c.346.244.652.42.893.533.12.057.218.095.293.118a.6.6 0 0 0 .101.025.6.6 0 0 0 .1-.025c.076-.023.174-.061.294-.118.24-.113.547-.29.893-.533a10.7 10.7 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.465 9.99a11.8 11.8 0 0 1-2.517 2.453 7 7 0 0 1-1.048.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7 7 0 0 1-1.048-.625 11.8 11.8 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43 63 63 0 0 1 5.072.56z"
+        ></path>
+        <path
+          d="M9.5 6.5a1.5 1.5 0 0 1-1 1.415l.385 1.99a.5.5 0 0 1-.491.595h-.788a.5.5 0 0 1-.49-.595l.384-1.99a1.5 1.5 0 1 1 2-1.415z"
+        ></path>
       </symbol>
       <symbol id="arrow-repeat" viewBox="0 0 16 16">
-        <path d="M11.534 7h3.932a.25.25 0 0 1 .192.41l-1.966 2.36a.25.25 0 0 1-.384 0l-1.966-2.36a.25.25 0 0 1 .192-.41zm-11 2h3.932a.25.25 0 0 0 .192-.41L2.692 6.23a.25.25 0 0 0-.384 0L.342 8.59A.25.25 0 0 0 .534 9z"></path>
-        <path fill-rule="evenodd" d="M8 3c-1.552 0-2.94.707-3.857 1.818a.5.5 0 1 1-.771-.636A6.002 6.002 0 0 1 13.917 7H12.9A5 5 0 0 0 8 3zM3.1 9a5.002 5.002 0 0 0 8.757 2.182.5.5 0 1 1 .771.636A6.002 6.002 0 0 1 2.083 9H3.1z"></path>
+        <path
+          d="M11.534 7h3.932a.25.25 0 0 1 .192.41l-1.966 2.36a.25.25 0 0 1-.384 0l-1.966-2.36a.25.25 0 0 1 .192-.41zm-11 2h3.932a.25.25 0 0 0 .192-.41L2.692 6.23a.25.25 0 0 0-.384 0L.342 8.59A.25.25 0 0 0 .534 9z"
+        ></path>
+        <path
+          fill-rule="evenodd"
+          d="M8 3c-1.552 0-2.94.707-3.857 1.818a.5.5 0 1 1-.771-.636A6.002 6.002 0 0 1 13.917 7H12.9A5 5 0 0 0 8 3zM3.1 9a5.002 5.002 0 0 0 8.757 2.182.5.5 0 1 1 .771.636A6.002 6.002 0 0 1 2.083 9H3.1z"
+        ></path>
       </symbol>
       <symbol id="check2" viewBox="0 0 16 16">
         <path
@@ -242,7 +255,10 @@
             <strong>TiendaSur</strong>
           </a>
           <!-- Enlace al carrito con el número de unidades (badge) -->
-          <a href="carrito.html" class="btn btn-sm btn-outline-light ms-auto me-3">
+          <a
+            href="carrito.html"
+            class="btn btn-sm btn-outline-light ms-auto me-3"
+          >
             Carrito <span class="badge text-bg-warning">4</span>
           </a>
           <button
@@ -270,8 +286,12 @@
               artículos, añádelos al carrito y recibe la factura al momento.
             </p>
             <p>
-              <a href="carrito.html" class="btn btn-primary my-2">Ver el carrito</a>
-              <a href="envio.html" class="btn btn-secondary my-2">Datos de envío</a>
+              <a href="carrito.html" class="btn btn-primary my-2"
+                >Ver el carrito</a
+              >
+              <a href="envio.html" class="btn btn-secondary my-2"
+                >Datos de envío</a
+              >
             </p>
           </div>
         </div>
@@ -279,7 +299,7 @@
       <!-- ===== REJILLA DE ARTÍCULOS: 1 columna en móvil, 2 en tablet y 3 en escritorio ===== -->
       <div class="album py-5 bg-body-tertiary">
         <div class="container">
-          <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+          <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-3">
             <div class="col">
               <div class="card shadow-sm tarjeta-producto">
                 <img
@@ -289,8 +309,15 @@
                   title="Auriculares inalámbricos"
                 />
                 <div class="card-body">
-                  <h5 class="card-title">Auriculares inalámbricos <span class="badge text-bg-danger etiqueta-nuevo">Nuevo</span></h5>
-                  <p class="card-text">Bluetooth 5.3, cancelación de ruido y 30 h de batería.</p>
+                  <h5 class="card-title">
+                    Auriculares inalámbricos
+                    <span class="badge text-bg-danger etiqueta-nuevo"
+                      >Nuevo</span
+                    >
+                  </h5>
+                  <p class="card-text">
+                    Bluetooth 5.3, cancelación de ruido y 30 h de batería.
+                  </p>
                   <div
                     class="d-flex justify-content-between align-items-center"
                   >
@@ -301,7 +328,10 @@
                       >
                         Ver
                       </button>
-                      <a href="carrito.html" class="btn btn-sm btn-outline-primary">
+                      <a
+                        href="carrito.html"
+                        class="btn btn-sm btn-outline-primary"
+                      >
                         Añadir
                       </a>
                     </div>
@@ -319,8 +349,15 @@
                   title="Mochila urbana"
                 />
                 <div class="card-body">
-                  <h5 class="card-title">Mochila urbana <span class="badge text-bg-danger etiqueta-nuevo">Nuevo</span></h5>
-                  <p class="card-text">Impermeable, 20 litros y bolsillo acolchado para portátil.</p>
+                  <h5 class="card-title">
+                    Mochila urbana
+                    <span class="badge text-bg-danger etiqueta-nuevo"
+                      >Nuevo</span
+                    >
+                  </h5>
+                  <p class="card-text">
+                    Impermeable, 20 litros y bolsillo acolchado para portátil.
+                  </p>
                   <div
                     class="d-flex justify-content-between align-items-center"
                   >
@@ -331,7 +368,10 @@
                       >
                         Ver
                       </button>
-                      <a href="carrito.html" class="btn btn-sm btn-outline-primary">
+                      <a
+                        href="carrito.html"
+                        class="btn btn-sm btn-outline-primary"
+                      >
                         Añadir
                       </a>
                     </div>
@@ -350,7 +390,9 @@
                 />
                 <div class="card-body">
                   <h5 class="card-title">Reloj deportivo</h5>
-                  <p class="card-text">GPS, pulsómetro y resistente al agua hasta 50 metros.</p>
+                  <p class="card-text">
+                    GPS, pulsómetro y resistente al agua hasta 50 metros.
+                  </p>
                   <div
                     class="d-flex justify-content-between align-items-center"
                   >
@@ -361,7 +403,10 @@
                       >
                         Ver
                       </button>
-                      <a href="carrito.html" class="btn btn-sm btn-outline-primary">
+                      <a
+                        href="carrito.html"
+                        class="btn btn-sm btn-outline-primary"
+                      >
                         Añadir
                       </a>
                     </div>
@@ -380,7 +425,9 @@
                 />
                 <div class="card-body">
                   <h5 class="card-title">Altavoz Bluetooth</h5>
-                  <p class="card-text">Sonido 360º, 12 h de autonomía y resistente a salpicaduras.</p>
+                  <p class="card-text">
+                    Sonido 360º, 12 h de autonomía y resistente a salpicaduras.
+                  </p>
                   <div
                     class="d-flex justify-content-between align-items-center"
                   >
@@ -391,7 +438,10 @@
                       >
                         Ver
                       </button>
-                      <a href="carrito.html" class="btn btn-sm btn-outline-primary">
+                      <a
+                        href="carrito.html"
+                        class="btn btn-sm btn-outline-primary"
+                      >
                         Añadir
                       </a>
                     </div>
@@ -410,7 +460,9 @@
                 />
                 <div class="card-body">
                   <h5 class="card-title">Lámpara LED de escritorio</h5>
-                  <p class="card-text">Tres tonos de luz, regulable y con puerto USB.</p>
+                  <p class="card-text">
+                    Tres tonos de luz, regulable y con puerto USB.
+                  </p>
                   <div
                     class="d-flex justify-content-between align-items-center"
                   >
@@ -421,7 +473,10 @@
                       >
                         Ver
                       </button>
-                      <a href="carrito.html" class="btn btn-sm btn-outline-primary">
+                      <a
+                        href="carrito.html"
+                        class="btn btn-sm btn-outline-primary"
+                      >
                         Añadir
                       </a>
                     </div>
@@ -440,7 +495,9 @@
                 />
                 <div class="card-body">
                   <h5 class="card-title">Botella térmica</h5>
-                  <p class="card-text">Acero inoxidable, 750 ml. Mantiene el frío 24 horas.</p>
+                  <p class="card-text">
+                    Acero inoxidable, 750 ml. Mantiene el frío 24 horas.
+                  </p>
                   <div
                     class="d-flex justify-content-between align-items-center"
                   >
@@ -451,7 +508,10 @@
                       >
                         Ver
                       </button>
-                      <a href="carrito.html" class="btn btn-sm btn-outline-primary">
+                      <a
+                        href="carrito.html"
+                        class="btn btn-sm btn-outline-primary"
+                      >
                         Añadir
                       </a>
                     </div>
@@ -470,7 +530,10 @@
                 />
                 <div class="card-body">
                   <h5 class="card-title">Teclado mecánico</h5>
-                  <p class="card-text">Interruptores rojos, retroiluminación RGB y formato compacto.</p>
+                  <p class="card-text">
+                    Interruptores rojos, retroiluminación RGB y formato
+                    compacto.
+                  </p>
                   <div
                     class="d-flex justify-content-between align-items-center"
                   >
@@ -481,7 +544,10 @@
                       >
                         Ver
                       </button>
-                      <a href="carrito.html" class="btn btn-sm btn-outline-primary">
+                      <a
+                        href="carrito.html"
+                        class="btn btn-sm btn-outline-primary"
+                      >
                         Añadir
                       </a>
                     </div>
@@ -500,7 +566,9 @@
                 />
                 <div class="card-body">
                   <h5 class="card-title">Ratón inalámbrico</h5>
-                  <p class="card-text">Silencioso, ergonómico y con 18 meses de batería.</p>
+                  <p class="card-text">
+                    Silencioso, ergonómico y con 18 meses de batería.
+                  </p>
                   <div
                     class="d-flex justify-content-between align-items-center"
                   >
@@ -511,7 +579,10 @@
                       >
                         Ver
                       </button>
-                      <a href="carrito.html" class="btn btn-sm btn-outline-primary">
+                      <a
+                        href="carrito.html"
+                        class="btn btn-sm btn-outline-primary"
+                      >
                         Añadir
                       </a>
                     </div>
@@ -530,7 +601,9 @@
                 />
                 <div class="card-body">
                   <h5 class="card-title">Cargador rápido USB-C</h5>
-                  <p class="card-text">65 W con dos puertos. Carga el móvil y el portátil.</p>
+                  <p class="card-text">
+                    65 W con dos puertos. Carga el móvil y el portátil.
+                  </p>
                   <div
                     class="d-flex justify-content-between align-items-center"
                   >
@@ -541,7 +614,10 @@
                       >
                         Ver
                       </button>
-                      <a href="carrito.html" class="btn btn-sm btn-outline-primary">
+                      <a
+                        href="carrito.html"
+                        class="btn btn-sm btn-outline-primary"
+                      >
                         Añadir
                       </a>
                     </div>
@@ -559,8 +635,15 @@
                   title="Webcam HD 1080p"
                 />
                 <div class="card-body">
-                  <h5 class="card-title">Webcam HD 1080p <span class="badge text-bg-danger etiqueta-nuevo">Nuevo</span></h5>
-                  <p class="card-text">Full HD, micrófono integrado y tapa de privacidad.</p>
+                  <h5 class="card-title">
+                    Webcam HD 1080p
+                    <span class="badge text-bg-danger etiqueta-nuevo"
+                      >Nuevo</span
+                    >
+                  </h5>
+                  <p class="card-text">
+                    Full HD, micrófono integrado y tapa de privacidad.
+                  </p>
                   <div
                     class="d-flex justify-content-between align-items-center"
                   >
@@ -571,7 +654,10 @@
                       >
                         Ver
                       </button>
-                      <a href="carrito.html" class="btn btn-sm btn-outline-primary">
+                      <a
+                        href="carrito.html"
+                        class="btn btn-sm btn-outline-primary"
+                      >
                         Añadir
                       </a>
                     </div>
@@ -590,7 +676,9 @@
                 />
                 <div class="card-body">
                   <h5 class="card-title">Hub USB-C 4 puertos</h5>
-                  <p class="card-text">Amplía tu equipo con 4 puertos USB 3.0 y diseño compacto.</p>
+                  <p class="card-text">
+                    Amplía tu equipo con 4 puertos USB 3.0 y diseño compacto.
+                  </p>
                   <div
                     class="d-flex justify-content-between align-items-center"
                   >
@@ -601,7 +689,10 @@
                       >
                         Ver
                       </button>
-                      <a href="carrito.html" class="btn btn-sm btn-outline-primary">
+                      <a
+                        href="carrito.html"
+                        class="btn btn-sm btn-outline-primary"
+                      >
                         Añadir
                       </a>
                     </div>
@@ -618,25 +709,46 @@
         <h2 class="pb-2 border-bottom">¿Por qué comprar en TiendaSur?</h2>
         <div class="row g-4 py-5 row-cols-1 row-cols-lg-3">
           <div class="feature col">
-            <div class="feature-icon d-inline-flex align-items-center justify-content-center text-bg-primary bg-gradient fs-2 mb-3">
-              <svg class="bi" width="1em" height="1em" aria-hidden="true"><use xlink:href="#truck"></use></svg>
+            <div
+              class="feature-icon d-inline-flex align-items-center justify-content-center text-bg-primary bg-gradient fs-2 mb-3"
+            >
+              <svg class="bi" width="1em" height="1em" aria-hidden="true">
+                <use xlink:href="#truck"></use>
+              </svg>
             </div>
             <h3 class="fs-2 text-body-emphasis">Envío 24/48 h</h3>
-            <p>Preparamos tu pedido el mismo día y lo recibes en 24/48 horas. Envío gratis a partir de 50 € en península.</p>
+            <p>
+              Preparamos tu pedido el mismo día y lo recibes en 24/48 horas.
+              Envío gratis a partir de 50 € en península.
+            </p>
           </div>
           <div class="feature col">
-            <div class="feature-icon d-inline-flex align-items-center justify-content-center text-bg-primary bg-gradient fs-2 mb-3">
-              <svg class="bi" width="1em" height="1em" aria-hidden="true"><use xlink:href="#shield-lock"></use></svg>
+            <div
+              class="feature-icon d-inline-flex align-items-center justify-content-center text-bg-primary bg-gradient fs-2 mb-3"
+            >
+              <svg class="bi" width="1em" height="1em" aria-hidden="true">
+                <use xlink:href="#shield-lock"></use>
+              </svg>
             </div>
             <h3 class="fs-2 text-body-emphasis">Pago seguro</h3>
-            <p>Tus datos están protegidos con cifrado SSL y puedes pagar con tarjeta, PayPal o transferencia con total confianza.</p>
+            <p>
+              Tus datos están protegidos con cifrado SSL y puedes pagar con
+              tarjeta, PayPal o transferencia con total confianza.
+            </p>
           </div>
           <div class="feature col">
-            <div class="feature-icon d-inline-flex align-items-center justify-content-center text-bg-primary bg-gradient fs-2 mb-3">
-              <svg class="bi" width="1em" height="1em" aria-hidden="true"><use xlink:href="#arrow-repeat"></use></svg>
+            <div
+              class="feature-icon d-inline-flex align-items-center justify-content-center text-bg-primary bg-gradient fs-2 mb-3"
+            >
+              <svg class="bi" width="1em" height="1em" aria-hidden="true">
+                <use xlink:href="#arrow-repeat"></use>
+              </svg>
             </div>
             <h3 class="fs-2 text-body-emphasis">Devolución 30 días</h3>
-            <p>Si no quedas satisfecho, tienes 30 días para devolver el producto sin complicaciones ni preguntas.</p>
+            <p>
+              Si no quedas satisfecho, tienes 30 días para devolver el producto
+              sin complicaciones ni preguntas.
+            </p>
           </div>
         </div>
       </section>
@@ -645,15 +757,38 @@
     <footer class="text-body-secondary py-5 mt-auto">
       <div class="container">
         <p class="float-end mb-1"><a href="#">Volver arriba</a></p>
-        <p class="mb-1">&copy; 2026 TiendaSur. Trabajo de Bootstrap de Iván Gutiérrez y Juan Manuel Olmo.</p>
+        <p class="mb-1">
+          &copy; 2026 TiendaSur. Trabajo de Bootstrap de Iván Gutiérrez y Juan
+          Manuel Olmo.
+        </p>
         <!-- En que nos hemos basado para hacer esta pagina (mismo bloque que en carrito y envio) -->
         <div class="basado-en small mt-3 pt-3 border-top">
-          <p class="mb-1"><strong>Página hecha por Juan Manuel Olmo.</strong> Basada en estos ejemplos de Bootstrap 5.3:</p>
+          <p class="mb-1">
+            <strong>Página hecha por Juan Manuel Olmo.</strong> Basada en estos
+            ejemplos de Bootstrap 5.3:
+          </p>
           <ul class="mb-0">
-            <li><a href="https://getbootstrap.com/docs/5.3/examples/album/">Album</a>: estructura de la página, cabecera, rejilla de artículos y pie</li>
-            <li><a href="https://getbootstrap.com/docs/5.3/examples/features/">Features</a>: columnas con iconos de "¿Por qué comprar en TiendaSur?"</li>
-            <li><a href="https://getbootstrap.com/docs/5.3/examples/badges/">Badges</a>: etiquetas "Nuevo" y número de artículos del carrito</li>
-            <li><a href="https://getbootstrap.com/docs/5.3/examples/sticky-footer/">Sticky footer</a>: el pie se queda siempre abajo de la pantalla</li>
+            <li>
+              <a href="https://getbootstrap.com/docs/5.3/examples/album/"
+                >Album</a
+              >: estructura de la página, cabecera, rejilla de artículos y pie
+            </li>
+            <li>
+              <a href="https://getbootstrap.com/docs/5.3/examples/features/"
+                >Features</a
+              >: columnas con iconos de "¿Por qué comprar en TiendaSur?"
+            </li>
+            <li>
+              <a href="https://getbootstrap.com/docs/5.3/examples/badges/"
+                >Badges</a
+              >: etiquetas "Nuevo" y número de artículos del carrito
+            </li>
+            <li>
+              <a
+                href="https://getbootstrap.com/docs/5.3/examples/sticky-footer/"
+                >Sticky footer</a
+              >: el pie se queda siempre abajo de la pantalla
+            </li>
           </ul>
         </div>
       </div>

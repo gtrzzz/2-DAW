@@ -12,11 +12,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="TiendaSur: carrito.html -> carrito y opciones de envío" />
     <meta
-      name="author"
-      content="Iván Gutiérrez y Juan Manuel Olmo"
+      name="description"
+      content="TiendaSur: carrito.html -> carrito y opciones de envío"
     />
+    <meta name="author" content="Iván Gutiérrez y Juan Manuel Olmo" />
     <meta name="generator" content="Astro v5.18.2" />
     <title>Carrito · TiendaSur</title>
     <!-- Bootstrap y el script del modo claro/oscuro, copiados en la carpeta assets -->
@@ -212,15 +212,26 @@
     <!-- Iconos que he añadido copiados del ejemplo Features (se usan en la seccion "Por que comprar con nosotros") -->
     <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
       <symbol id="speedometer" viewBox="0 0 16 16">
-        <path d="M8 2a.5.5 0 0 1 .5.5V4a.5.5 0 0 1-1 0V2.5A.5.5 0 0 1 8 2zM3.732 3.732a.5.5 0 0 1 .707 0l.915.914a.5.5 0 1 1-.708.708l-.914-.915a.5.5 0 0 1 0-.707zM2 8a.5.5 0 0 1 .5-.5h1.586a.5.5 0 0 1 0 1H2.5A.5.5 0 0 1 2 8zm9.5 0a.5.5 0 0 1 .5-.5h1.5a.5.5 0 0 1 0 1H12a.5.5 0 0 1-.5-.5zm.754-4.246a.389.389 0 0 0-.527-.02L7.547 7.31A.91.91 0 1 0 8.85 8.569l3.434-4.297a.389.389 0 0 0-.029-.518z"></path>
-        <path fill-rule="evenodd" d="M6.664 15.889A8 8 0 1 1 9.336.11a8 8 0 0 1-2.672 15.78zm-4.665-4.283A11.945 11.945 0 0 1 8 10c2.186 0 4.236.585 6.001 1.606a7 7 0 1 0-12.002 0z"></path>
+        <path
+          d="M8 2a.5.5 0 0 1 .5.5V4a.5.5 0 0 1-1 0V2.5A.5.5 0 0 1 8 2zM3.732 3.732a.5.5 0 0 1 .707 0l.915.914a.5.5 0 1 1-.708.708l-.914-.915a.5.5 0 0 1 0-.707zM2 8a.5.5 0 0 1 .5-.5h1.586a.5.5 0 0 1 0 1H2.5A.5.5 0 0 1 2 8zm9.5 0a.5.5 0 0 1 .5-.5h1.5a.5.5 0 0 1 0 1H12a.5.5 0 0 1-.5-.5zm.754-4.246a.389.389 0 0 0-.527-.02L7.547 7.31A.91.91 0 1 0 8.85 8.569l3.434-4.297a.389.389 0 0 0-.029-.518z"
+        ></path>
+        <path
+          fill-rule="evenodd"
+          d="M6.664 15.889A8 8 0 1 1 9.336.11a8 8 0 0 1-2.672 15.78zm-4.665-4.283A11.945 11.945 0 0 1 8 10c2.186 0 4.236.585 6.001 1.606a7 7 0 1 0-12.002 0z"
+        ></path>
       </symbol>
       <symbol id="geo-fill" viewBox="0 0 16 16">
-        <path fill-rule="evenodd" d="M4 4a4 4 0 1 1 4.5 3.969V13.5a.5.5 0 0 1-1 0V7.97A4 4 0 0 1 4 3.999zm2.493 8.574a.5.5 0 0 1-.411.575c-.712.118-1.28.295-1.655.493a1.319 1.319 0 0 0-.37.265.301.301 0 0 0-.057.09V14l.002.008a.147.147 0 0 0 .016.033.617.617 0 0 0 .145.15c.165.13.435.27.813.395.751.25 1.82.414 3.024.414s2.273-.163 3.024-.414c.378-.126.648-.265.813-.395a.619.619 0 0 0 .146-.15.148.148 0 0 0 .015-.033L12 14v-.004a.301.301 0 0 0-.057-.09 1.318 1.318 0 0 0-.37-.264c-.376-.198-.943-.375-1.655-.493a.5.5 0 1 1 .164-.986c.77.127 1.452.328 1.957.594C12.5 13 13 13.4 13 14c0 .426-.26.752-.544.977-.29.228-.68.413-1.116.558-.878.293-2.059.465-3.34.465-1.281 0-2.462-.172-3.34-.465-.436-.145-.826-.33-1.116-.558C3.26 14.752 3 14.426 3 14c0-.599.5-1 .961-1.243.505-.266 1.187-.467 1.957-.594a.5.5 0 0 1 .575.411z"></path>
+        <path
+          fill-rule="evenodd"
+          d="M4 4a4 4 0 1 1 4.5 3.969V13.5a.5.5 0 0 1-1 0V7.97A4 4 0 0 1 4 3.999zm2.493 8.574a.5.5 0 0 1-.411.575c-.712.118-1.28.295-1.655.493a1.319 1.319 0 0 0-.37.265.301.301 0 0 0-.057.09V14l.002.008a.147.147 0 0 0 .016.033.617.617 0 0 0 .145.15c.165.13.435.27.813.395.751.25 1.82.414 3.024.414s2.273-.163 3.024-.414c.378-.126.648-.265.813-.395a.619.619 0 0 0 .146-.15.148.148 0 0 0 .015-.033L12 14v-.004a.301.301 0 0 0-.057-.09 1.318 1.318 0 0 0-.37-.264c-.376-.198-.943-.375-1.655-.493a.5.5 0 1 1 .164-.986c.77.127 1.452.328 1.957.594C12.5 13 13 13.4 13 14c0 .426-.26.752-.544.977-.29.228-.68.413-1.116.558-.878.293-2.059.465-3.34.465-1.281 0-2.462-.172-3.34-.465-.436-.145-.826-.33-1.116-.558C3.26 14.752 3 14.426 3 14c0-.599.5-1 .961-1.243.505-.266 1.187-.467 1.957-.594a.5.5 0 0 1 .575.411z"
+        ></path>
       </symbol>
       <symbol id="people-circle" viewBox="0 0 16 16">
         <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"></path>
-        <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"></path>
+        <path
+          fill-rule="evenodd"
+          d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"
+        ></path>
       </symbol>
     </svg>
 
@@ -248,25 +259,49 @@
           </a>
           <!-- Menu de paginas. ms-md-auto: lo empuja a la derecha en pantallas medianas o mas -->
           <nav class="d-inline-flex mt-2 mt-md-0 ms-md-auto menu-paginas">
-            <a class="me-3 py-2 link-body-emphasis text-decoration-none" href="index.html">Catálogo</a>
+            <a
+              class="me-3 py-2 link-body-emphasis text-decoration-none"
+              href="index.html"
+              >Catálogo</a
+            >
             <!-- aria-current="page": marca la pagina en la que estamos (en estilos.css la subrayamos) -->
             <!-- Badge (ejemplo Badges): circulito con el numero de unidades del carrito -->
-            <a class="me-3 py-2 link-body-emphasis text-decoration-none" href="carrito.html" aria-current="page"
-              >Carrito <span class="badge rounded-pill text-bg-primary">4</span></a
+            <a
+              class="me-3 py-2 link-body-emphasis text-decoration-none"
+              href="carrito.html"
+              aria-current="page"
+              >Carrito
+              <span class="badge rounded-pill text-bg-primary">4</span></a
             >
-            <a class="me-3 py-2 link-body-emphasis text-decoration-none" href="envio.html">Envío</a>
-            <a class="me-3 py-2 link-body-emphasis text-decoration-none" href="factura.html">Factura</a>
+            <a
+              class="me-3 py-2 link-body-emphasis text-decoration-none"
+              href="envio.html"
+              >Envío</a
+            >
+            <a
+              class="me-3 py-2 link-body-emphasis text-decoration-none"
+              href="factura.html"
+              >Factura</a
+            >
           </nav>
         </div>
 
         <!-- ===================== MIGAS DE PAN (ejemplo Breadcrumbs) =====================
              Indica en que paso de la compra estamos. El paso actual lleva "active" y no es enlace -->
         <nav aria-label="breadcrumb">
-          <ol class="breadcrumb breadcrumb-pasos p-3 bg-body-tertiary rounded-3">
-            <li class="breadcrumb-item"><a href="index.html">1. Catálogo</a></li>
-            <li class="breadcrumb-item active" aria-current="page">2. Carrito</li>
+          <ol
+            class="breadcrumb breadcrumb-pasos p-3 bg-body-tertiary rounded-3"
+          >
+            <li class="breadcrumb-item">
+              <a href="index.html">1. Catálogo</a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">
+              2. Carrito
+            </li>
             <li class="breadcrumb-item"><a href="envio.html">3. Envío</a></li>
-            <li class="breadcrumb-item"><a href="factura.html">4. Factura</a></li>
+            <li class="breadcrumb-item">
+              <a href="factura.html">4. Factura</a>
+            </li>
           </ol>
         </nav>
 
@@ -274,8 +309,8 @@
         <div class="pricing-header p-3 pb-md-4 mx-auto text-center">
           <h1 class="display-4 fw-normal text-body-emphasis">Tu carrito</h1>
           <p class="fs-5 text-body-secondary">
-            Revisa los artículos que has añadido y elige cómo quieres recibir
-            el pedido. Los precios incluyen el IVA.
+            Revisa los artículos que has añadido y elige cómo quieres recibir el
+            pedido. Los precios incluyen el IVA.
           </p>
         </div>
       </header>
@@ -286,7 +321,7 @@
              row-cols-md-3: 3 tarjetas por fila desde tablet (cada una 33%).
              Para poner 2 por fila cambiar a row-cols-md-2. Para 4 por fila: row-cols-md-4 -->
         <h2 class="display-6 text-center mb-4">Elige el envío</h2>
-        <div class="row row-cols-1 row-cols-md-3 mb-3 text-center">
+        <div class="row row-cols-1 row-cols-md-2 mb-3 text-center">
           <!-- Tarjeta 1: envio estandar -->
           <div class="col">
             <!-- card: tarjeta con borde. rounded-3: esquinas redondeadas. shadow-sm: sombra pequeña -->
@@ -306,7 +341,10 @@
                   <li>Entrega a domicilio</li>
                 </ul>
                 <!-- w-100: el boton ocupa el 100% del ancho de la tarjeta. btn-lg: boton grande -->
-                <a href="envio.html" class="w-100 btn btn-lg btn-outline-primary">
+                <a
+                  href="envio.html"
+                  class="w-100 btn btn-lg btn-outline-primary"
+                >
                   Elegir estándar
                 </a>
               </div>
@@ -354,7 +392,10 @@
                   <li>Sin colas</li>
                   <li>Pago al recoger</li>
                 </ul>
-                <a href="envio.html" class="w-100 btn btn-lg btn-outline-primary">
+                <a
+                  href="envio.html"
+                  class="w-100 btn btn-lg btn-outline-primary"
+                >
                   Elegir recogida
                 </a>
               </div>
@@ -369,7 +410,9 @@
           <!-- table: estilo de tabla de Bootstrap. text-center: todo centrado. tabla-carrito: estilos propios (estilos.css) -->
           <table class="table text-center tabla-carrito">
             <!-- caption: titulo de la tabla. En estilos.css lo ponemos abajo con caption-side: bottom -->
-            <caption>Precios con IVA (21 %) incluido</caption>
+            <caption>
+              Precios con IVA (21 %) incluido
+            </caption>
             <thead>
               <tr>
                 <!-- style="width: 40%": ancho de cada columna. Entre todas deben sumar 100% -->
@@ -384,46 +427,97 @@
               <!-- Una fila (tr) por cada articulo. Para añadir otro articulo copiar un tr entero -->
               <tr>
                 <th scope="row" class="text-start">
-                  <img src="img/auriculares.svg" alt="Auriculares inalámbricos" class="miniatura" />
+                  <img
+                    src="img/auriculares.svg"
+                    alt="Auriculares inalámbricos"
+                    class="miniatura"
+                  />
                   Auriculares inalámbricos
                 </th>
                 <td>39,99 €</td>
                 <td>
                   <!-- input number: cuadro de cantidad. min="1": no deja poner menos de 1 -->
-                  <input type="number" class="form-control form-control-sm cantidad" value="1" min="1" aria-label="Cantidad de Auriculares inalámbricos" />
+                  <input
+                    type="number"
+                    class="form-control form-control-sm cantidad"
+                    value="1"
+                    min="1"
+                    aria-label="Cantidad de Auriculares inalámbricos"
+                  />
                 </td>
                 <td>39,99 €</td>
                 <td>
                   <!-- data-bs-toggle="modal" + data-bs-target: al pulsar abre la ventana modal #modalQuitar -->
-                  <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalQuitar">Quitar</button>
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-outline-danger"
+                    data-bs-toggle="modal"
+                    data-bs-target="#modalQuitar"
+                  >
+                    Quitar
+                  </button>
                 </td>
               </tr>
               <tr>
                 <th scope="row" class="text-start">
-                  <img src="img/mochila.svg" alt="Mochila urbana" class="miniatura" />
+                  <img
+                    src="img/mochila.svg"
+                    alt="Mochila urbana"
+                    class="miniatura"
+                  />
                   Mochila urbana
                 </th>
                 <td>29,95 €</td>
                 <td>
-                  <input type="number" class="form-control form-control-sm cantidad" value="1" min="1" aria-label="Cantidad de Mochila urbana" />
+                  <input
+                    type="number"
+                    class="form-control form-control-sm cantidad"
+                    value="1"
+                    min="1"
+                    aria-label="Cantidad de Mochila urbana"
+                  />
                 </td>
                 <td>29,95 €</td>
                 <td>
-                  <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalQuitar">Quitar</button>
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-outline-danger"
+                    data-bs-toggle="modal"
+                    data-bs-target="#modalQuitar"
+                  >
+                    Quitar
+                  </button>
                 </td>
               </tr>
               <tr>
                 <th scope="row" class="text-start">
-                  <img src="img/botella.svg" alt="Botella térmica" class="miniatura" />
+                  <img
+                    src="img/botella.svg"
+                    alt="Botella térmica"
+                    class="miniatura"
+                  />
                   Botella térmica
                 </th>
                 <td>14,95 €</td>
                 <td>
-                  <input type="number" class="form-control form-control-sm cantidad" value="2" min="1" aria-label="Cantidad de Botella térmica" />
+                  <input
+                    type="number"
+                    class="form-control form-control-sm cantidad"
+                    value="2"
+                    min="1"
+                    aria-label="Cantidad de Botella térmica"
+                  />
                 </td>
                 <td>29,90 €</td>
                 <td>
-                  <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalQuitar">Quitar</button>
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-outline-danger"
+                    data-bs-toggle="modal"
+                    data-bs-target="#modalQuitar"
+                  >
+                    Quitar
+                  </button>
                 </td>
               </tr>
             </tbody>
@@ -434,7 +528,9 @@
                 <td colspan="2">99,84 €</td>
               </tr>
               <tr>
-                <th scope="row" class="text-start" colspan="3">Envío express</th>
+                <th scope="row" class="text-start" colspan="3">
+                  Envío express
+                </th>
                 <td colspan="2">4,99 €</td>
               </tr>
               <tr class="fila-total">
@@ -454,17 +550,32 @@
                Para que ocupe la mitad poner col-md-6 (y la otra columna col-md-6) -->
           <div class="col-md-8">
             <h2 class="h4">¿En qué te gastas el dinero?</h2>
-            <canvas id="graficaCarrito" class="w-100 grafica-carrito" height="260"></canvas>
+            <canvas
+              id="graficaCarrito"
+              class="w-100 grafica-carrito"
+              height="260"
+            ></canvas>
           </div>
           <!-- col-md-4: resumen al lado de la grafica, ocupa el 33% de la pantalla -->
           <div class="col-md-4">
             <!-- Barra de progreso: cuanto falta para el envio gratis (50 €). width: 100% porque ya lo superamos -->
             <div class="p-4 bg-body-tertiary rounded-3">
               <h3 class="h5">Envío gratis</h3>
-              <p class="small mb-2">Tu pedido supera los 50 € y el envío estándar es gratis.</p>
-              <div class="progress" role="progressbar" aria-label="Envío gratis conseguido" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+              <p class="small mb-2">
+                Tu pedido supera los 50 € y el envío estándar es gratis.
+              </p>
+              <div
+                class="progress"
+                role="progressbar"
+                aria-label="Envío gratis conseguido"
+                aria-valuenow="100"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              >
                 <!-- Para cambiar lo que se ve rellenado cambiar el width (por ejemplo 50% = mitad) -->
-                <div class="progress-bar bg-success" style="width: 100%">100 %</div>
+                <div class="progress-bar bg-success" style="width: 100%">
+                  100 %
+                </div>
               </div>
             </div>
           </div>
@@ -472,8 +583,12 @@
 
         <!-- Botones para volver al catalogo o seguir. justify-content-between: uno a cada extremo -->
         <div class="d-flex justify-content-between mt-4">
-          <a href="index.html" class="btn btn-outline-secondary">&larr; Seguir comprando</a>
-          <a href="envio.html" class="btn btn-primary btn-lg">Tramitar pedido &rarr;</a>
+          <a href="index.html" class="btn btn-outline-secondary"
+            >&larr; Seguir comprando</a
+          >
+          <a href="envio.html" class="btn btn-primary btn-lg"
+            >Tramitar pedido &rarr;</a
+          >
         </div>
 
         <!-- ===================== POR QUE COMPRAR CON NOSOTROS (ejemplo Features, "Columns with icons") =====================
@@ -482,31 +597,46 @@
         <div class="row g-4 py-5 row-cols-1 row-cols-lg-3">
           <div class="feature col">
             <!-- feature-icon: cuadrado de color con el icono (estilo en css/carrito-envio.css) -->
-            <div class="feature-icon d-inline-flex align-items-center justify-content-center text-bg-primary bg-gradient fs-2 mb-3">
+            <div
+              class="feature-icon d-inline-flex align-items-center justify-content-center text-bg-primary bg-gradient fs-2 mb-3"
+            >
               <svg class="bi" width="1em" height="1em" aria-hidden="true">
                 <use xlink:href="#speedometer"></use>
               </svg>
             </div>
             <h3 class="fs-4 text-body-emphasis">Envío rápido</h3>
-            <p>Con el envío express recibes tu pedido en 24/48 horas en toda la península.</p>
+            <p>
+              Con el envío express recibes tu pedido en 24/48 horas en toda la
+              península.
+            </p>
           </div>
           <div class="feature col">
-            <div class="feature-icon d-inline-flex align-items-center justify-content-center text-bg-primary bg-gradient fs-2 mb-3">
+            <div
+              class="feature-icon d-inline-flex align-items-center justify-content-center text-bg-primary bg-gradient fs-2 mb-3"
+            >
               <svg class="bi" width="1em" height="1em" aria-hidden="true">
                 <use xlink:href="#geo-fill"></use>
               </svg>
             </div>
             <h3 class="fs-4 text-body-emphasis">Seguimiento</h3>
-            <p>Te mandamos un enlace para que sepas en todo momento dónde está tu paquete.</p>
+            <p>
+              Te mandamos un enlace para que sepas en todo momento dónde está tu
+              paquete.
+            </p>
           </div>
           <div class="feature col">
-            <div class="feature-icon d-inline-flex align-items-center justify-content-center text-bg-primary bg-gradient fs-2 mb-3">
+            <div
+              class="feature-icon d-inline-flex align-items-center justify-content-center text-bg-primary bg-gradient fs-2 mb-3"
+            >
               <svg class="bi" width="1em" height="1em" aria-hidden="true">
                 <use xlink:href="#people-circle"></use>
               </svg>
             </div>
             <h3 class="fs-4 text-body-emphasis">Atención al cliente</h3>
-            <p>Si tienes cualquier problema te ayudamos por teléfono, email o chat.</p>
+            <p>
+              Si tienes cualquier problema te ayudamos por teléfono, email o
+              chat.
+            </p>
           </div>
         </div>
       </main>
@@ -514,20 +644,39 @@
       <!-- ===================== VENTANA MODAL (ejemplo Modals) =====================
            Esta oculta hasta que se pulsa un boton "Quitar" de la tabla.
            fade: aparece con animacion. modal-dialog-centered: centrada en la pantalla -->
-      <div class="modal fade" id="modalQuitar" tabindex="-1" aria-labelledby="modalQuitarTitulo" aria-hidden="true">
+      <div
+        class="modal fade"
+        id="modalQuitar"
+        tabindex="-1"
+        aria-labelledby="modalQuitarTitulo"
+        aria-hidden="true"
+      >
         <div class="modal-dialog modal-dialog-centered">
           <div class="modal-content rounded-4 shadow">
             <div class="modal-body p-4 text-center">
-              <h5 class="mb-0" id="modalQuitarTitulo">¿Quitar este artículo?</h5>
-              <p class="mb-0">Se eliminará del carrito. Puedes volver a añadirlo desde el catálogo.</p>
+              <h5 class="mb-0" id="modalQuitarTitulo">
+                ¿Quitar este artículo?
+              </h5>
+              <p class="mb-0">
+                Se eliminará del carrito. Puedes volver a añadirlo desde el
+                catálogo.
+              </p>
             </div>
             <!-- Dos botones que ocupan la mitad cada uno (col-6 = 50%) -->
             <div class="modal-footer flex-nowrap p-0">
-              <button type="button" class="btn btn-lg btn-link fs-6 text-decoration-none col-6 py-3 m-0 rounded-0 border-end" data-bs-dismiss="modal">
+              <button
+                type="button"
+                class="btn btn-lg btn-link fs-6 text-decoration-none col-6 py-3 m-0 rounded-0 border-end"
+                data-bs-dismiss="modal"
+              >
                 <strong>Sí, quitar</strong>
               </button>
               <!-- data-bs-dismiss="modal": cierra la ventana -->
-              <button type="button" class="btn btn-lg btn-link fs-6 text-decoration-none col-6 py-3 m-0 rounded-0" data-bs-dismiss="modal">
+              <button
+                type="button"
+                class="btn btn-lg btn-link fs-6 text-decoration-none col-6 py-3 m-0 rounded-0"
+                data-bs-dismiss="modal"
+              >
                 Cancelar
               </button>
             </div>
@@ -548,39 +697,112 @@
           <div class="col-6 col-md">
             <h5>Tienda</h5>
             <ul class="list-unstyled">
-              <li class="mb-1"><a class="link-secondary text-decoration-none" href="index.html">Catálogo</a></li>
-              <li class="mb-1"><a class="link-secondary text-decoration-none" href="carrito.html">Carrito</a></li>
-              <li class="mb-1"><a class="link-secondary text-decoration-none" href="#">Ofertas</a></li>
+              <li class="mb-1">
+                <a class="link-secondary text-decoration-none" href="index.html"
+                  >Catálogo</a
+                >
+              </li>
+              <li class="mb-1">
+                <a
+                  class="link-secondary text-decoration-none"
+                  href="carrito.html"
+                  >Carrito</a
+                >
+              </li>
+              <li class="mb-1">
+                <a class="link-secondary text-decoration-none" href="#"
+                  >Ofertas</a
+                >
+              </li>
             </ul>
           </div>
           <div class="col-6 col-md">
             <h5>Pedidos</h5>
             <ul class="list-unstyled">
-              <li class="mb-1"><a class="link-secondary text-decoration-none" href="envio.html">Detalles de envío</a></li>
-              <li class="mb-1"><a class="link-secondary text-decoration-none" href="factura.html">Facturas</a></li>
-              <li class="mb-1"><a class="link-secondary text-decoration-none" href="#">Devoluciones</a></li>
+              <li class="mb-1">
+                <a class="link-secondary text-decoration-none" href="envio.html"
+                  >Detalles de envío</a
+                >
+              </li>
+              <li class="mb-1">
+                <a
+                  class="link-secondary text-decoration-none"
+                  href="factura.html"
+                  >Facturas</a
+                >
+              </li>
+              <li class="mb-1">
+                <a class="link-secondary text-decoration-none" href="#"
+                  >Devoluciones</a
+                >
+              </li>
             </ul>
           </div>
           <div class="col-6 col-md">
             <h5>Sobre nosotros</h5>
             <ul class="list-unstyled">
-              <li class="mb-1"><a class="link-secondary text-decoration-none" href="#">Equipo</a></li>
-              <li class="mb-1"><a class="link-secondary text-decoration-none" href="#">Privacidad</a></li>
-              <li class="mb-1"><a class="link-secondary text-decoration-none" href="#">Condiciones</a></li>
+              <li class="mb-1">
+                <a class="link-secondary text-decoration-none" href="#"
+                  >Equipo</a
+                >
+              </li>
+              <li class="mb-1">
+                <a class="link-secondary text-decoration-none" href="#"
+                  >Privacidad</a
+                >
+              </li>
+              <li class="mb-1">
+                <a class="link-secondary text-decoration-none" href="#"
+                  >Condiciones</a
+                >
+              </li>
             </ul>
           </div>
         </div>
         <!-- En que nos hemos basado para hacer esta pagina -->
         <div class="basado-en small text-body-secondary mt-3 pt-3 border-top">
-          <p class="mb-1"><strong>Página hecha por Iván Gutiérrez.</strong> Basada en estos ejemplos de Bootstrap 5.3:</p>
+          <p class="mb-1">
+            <strong>Página hecha por Iván Gutiérrez.</strong> Basada en estos
+            ejemplos de Bootstrap 5.3:
+          </p>
           <ul class="mb-0">
-            <li><a href="https://getbootstrap.com/docs/5.3/examples/pricing/">Pricing</a>: estructura de la página, tarjetas de envío, tabla del carrito y pie</li>
-            <li><a href="https://getbootstrap.com/docs/5.3/examples/breadcrumbs/">Breadcrumbs</a>: migas de pan con los pasos de la compra</li>
-            <li><a href="https://getbootstrap.com/docs/5.3/examples/dashboard/">Dashboard</a>: gráfica con Chart.js</li>
-            <li><a href="https://getbootstrap.com/docs/5.3/examples/features/">Features</a>: columnas con iconos</li>
-            <li><a href="https://getbootstrap.com/docs/5.3/examples/modals/">Modals</a>: ventana para confirmar al quitar un artículo</li>
-            <li><a href="https://getbootstrap.com/docs/5.3/examples/badges/">Badges</a>: etiquetas de número de artículos y "Elegido"</li>
-            <li><a href="https://getbootstrap.com/docs/5.3/examples/sticky-footer/">Sticky footer</a>: el pie se queda siempre abajo de la pantalla</li>
+            <li>
+              <a href="https://getbootstrap.com/docs/5.3/examples/pricing/"
+                >Pricing</a
+              >: estructura de la página, tarjetas de envío, tabla del carrito y
+              pie
+            </li>
+            <li>
+              <a href="https://getbootstrap.com/docs/5.3/examples/breadcrumbs/"
+                >Breadcrumbs</a
+              >: migas de pan con los pasos de la compra
+            </li>
+            <li>
+              <a href="https://getbootstrap.com/docs/5.3/examples/dashboard/"
+                >Dashboard</a
+              >: gráfica con Chart.js
+            </li>
+            <li>
+              <a href="https://getbootstrap.com/docs/5.3/examples/features/"
+                >Features</a
+              >: columnas con iconos
+            </li>
+            <li>
+              <a href="https://getbootstrap.com/docs/5.3/examples/modals/"
+                >Modals</a
+              >: ventana para confirmar al quitar un artículo
+            </li>
+            <li>
+              <a href="https://getbootstrap.com/docs/5.3/examples/badges/"
+                >Badges</a
+              >: etiquetas de número de artículos y "Elegido"
+            </li>
+            <li>
+              <a
+                href="https://getbootstrap.com/docs/5.3/examples/sticky-footer/"
+                >Sticky footer</a
+              >: el pie se queda siempre abajo de la pantalla
+            </li>
           </ul>
         </div>
       </footer>

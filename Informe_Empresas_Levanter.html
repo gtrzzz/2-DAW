@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Informe Levanter</title>
+<style>
+  @page { size: A4; margin: 1.6cm 1.8cm 1.7cm 1.8cm;
+    @bottom-right { content: counter(page); font: 9pt Calibri, Carlito, Arial, sans-serif; color: #666; }
+    @bottom-left { content: "Levanter · Informe de empresas y plan de negocio"; font: 9pt Calibri, Carlito, Arial, sans-serif; color: #888; } }
+  * { box-sizing: border-box; }
+  body { font-family: Calibri, Carlito, "Helvetica Neue", Arial, sans-serif; font-size: 10pt; line-height: 1.32; color: #111; margin: 0; }
+  h1 { font-size: 22pt; margin: 0 0 2pt; color: #1F3864; letter-spacing: .5pt; }
+  .sub { font-size: 12pt; color: #2E75B6; margin: 0 0 14pt; }
+  .meta { font-size: 10pt; color: #333; border-top: 2px solid #1F3864; border-bottom: 1px solid #ccc; padding: 6pt 0; margin-bottom: 16pt; }
+  h2 { font-size: 13pt; color: #1F3864; border-bottom: 1.5px solid #2E75B6; padding-bottom: 2pt; margin: 12pt 0 5pt; break-after: avoid; }
+  h3 { font-size: 10.5pt; color: #2E75B6; margin: 7pt 0 2pt; break-after: avoid; }
+  p { margin: 0 0 5pt; text-align: justify; }
+  ul { margin: 0 0 5pt; padding-left: 15pt; }
+  li { margin-bottom: 2pt; text-align: justify; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.8pt; margin: 3pt 0 7pt; break-inside: avoid; }
+  table.split { break-inside: auto; } tr { break-inside: avoid; }
+  th { background: #DEEAF6; text-align: left; }
+  th, td { border: .5pt solid #9aa; padding: 2.5pt 4pt; vertical-align: top; }
+  .c { text-align: center; }
+  .toc { font-size: 10.5pt; margin: 0 0 14pt; }
+  .toc h2 { margin-top: 0; }
+  .toc div { display: flex; margin: 3pt 0; }
+  .toc div.s { padding-left: 14pt; font-size: 10pt; color: #333; margin: 1.5pt 0; }
+  .toc span.t { flex: none; }
+  .toc span.d { flex: 1; border-bottom: 1px dotted #999; margin: 0 4pt 3pt; }
+  .toc span.n { flex: none; }
+  .box { background: #F3F7FB; border-left: 3px solid #2E75B6; padding: 5pt 8pt; margin: 4pt 0 7pt; }
+  .pb { break-before: page; }
+  .small { font-size: 8.5pt; color: #555; }
+</style>
+</head>
+<body>
+
+<h1>LEVANTER</h1>
+<p class="sub">Real-time Water &amp; Air Monitoring — Estudio de empresas del sector y plan de empresa</p>
+<div class="meta"><b>Autor:</b> Iván Gutiérrez Mateos &nbsp;·&nbsp; <b>Ciclo:</b> 2º Desarrollo de Aplicaciones Web Y &nbsp;·&nbsp; <b>Profesora:</b> Carmen Amado García &nbsp;·&nbsp; <b>Fecha:</b> octubre de 2026</div>
+
+<div class="toc">
+  <h2>Índice</h2>
+  <div><span class="t">1. Empresas y productos del sector</span><span class="d"></span><span class="n">1</span></div>
+  <div class="s"><span class="t">1.1 Clasificación de las empresas</span><span class="d"></span><span class="n">1</span></div>
+  <div class="s"><span class="t">1.2 Funcionalidades más demandadas</span><span class="d"></span><span class="n">2</span></div>
+  <div><span class="t">2. Organización de la empresa en departamentos</span><span class="d"></span><span class="n">2</span></div>
+  <div><span class="t">3. Oportunidad de negocio</span><span class="d"></span><span class="n">3</span></div>
+  <div><span class="t">4. Subvenciones y ayudas</span><span class="d"></span><span class="n">3</span></div>
+  <div><span class="t">5. Obligaciones legales y legislación aplicable</span><span class="d"></span><span class="n">3</span></div>
+  <div><span class="t">6. Protección de datos y política de cookies</span><span class="d"></span><span class="n">4</span></div>
+  <div><span class="t">7. Conclusiones</span><span class="d"></span><span class="n">5</span></div>
+</div>
+
+<h2 id="s1">1. Empresas y productos del sector</h2>
+<p>El sector de la monitorización ambiental mediante IoT agrupa a fabricantes de sensores, fabricantes de estaciones completas y proveedores de plataformas en la nube. Se han analizado los productos que realizan funciones iguales o parecidas a las de Levanter (medición de calidad del aire y/o del agua con consulta remota de datos). Los precios son orientativos y proceden de las tiendas y webs de los fabricantes.</p>
+
+<h3 id="s11">1.1 Clasificación de las empresas</h3>
+<table class="split">
+  <tr><th style="width:17%">Empresa / producto</th><th style="width:22%">Tipo de organización</th><th style="width:14%">Mide</th><th>Producto / servicio que ofrece</th><th style="width:12%">Precio aprox.</th></tr>
+  <tr><td><b>Xylem (YSI)</b></td><td>Multinacional (EE. UU.), estructura divisional</td><td>Agua</td><td>Sondas multiparámetro profesionales para laboratorios y depuradoras</td><td>2.000–10.000 €</td></tr>
+  <tr><td><b>Libelium</b></td><td>Pyme tecnológica española (Zaragoza), venta B2B</td><td>Agua y aire</td><td>Estaciones Smart Water / Smart Environment y plataforma para ciudades inteligentes</td><td>&gt; 1.500 €</td></tr>
+  <tr><td><b>Kunak</b> / <b>Bettair</b></td><td>Startups españolas (Navarra / Barcelona), clientes públicos</td><td>Aire</td><td>Estaciones urbanas de calidad del aire con analítica en la nube por suscripción</td><td>Miles de € + cuota</td></tr>
+  <tr><td><b>IQAir</b> (AirVisual)</td><td>Empresa privada (Suiza), venta al consumidor y B2B</td><td>Aire</td><td>Monitores de interior/exterior, app y mapa mundial de calidad del aire</td><td>250–450 €</td></tr>
+  <tr><td><b>Aranet</b> / <b>Airthings</b></td><td>Fabricantes de electrónica (Letonia / Noruega)</td><td>Aire interior</td><td>Medidores de CO₂, temperatura y humedad para aulas y oficinas, con app</td><td>180–300 €</td></tr>
+  <tr><td><b>PurpleAir</b></td><td>Pyme (EE. UU.), modelo de red colaborativa</td><td>Aire (PM)</td><td>Sensores de partículas con mapa público de datos</td><td>200–300 €</td></tr>
+  <tr><td><b>Atlas Scientific</b></td><td>Pyme (EE. UU.), venta de componentes</td><td>Agua</td><td>Sondas y kits de pH, ORP, conductividad y oxígeno para integradores</td><td>100–600 €</td></tr>
+  <tr><td><b>ThingSpeak</b> / <b>Blynk</b></td><td>Plataformas software (MathWorks / startup)</td><td>Genérico</td><td>Nube para guardar y graficar datos IoT; el usuario aporta el hardware</td><td>Gratis limitado / suscripción</td></tr>
+  <tr><td><b>Sensor.Community</b></td><td>Proyecto ciudadano sin ánimo de lucro</td><td>Aire (PM)</td><td>Guías de montaje con ESP8266/ESP32 y mapa abierto</td><td>≈ 40 € (DIY)</td></tr>
+</table>
+<p>Se distinguen tres grupos: <b>(1) grandes empresas y pymes B2B</b> con equipos profesionales y caros dirigidos a administraciones e industria; <b>(2) fabricantes de producto de consumo</b>, más baratos pero centrados en <i>un solo medio</i> (casi siempre aire interior); y <b>(3) plataformas y proyectos abiertos</b>, económicos pero que exigen conocimientos técnicos. <b>Ninguno de los productos asequibles mide agua y aire en un mismo equipo</b>, que es el hueco que ocupa Levanter.</p>
+
+<h3 id="s12">1.2 Funcionalidades más demandadas</h3>
+<table>
+  <tr><th>Funcionalidad</th><th class="c">Profesional (YSI, Libelium, Kunak)</th><th class="c">Consumo (IQAir, Aranet, PurpleAir)</th><th class="c">Plataformas (ThingSpeak)</th><th class="c">Levanter</th></tr>
+  <tr><td>Datos en tiempo real accesibles desde el móvil/web</td><td class="c">✔</td><td class="c">✔</td><td class="c">✔</td><td class="c">✔</td></tr>
+  <tr><td>Alertas automáticas por umbrales</td><td class="c">✔</td><td class="c">Parcial</td><td class="c">Configuración manual</td><td class="c">✔</td></tr>
+  <tr><td>Histórico, gráficas y exportación de datos</td><td class="c">✔</td><td class="c">✔ (a veces de pago)</td><td class="c">✔</td><td class="c">✔ (CSV)</td></tr>
+  <tr><td>Indicador sencillo por colores / índice de calidad</td><td class="c">✔</td><td class="c">✔</td><td class="c">✘</td><td class="c">✔</td></tr>
+  <tr><td>Varias estaciones y mapa</td><td class="c">✔</td><td class="c">✔</td><td class="c">Parcial</td><td class="c">Mejora prevista</td></tr>
+  <tr><td>Mide agua y aire en un único equipo</td><td class="c">Solo gamas altas</td><td class="c">✘</td><td class="c">—</td><td class="c">✔</td></tr>
+  <tr><td>Precio por debajo de 150 €</td><td class="c">✘</td><td class="c">✘</td><td class="c">— (sin hardware)</td><td class="c">✔ (≈ 80 € de coste)</td></tr>
+  <tr><td>Sin cuota obligatoria</td><td class="c">✘</td><td class="c">Depende</td><td class="c">Limitado</td><td class="c">✔</td></tr>
+</table>
+<p>Las características que más piden los clientes de estas empresas son: <b>consulta en tiempo real desde el móvil</b>, <b>alertas</b>, <b>facilidad de instalación</b> (“enchufar y funcionar”), <b>histórico exportable</b> para justificar decisiones ante inspecciones o padres/vecinos, <b>bajo mantenimiento</b> y, cada vez más, <b>precio asequible</b>. Levanter se diseña para cubrirlas todas con un coste muy inferior.</p>
+
+<h2 id="s2">2. Organización de la empresa en departamentos</h2>
+<p>Se plantea una <b>microempresa de base tecnológica</b> con estructura <b>funcional y plana</b>. En la fase inicial el fundador asume varias áreas y externaliza la administración (gestoría) y la prevención de riesgos (servicio de prevención ajeno). Al crecer, cada área tendría responsable propio:</p>
+<table>
+  <tr><th style="width:24%">Departamento</th><th>Funciones</th><th style="width:22%">Fase inicial</th></tr>
+  <tr><td><b>Dirección / Gerencia</b></td><td>Estrategia, planificación, relación con clientes institucionales y búsqueda de financiación.</td><td>Fundador</td></tr>
+  <tr><td><b>I+D y Desarrollo</b></td><td>Diseño del hardware, firmware del ESP32, aplicación web, API y base de datos, mejoras del producto.</td><td>Fundador</td></tr>
+  <tr><td><b>Producción y Calidad</b></td><td>Compra de componentes, montaje, calibración de sondas, pruebas de cada unidad y marcado CE.</td><td>Fundador (+ prácticas FP)</td></tr>
+  <tr><td><b>Comercial y Marketing</b></td><td>Web, redes sociales, presupuestos, contacto con colegios, ayuntamientos, piscinas e invernaderos.</td><td>Fundador</td></tr>
+  <tr><td><b>Soporte y Postventa</b></td><td>Instalación, atención al cliente, recalibración, sustitución de sondas, garantía.</td><td>Fundador</td></tr>
+  <tr><td><b>Administración y Finanzas</b></td><td>Contabilidad, facturación, impuestos, nóminas y Seguridad Social.</td><td>Gestoría externa</td></tr>
+</table>
+
+<h2 id="s3">3. Oportunidad de negocio</h2>
+<p><b>Sí, Levanter se considera una oportunidad de negocio real</b>, por los siguientes motivos:</p>
+<ul>
+  <li><b>Demanda creciente:</b> tras la pandemia se generalizó la medición de CO₂ en aulas y espacios cerrados, y existe una mayor conciencia ciudadana sobre la contaminación y la calidad del agua.</li>
+  <li><b>Normativa que obliga a controlar:</b> por ejemplo, el RD 742/2013 exige controlar periódicamente el pH, la turbidez y la temperatura del agua de las piscinas de uso público, y el Reglamento de Instalaciones Térmicas en los Edificios (RITE) fija requisitos de ventilación y calidad del aire interior.</li>
+  <li><b>Hueco de precio:</b> entre los medidores de consumo (180–450 € y un solo medio) y los equipos profesionales (más de 1.500 €) no hay oferta asequible que combine agua y aire.</li>
+  <li><b>Bajo coste de entrada:</b> unos 80 € de material por unidad, software libre y hosting ya disponible, por lo que el riesgo económico inicial es muy bajo.</li>
+</ul>
+<div class="box"><b>Modelo de ingresos previsto:</b> venta de la estación montada y calibrada (120–150 €, margen bruto aprox. del 40–45 %), servicio opcional de panel en la nube con histórico ilimitado y alertas (3–5 €/mes por estación), y servicios de instalación, recalibración y repuestos (sondas de pH). <b>Segmentos objetivo:</b> centros educativos, ayuntamientos pequeños, comunidades de vecinos con piscina, invernaderos y acuarios/piscifactorías pequeñas.</div>
+<table>
+  <tr><th style="width:25%">Fortalezas</th><th style="width:25%">Debilidades</th><th style="width:25%">Oportunidades</th><th style="width:25%">Amenazas</th></tr>
+  <tr><td>Precio muy bajo; agua y aire en un equipo; software propio y adaptable.</td><td>Sensores de menor precisión; marca desconocida; una sola persona.</td><td>Normativa de control, digitalización de la administración, fondos europeos.</td><td>Competidores que bajen precios; productos asiáticos baratos; coste del marcado CE.</td></tr>
+</table>
+
+<h2 id="s4">4. Subvenciones y ayudas</h2>
+<ul>
+  <li><b>Tarifa plana de autónomos</b> (RDL 13/2022): cuota reducida de 80 €/mes durante los primeros 12 meses (≈ 88,6 € con el Mecanismo de Equidad Intergeneracional), prorrogable otros 12 si los ingresos son inferiores al SMI.</li>
+  <li><b>Capitalización de la prestación por desempleo</b> (pago único): permite cobrar de una vez el paro pendiente para invertirlo en el negocio.</li>
+  <li><b>Préstamos participativos de ENISA</b> para emprendedores y startups (desde 25.000 €, sin avales ni cesión de participaciones), adecuados en una fase de crecimiento.</li>
+  <li><b>CDTI – NEOTEC:</b> subvenciones para empresas de base tecnológica de reciente creación con desarrollo propio, como es el caso del hardware y software de Levanter.</li>
+  <li><b>Kit Digital</b> (Red.es): bonos para la digitalización de pymes y autónomos (web, factura electrónica, ciberseguridad). La Orden TDF/39/2026 lo mantiene hasta agotar fondos, aunque a fecha del informe no hay una convocatoria abierta; habrá que vigilar su reapertura.</li>
+  <li><b>Ayudas autonómicas y locales:</b> programas de fomento del autoempleo y de la innovación de la comunidad autónoma, de las cámaras de comercio y de los ayuntamientos (viveros de empresas, aceleradoras y premios a jóvenes emprendedores).</li>
+</ul>
+<p class="small">Las cuantías y plazos deben comprobarse en la convocatoria oficial vigente (BOE, sede de la Seguridad Social, ENISA, CDTI y Red.es) antes de solicitarlas.</p>
+
+<h2 id="s5">5. Obligaciones legales y legislación aplicable</h2>
+<h3>Forma jurídica y obligaciones fiscales</h3>
+<p>Se propone empezar como <b>empresario individual (autónomo)</b> por su sencillez y bajo coste, y pasar a <b>Sociedad Limitada</b> cuando crezca la facturación o se incorporen socios. Obligaciones con la Agencia Tributaria:</p>
+<ul>
+  <li><b>Alta censal</b> (modelo 036/037) y en el <b>IAE</b> (exento durante los dos primeros años y mientras la facturación sea inferior a 1 M€).</li>
+  <li><b>IVA:</b> declaración trimestral (modelo 303) y resumen anual (modelo 390).</li>
+  <li><b>IRPF:</b> pagos fraccionados (modelo 130) y declaración anual; si se constituye una SL, <b>Impuesto sobre Sociedades</b> (modelos 200 y 202).</li>
+  <li><b>Retenciones</b> si hay trabajadores o alquiler de local (modelos 111, 115, 190 y 180).</li>
+  <li><b>Facturación:</b> Reglamento de facturación (RD 1619/2012), sistemas de facturación verificables <b>VeriFactu</b> (RD 1007/2023) y factura electrónica entre empresas (Ley 18/2022 “Crea y Crece”) según su calendario de entrada en vigor.</li>
+</ul>
+<h3>Obligaciones laborales y de Seguridad Social</h3>
+<ul>
+  <li>Alta en el <b>Régimen Especial de Trabajadores Autónomos (RETA)</b> y aplicación de la Ley 20/2007 del Estatuto del Trabajo Autónomo.</li>
+  <li>Si se contrata personal: inscripción de la empresa en la Seguridad Social, alta de los trabajadores, contratos según el <b>Estatuto de los Trabajadores</b> (RDL 2/2015), convenio colectivo aplicable, registro de jornada y calendario laboral.</li>
+</ul>
+<h3>Prevención de riesgos laborales</h3>
+<ul>
+  <li><b>Ley 31/1995 de Prevención de Riesgos Laborales</b> y RD 39/1997 (Reglamento de los Servicios de Prevención): evaluación de riesgos, plan de prevención y formación, contratando un <b>servicio de prevención ajeno</b>.</li>
+  <li>Riesgos específicos: trabajo con <b>pantallas</b> (RD 488/1997), soldadura y manipulación de componentes electrónicos (humos, quemaduras, pequeñas tensiones), manejo de soluciones químicas de calibración y trabajos de instalación junto a piscinas o depósitos (riesgo de caída y eléctrico).</li>
+</ul>
+<h3>Normativa del producto</h3>
+<ul>
+  <li><b>Marcado CE:</b> Directiva de Equipos Radioeléctricos 2014/53/UE (el ESP32 usa WiFi), incluido el Reglamento Delegado (UE) 2022/30 sobre ciberseguridad de dispositivos conectados, y Directiva RoHS 2011/65/UE sobre sustancias peligrosas.</li>
+  <li><b>Reglamento (UE) 2024/2847 de Ciberresiliencia</b>, cuyas obligaciones para productos con elementos digitales se aplicarán progresivamente a partir de 2026–2027.</li>
+  <li><b>RAEE</b> (RD 110/2015): inscripción como productor de aparatos eléctricos y electrónicos y gestión de su reciclaje; garantía de 3 años al consumidor (RDL 1/2007, Ley General de Defensa de los Consumidores).</li>
+  <li><b>LSSI-CE</b> (Ley 34/2002): aviso legal en la web con los datos identificativos de la empresa.</li>
+</ul>
+
+<h2 id="s6">6. Protección de datos y política de cookies</h2>
+<p>Las lecturas de los sensores (pH, CO₂, temperatura…) <b>no son datos personales</b>, pero sí lo son los datos de las <b>cuentas de usuario</b> (nombre, correo, contraseña) y, si la estación está en un domicilio particular, su <b>ubicación</b>. Por ello se aplican el <b>Reglamento General de Protección de Datos</b> (RGPD, Reglamento UE 2016/679) y la <b>Ley Orgánica 3/2018</b> (LOPDGDD). Medidas previstas:</p>
+<ul>
+  <li><b>Política de privacidad</b> visible en el registro: responsable, finalidad (gestionar la cuenta y las alertas), base legal (ejecución del contrato), plazo de conservación y derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad, con posibilidad de reclamar ante la AEPD.</li>
+  <li><b>Minimización de datos</b>: solo se piden los datos imprescindibles y no se ceden a terceros.</li>
+  <li><b>Seguridad</b>: HTTPS, contraseñas cifradas con <code>password_hash()</code>, consultas preparadas (PDO), clave API para las estaciones y copias de seguridad.</li>
+  <li><b>Registro de actividades de tratamiento</b> y <b>contrato de encargado del tratamiento</b> con el proveedor de hosting (Hostinger), con servidores ubicados en la Unión Europea.</li>
+</ul>
+<p><b>Cookies:</b> según el artículo 22.2 de la LSSI-CE y la <i>Guía sobre el uso de las cookies</i> de la AEPD, la aplicación solo usará una <b>cookie técnica de sesión</b> (para mantener el inicio de sesión), que está <b>exenta de consentimiento</b>. Aun así se publicará una política de cookies informativa. Si en el futuro se añaden cookies de analítica o publicidad, será obligatorio mostrar un <b>banner</b> que permita aceptar o rechazar con la misma facilidad antes de instalarlas.</p>
+
+<h2 id="s7">7. Conclusiones</h2>
+<ul>
+  <li>El mercado está <b>polarizado</b>: equipos profesionales muy caros para administraciones e industria y productos de consumo que solo miden aire interior. <b>No existe una oferta asequible que mida agua y aire a la vez</b>.</li>
+  <li>Las funcionalidades más demandadas (tiempo real, alertas, histórico, facilidad de uso) se pueden ofrecer con tecnologías web estándar y un hardware de unos 80 €, lo que permite un precio de venta de 120–150 €, <b>muy por debajo de la competencia</b>.</li>
+  <li>Hay normativa que obliga a controlar el agua de piscinas y la calidad del aire interior, lo que garantiza clientes potenciales en colegios, ayuntamientos y comunidades de vecinos.</li>
+  <li>La empresa puede empezar como <b>autónomo con estructura mínima</b>, aprovechando la tarifa plana y externalizando la gestoría y la prevención de riesgos, con una inversión inicial muy baja.</li>
+  <li>Los principales retos son la <b>precisión de los sensores</b> (que se resuelve con calibración), el <b>marcado CE</b> antes de comercializar y el cumplimiento del <b>RGPD</b>, que se garantiza desde el diseño de la aplicación.</li>
+</ul>
+<div class="box"><b>Conclusión final:</b> Levanter es técnicamente viable como proyecto del ciclo y, además, tiene un hueco claro en el mercado. Es una oportunidad de negocio de bajo riesgo que puede crecer desde un prototipo hasta una red de estaciones de bajo coste.</div>
+
+</body>
+</html>

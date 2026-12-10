@@ -54,6 +54,10 @@ Los SVG llevan **texto real con las fuentes incrustadas** (Fraunces y DM Sans en
 
 Datos de ejemplo de la tarjeta: `hola@levanter.es` y `https://levanter.es` son inventados; cámbialos por los reales.
 
+## Demo de clase (`demo-clase/`)
+
+Primera versión de la demo, hecha en clase antes de elegir la marca: símbolo de las columnas de Hércules, Inter, tres paletas y el eslogan antiguo. Se guarda tal cual para no perderla; la web buena es la de esta carpeta.
+
 ## Archivos
 
 | Archivo | Qué hace |

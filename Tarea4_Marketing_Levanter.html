@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Levanter</title>
+<style>
+  @page { size: A4; margin: 1.6cm 1.8cm 1.7cm 1.8cm;
+    @bottom-right { content: counter(page); font: 9pt Calibri, Carlito, Arial, sans-serif; color: #666; }
+    @bottom-left { content: "Levanter · Tarea 4 · El marketing"; font: 9pt Calibri, Carlito, Arial, sans-serif; color: #888; } }
+  * { box-sizing: border-box; }
+  body { font-family: Calibri, Carlito, "Helvetica Neue", Arial, sans-serif; font-size: 10pt; line-height: 1.32; color: #111; margin: 0; }
+  h1 { font-size: 22pt; margin: 0 0 2pt; color: #1F3864; letter-spacing: .5pt; }
+  .sub { font-size: 12pt; color: #2E75B6; margin: 0 0 14pt; }
+  .meta { font-size: 10pt; color: #333; border-top: 2px solid #1F3864; border-bottom: 1px solid #ccc; padding: 6pt 0; margin-bottom: 16pt; }
+  h2 { font-size: 13pt; color: #1F3864; border-bottom: 1.5px solid #2E75B6; padding-bottom: 2pt; margin: 12pt 0 5pt; break-after: avoid; }
+  h3 { font-size: 10.5pt; color: #2E75B6; margin: 7pt 0 2pt; break-after: avoid; }
+  p { margin: 0 0 5pt; text-align: justify; }
+  ul { margin: 0 0 5pt; padding-left: 15pt; }
+  li { margin-bottom: 2pt; text-align: justify; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.8pt; margin: 3pt 0 7pt; break-inside: avoid; }
+  table.split { break-inside: auto; } tr { break-inside: avoid; }
+  thead { display: table-header-group; }
+  th { background: #DEEAF6; text-align: left; }
+  th, td { border: .5pt solid #9aa; padding: 2.5pt 4pt; vertical-align: top; }
+  .c { text-align: center; }
+  .toc { font-size: 10.5pt; margin: 0 0 14pt; }
+  .toc h2 { margin-top: 0; }
+  .toc div { display: flex; margin: 3pt 0; }
+  .toc div.s { padding-left: 14pt; font-size: 10pt; color: #333; margin: 1.5pt 0; }
+  .toc span.t { flex: none; }
+  .toc span.d { flex: 1; border-bottom: 1px dotted #999; margin: 0 4pt 3pt; }
+  .toc span.n { flex: none; }
+  .box { background: #F3F7FB; border-left: 3px solid #2E75B6; padding: 5pt 8pt; margin: 4pt 0 7pt; }
+  .pb { break-before: page; }
+  .small { font-size: 8.5pt; color: #555; }
+</style>
+<style>
+  .logo-row { display: flex; align-items: center; gap: 14pt; margin: 4pt 0 8pt; }
+  .figure { text-align: center; margin: 6pt 0 8pt; break-inside: avoid; }
+  .figure .cap { font-size: 8.5pt; color: #555; margin-top: 2pt; }
+  .flyer { break-before: page; border: 1.5pt solid #1F3864; border-radius: 10pt; overflow: hidden; height: 25.3cm; display: flex; flex-direction: column; }
+  .flyer .top { background: linear-gradient(135deg, #1F3864, #2E9CCA); color: #fff; padding: 16pt 18pt 14pt; }
+  .flyer .top .claim { font-size: 21pt; font-weight: 700; line-height: 1.15; margin: 10pt 0 4pt; }
+  .flyer .top .subc { font-size: 11pt; opacity: .95; }
+  .flyer .mid { padding: 12pt 18pt; flex: 1; }
+  .flyer .grid { display: flex; gap: 8pt; margin: 6pt 0 10pt; }
+  .flyer .card { flex: 1; border: 1pt solid #2E9CCA; border-radius: 8pt; padding: 8pt; text-align: center; }
+  .flyer .card .nm { font-weight: 700; color: #1F3864; font-size: 12pt; }
+  .flyer .card .pr { font-size: 22pt; font-weight: 700; color: #2E9CCA; margin: 2pt 0; }
+  .flyer .card .ds { font-size: 8.8pt; color: #333; }
+  .flyer ul { columns: 2; column-gap: 16pt; font-size: 11pt; list-style: none; padding-left: 0; } .flyer li { margin-bottom: 4pt; text-align: left; break-inside: avoid; } .flyer li::before { content: "✓ "; color: #2E9CCA; font-weight: 700; } .steps { display: flex; gap: 8pt; margin: 10pt 0 4pt; } .step { flex: 1; background: #F3F7FB; border-radius: 8pt; padding: 8pt; font-size: 9.8pt; } .step b.n { display: inline-block; width: 18pt; height: 18pt; line-height: 18pt; border-radius: 50%; background: #1F3864; color: #fff; text-align: center; margin-right: 4pt; }
+  .flyer .offer { background: #FFF4D6; border: 1pt dashed #C9A227; border-radius: 6pt; padding: 7pt 10pt; font-size: 10.5pt; margin: 8pt 0; text-align: center; }
+  .flyer .bot { background: #F3F7FB; padding: 10pt 18pt; font-size: 10pt; display: flex; justify-content: space-between; align-items: center; border-top: 1pt solid #cdd; }
+  .bizcards { display: flex; gap: 14pt; justify-content: center; margin: 8pt 0; break-inside: avoid; }
+  .bc { width: 8.5cm; height: 5.5cm; border: .8pt solid #999; border-radius: 6pt; overflow: hidden; position: relative; box-shadow: 0 1pt 3pt rgba(0,0,0,.15); }
+  .bc.front { background: linear-gradient(135deg, #1F3864, #2E9CCA); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; }
+  .bc.back { background: #fff; padding: 12pt 14pt; font-size: 9pt; color: #222; }
+  .bc.back .who { font-size: 12pt; font-weight: 700; color: #1F3864; }
+  .bc.back .role { color: #2E9CCA; font-size: 9pt; margin-bottom: 8pt; }
+  .bc.back .ln { margin: 2.5pt 0; }
+  .bc.back .stripe { position: absolute; left: 0; right: 0; bottom: 0; height: 6pt; background: linear-gradient(90deg, #1F3864, #2E9CCA); }
+</style>
+</head>
+<body>
+
+<h1>LEVANTER</h1>
+<p class="sub">Tarea 4 — El marketing</p>
+<div class="meta"><b>Autor:</b> Iván Gutiérrez Mateos &nbsp;·&nbsp; <b>Ciclo:</b> 2º Desarrollo de Aplicaciones Web Y &nbsp;·&nbsp; <b>Profesora:</b> Carmen Amado García &nbsp;·&nbsp; <b>Fecha:</b> diciembre de 2026</div>
+
+<div class="toc">
+  <h2>Índice</h2>
+  <div><span class="t">1. Estrategia de posicionamiento calidad-precio</span><span class="d"></span><span class="n">1</span></div>
+  <div><span class="t">2. El producto: niveles, ciclo de vida, marca y estrategias</span><span class="d"></span><span class="n">2</span></div>
+  <div><span class="t">3. Estrategia de precios</span><span class="d"></span><span class="n">3</span></div>
+  <div><span class="t">4. Promoción</span><span class="d"></span><span class="n">3</span></div>
+  <div><span class="t">5. Distribución y plan de atención al cliente</span><span class="d"></span><span class="n">4</span></div>
+  <div><span class="t">6. Plan de empresa: El marketing</span><span class="d"></span><span class="n">5</span></div>
+  <div><span class="t">Anexo: folleto publicitario</span><span class="d"></span><span class="n">7</span></div>
+</div>
+
+<h2>1. Estrategia de posicionamiento calidad-precio</h2>
+<ul>
+  <li><b>1º) Calidad: media-alta.</b> Levanter usa sensores de bajo coste, pero cada estación se calibra y se entrega con certificado de calibración; mide más parámetros que la competencia (agua y aire) y su software es completo (tiempo real, histórico, alertas, informes). No llega a la precisión de una estación profesional de miles de euros, pero es más que suficiente para vigilar y avisar.</li>
+  <li><b>2º) Precio: bajo.</b> Entre 99 € y 149 € según la configuración, frente a los 180–300 € de los medidores de consumo (que miden una sola cosa) y los más de 1.500 € de los equipos profesionales.</li>
+  <li><b>3º) Valor percibido:</b> queremos que el cliente perciba <b>tranquilidad y control</b> («sé en todo momento cómo están mi agua y mi aire») y una <b>compra inteligente</b> («por menos dinero tengo más que con otros equipos»). Para que la calidad <i>percibida</i> sea alta trabajaremos el marketing: diseño cuidado de la caja y del panel web, certificado de calibración, garantía de 3 años, testimonios de colegios y comunidades piloto y atención cercana.</li>
+  <li><b>4º) Productos similares en el mercado:</b> estaciones profesionales (Kunak, Libelium, YSI), medidores de CO₂ (Aranet4, Airthings), monitores de aire (IQAir), analizadores de piscina (Blue Connect), medidores portátiles y tiras reactivas, y montajes caseros (Sensor.Community).</li>
+  <li><b>5º) Mapa de posicionamiento:</b> Levanter se sitúa en el cuadrante de <b>buena calidad a precio bajo</b>, un hueco que hoy está vacío.</li>
+</ul>
+<div class="figure">
+<svg width="410" height="242" viewBox="0 0 560 330" xmlns="http://www.w3.org/2000/svg" font-family="Calibri, Arial, sans-serif">
+  <rect x="60" y="15" width="480" height="270" fill="#F8FAFD" stroke="#cfd8e3"/>
+  <line x1="300" y1="15" x2="300" y2="285" stroke="#b8c4d2" stroke-dasharray="4 4"/>
+  <line x1="60" y1="150" x2="540" y2="150" stroke="#b8c4d2" stroke-dasharray="4 4"/>
+  <line x1="60" y1="285" x2="545" y2="285" stroke="#1F3864" stroke-width="1.6"/>
+  <polygon points="545,281 553,285 545,289" fill="#1F3864"/>
+  <line x1="60" y1="285" x2="60" y2="8" stroke="#1F3864" stroke-width="1.6"/>
+  <polygon points="56,10 60,2 64,10" fill="#1F3864"/>
+  <text x="300" y="306" text-anchor="middle" font-size="12" fill="#1F3864" font-weight="bold">PRECIO →</text>
+  <text x="70" y="300" font-size="10" fill="#555">Bajo</text><text x="510" y="300" font-size="10" fill="#555">Alto</text>
+  <text x="22" y="150" font-size="12" fill="#1F3864" font-weight="bold" transform="rotate(-90 22 150)" text-anchor="middle">CALIDAD →</text>
+  <text x="44" y="280" font-size="10" fill="#555" transform="rotate(-90 44 280)">Baja</text>
+  <text x="44" y="40" font-size="10" fill="#555" transform="rotate(-90 44 40)">Alta</text>
+  <text x="180" y="30" text-anchor="middle" font-size="9.5" fill="#7a8899" font-style="italic">Ganga (hueco libre)</text>
+  <text x="420" y="30" text-anchor="middle" font-size="9.5" fill="#7a8899" font-style="italic">Premium / profesional</text>
+  <text x="180" y="278" text-anchor="middle" font-size="9.5" fill="#7a8899" font-style="italic">Económico</text>
+  <text x="420" y="278" text-anchor="middle" font-size="9.5" fill="#7a8899" font-style="italic">Caro para lo que ofrece</text>
+  <g font-size="10.5" fill="#333">
+    <circle cx="505" cy="42" r="6" fill="#8a9bb0"/><text x="494" y="46" text-anchor="end">Kunak / Libelium / YSI</text>
+    <circle cx="395" cy="68" r="6" fill="#8a9bb0"/><text x="404" y="72">Aranet4</text>
+    <circle cx="430" cy="98" r="6" fill="#8a9bb0"/><text x="439" y="102">IQAir</text>
+    <circle cx="378" cy="118" r="6" fill="#8a9bb0"/><text x="387" y="122">Airthings</text>
+    <circle cx="350" cy="140" r="6" fill="#8a9bb0"/><text x="359" y="144">Blue Connect (+ cuota)</text>
+    <circle cx="190" cy="208" r="6" fill="#8a9bb0"/><text x="199" y="212">Medidores portátiles pH/CO₂</text>
+    <circle cx="105" cy="250" r="6" fill="#8a9bb0"/><text x="114" y="254">Tiras reactivas</text>
+    <circle cx="120" cy="178" r="6" fill="#8a9bb0"/><text x="129" y="182">Montaje casero (DIY)</text>
+  </g>
+  <circle cx="205" cy="78" r="11" fill="#2E9CCA" stroke="#1F3864" stroke-width="2"/>
+  <text x="222" y="75" font-size="13" font-weight="bold" fill="#1F3864">LEVANTER</text>
+  <text x="222" y="89" font-size="9.5" fill="#1F3864">99–149 € · agua + aire</text>
+</svg>
+<div class="cap">Figura 1. Mapa de posicionamiento calidad-precio de Levanter frente a la competencia (posiciones aproximadas).</div>
+</div>
+
+<h2>2. El producto: niveles, ciclo de vida, marca y estrategias</h2>
+<h3>1º) Producto básico, formal y ampliado</h3>
+<ul>
+  <li><b>a) Producto básico (la necesidad):</b> saber en todo momento, sin medir a mano, si el agua y el aire de un espacio son saludables, y enterarse a tiempo cuando algo va mal. Cubre necesidades de <b>salud, seguridad, tranquilidad y cumplimiento de la normativa</b>.</li>
+  <li><b>b) Producto formal:</b>
+    <ul>
+      <li><b>Cantidad y calidad:</b> una estación por punto de medida, en tres configuraciones: <i>Aula</i> (aire), <i>Piscina</i> (agua + aire) y <i>Completo</i> (todos los sensores). Calidad media-alta con calibración individual.</li>
+      <li><b>Diseño y envase:</b> caja estanca IP65 en blanco con el logotipo, cabezal sumergible en tubo azul, protector solar para los sensores de aire. Se entrega en una caja de cartón reciclado con guía rápida ilustrada y código QR para la instalación.</li>
+      <li><b>Marca:</b> Levanter (ver apartado 4º).</li>
+      <li><b>Características técnicas:</b> ESP32 con Wi-Fi; temperatura, pH, sólidos disueltos y turbidez del agua; temperatura, humedad, presión, CO₂ equivalente, compuestos volátiles y partículas PM2.5/PM10 del aire; lectura cada pocos segundos; alimentación USB de 5 V. No caduca, pero la sonda de pH tiene una vida útil de 12–18 meses y se sustituye fácilmente.</li>
+      <li><b>Servicio añadido:</b> panel web gratuito (tiempo real y 30 días de histórico) con alertas básicas.</li>
+    </ul></li>
+  <li><b>c) Producto ampliado:</b> instalación a domicilio en la zona del Estrecho, configuración remota, garantía legal de 3 años, recalibración gratuita el primer año, envío gratuito en Andalucía, pago fraccionado sin intereses para centros y comunidades, panel Pro con histórico ilimitado e informes para inspecciones, soporte por WhatsApp y talleres educativos.</li>
+</ul>
+<h3>2º) Bienes sustitutivos y complementarios</h3>
+<ul>
+  <li><b>Sustitutivos:</b> tiras reactivas y kits de gotas, fotómetros y medidores portátiles, medidores de CO₂ de un solo parámetro (Aranet, Airthings), analizadores de piscina (Blue Connect), controladores automáticos de dosificación, análisis de laboratorio, el servicio de mantenimiento con medición manual y los datos públicos de calidad del aire. Si estos bajan de precio o mejoran, se venderán menos estaciones Levanter.</li>
+  <li><b>Complementarios:</b> soluciones de calibración de pH, sondas de repuesto, conexión Wi-Fi o repetidores, purificadores de aire y sistemas de ventilación, productos químicos y dosificadores de piscina, y la suscripción Pro.</li>
+</ul>
+<h3>3º) Fase del ciclo de vida</h3>
+<p>Levanter está en la <b>fase de introducción: es un producto incógnita (interrogante)</b>. Es nuevo, la marca es desconocida y todavía no sabemos si el mercado lo aceptará, aunque pertenece a un sector en crecimiento. La <b>estrategia</b> será darlo a conocer y conseguir los primeros clientes: instalaciones piloto, precios de lanzamiento, demostraciones en colegios y comunidades y presencia en redes. El <b>riesgo</b> que asumimos es invertir tiempo y dinero en promoción sin saber si las ventas crecerán lo suficiente, y que un competidor grande copie la idea. Si las ventas crecen, pasará a ser un <b>producto estrella</b> y habrá que invertir en producción y distribución.</p>
+<h3>4º) Estrategias de producto</h3>
+<ul>
+  <li><b>a) Diferenciación:</b> único equipo asequible que mide agua y aire a la vez; sin cuotas obligatorias; datos propiedad del cliente y exportables; diseño modular y reparable; informes listos para inspección sanitaria; soporte local en persona.</li>
+  <li><b>b) Marca:</b> el nombre <b>Levanter</b> es el viento de levante del Estrecho de Gibraltar, que une el aire y el mar. El logotipo combina un círculo (una gota y un sensor) con <b>tres líneas de viento</b> arriba y <b>una ola</b> abajo, en azul marino y azul turquesa.</li>
+</ul>
+<div class="logo-row">
+<svg width="300" height="90" viewBox="0 0 300 90" xmlns="http://www.w3.org/2000/svg" font-family="Calibri, Arial, sans-serif">
+  <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F3864"/><stop offset="1" stop-color="#2E9CCA"/></linearGradient></defs>
+  <circle cx="45" cy="45" r="38" fill="url(#lg)"/>
+  <path d="M20 30 Q34 24 48 30 T70 30" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+  <path d="M24 39 Q36 34 48 39 T66 38" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".85"/>
+  <path d="M30 47 Q40 43 50 47" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".7"/>
+  <path d="M9 60 Q20 51 31 60 T53 60 T75 60 Q79 57 82 58 L80 66 Q66 82 45 83 Q22 82 10 66 Z" fill="#fff" opacity=".95"/>
+  <path d="M14 66 Q25 58 36 66 T58 66 T78 64" stroke="#2E9CCA" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <text x="96" y="47" font-size="31" font-weight="bold" fill="#1F3864" letter-spacing="1.5">LEVANTER</text>
+  <text x="98" y="66" font-size="11.5" fill="#2E9CCA" letter-spacing=".6">WATER &amp; AIR MONITORING</text>
+</svg>
+<div style="flex:1"><p style="margin:0"><b>Eslogan:</b> <i>«Levanter. Tu agua y tu aire, siempre bajo control.»</i></p><p class="small" style="margin:3pt 0 0">Variante para redes: <i>«Mide lo que respiras. Cuida lo que bañas.»</i></p></div>
+</div>
+<p class="small" style="text-align:center;margin-top:-4pt">Figura 2. Logotipo de Levanter: líneas de viento (aire) sobre una ola (agua).</p>
+<ul>
+  <li><b>c) Servicios adicionales:</b> instalación y puesta en marcha, recalibración anual, alertas por Telegram o correo, informes PDF mensuales para la inspección sanitaria o el consejo escolar, y talleres de IoT y calidad del aire para el alumnado.</li>
+  <li><b>d) Alargamiento de la vida del producto:</b> no aplica todavía (fase de introducción), pero el diseño modular permitirá alargarla: nuevos sensores enchufables (cloro libre, ruido, radón), versión con batería y placa solar, conexión LoRaWAN para zonas sin Wi-Fi y alertas predictivas con inteligencia artificial, todo actualizable sin cambiar la estación.</li>
+</ul>
+
+<h2>3. Estrategia de precios</h2>
+<ul>
+  <li><b>1º) Criterio preferente: según la competencia y lo que el cliente está dispuesto a pagar</b>, comprobando siempre que se cubren los costes (≈ 80 € de material + montaje y calibración). Al ser un producto nuevo de una marca desconocida, el precio debe quedar claramente por debajo de los competidores (180–300 €) y dentro del presupuesto típico de un colegio o una comunidad (100–500 €), que es lo que hace atractiva la compra.</li>
+  <li><b>2º) Precio gancho y de penetración:</b> el <b>Kit Aula a 99 €</b> es el producto gancho para entrar en los colegios; después se ofrecen la versión Piscina, la Completa y la suscripción Pro. Durante los <b>3 primeros meses</b> habrá un <b>precio de lanzamiento</b> de 119 € en la versión Piscina (después 139 €).</li>
+  <li><b>3º) Precios descremados:</b> no se aplican. Es cierto que en tecnología los precios bajan con el tiempo, pero Levanter entra al mercado con precio bajo desde el principio (estrategia de penetración), no con precio alto para ir bajándolo.</li>
+  <li><b>4º) Precios psicológicos:</b> Kit Aula <b>99 €</b>, Kit Piscina <b>139 €</b>, Kit Completo <b>149 €</b>, sonda de pH de repuesto <b>19 €</b>, suscripción Pro <b>3,99 €/mes</b> o <b>39 €/año</b>.</li>
+  <li><b>5º) Discriminación de precios:</b> sí. <b>15 % de descuento</b> para centros educativos públicos, asociaciones y ONG medioambientales; precio especial para empresas de mantenimiento que revenden; tarifa por volumen para ayuntamientos.</li>
+  <li><b>6º) Precio de prestigio:</b> versión <b>Levanter Pro Calibrada (199 €)</b> con sondas de mayor precisión y certificado de calibración individual, para clientes exigentes (piscinas públicas, piscifactorías). Se darán referencias de prestigio: «instalado en los IES y comunidades piloto de la comarca», con sus testimonios.</li>
+  <li><b>7º) Descuentos:</b> <b>por volumen</b> (−10 % a partir de 3 estaciones, −15 % a partir de 10); <b>pronto pago</b> (−3 % si se paga al hacer el pedido); campañas de temporada: <b>pre-temporada de piscinas</b> (marzo–mayo) y <b>vuelta al cole</b> (septiembre), además de Black Friday en la tienda online.</li>
+  <li><b>8º) Precio paquete y en dos partes:</b> <b>Pack Comunidad</b> = Kit Piscina + instalación + 1 año de Pro por <b>179 €</b> (en lugar de 208 €); <b>Pack Centro</b> = 3 Kits Aula + taller para el alumnado por <b>279 €</b>. El precio en dos partes es la propia estructura del negocio: <b>la estación</b> (pago único) más la <b>suscripción Pro</b> opcional (pago mensual o anual).</li>
+</ul>
+
+<h2>4. Promoción</h2>
+<h3>1º) La publicidad</h3>
+<ul>
+  <li><b>a) Medios adecuados:</b> no los medios masivos (televisión, radio nacional) por su coste. Sí: <b>página web propia</b> con tienda online y demo del panel en vivo; <b>redes sociales</b> (Instagram y TikTok con vídeos cortos de instalación y datos reales; LinkedIn para ayuntamientos y empresas); <b>mailing</b> a colegios, AMPAS y administradores de fincas de la provincia; <b>buzoneo</b> selectivo en urbanizaciones con piscina comunitaria; posicionamiento en Google (SEO y anuncios locales); y prensa y radio local (Europa Sur, radios comarcales) con notas de prensa sobre las instalaciones piloto.</li>
+  <li><b>b) Folleto publicitario:</b> se incluye al final del documento (anexo), en una sola página, con productos, precios, oferta de lanzamiento y contacto.</li>
+</ul>
+<div style="break-inside: avoid; page-break-inside: avoid;"><ul style="margin-bottom:2pt"><li><b>c) Tarjeta de visita:</b></li></ul>
+<div class="bizcards">
+  <div class="bc front">
+    <svg width="240" height="72" viewBox="0 0 300 90" xmlns="http://www.w3.org/2000/svg" font-family="Calibri, Arial, sans-serif">
+      <circle cx="45" cy="45" r="38" fill="#fff" opacity=".15"/><circle cx="45" cy="45" r="38" fill="none" stroke="#fff" stroke-width="2"/>
+      <path d="M20 30 Q34 24 48 30 T70 30" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+      <path d="M24 39 Q36 34 48 39 T66 38" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".85"/>
+      <path d="M30 47 Q40 43 50 47" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".7"/>
+      <path d="M14 64 Q25 56 36 64 T58 64 T78 62" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <text x="96" y="47" font-size="31" font-weight="bold" fill="#fff" letter-spacing="1.5">LEVANTER</text>
+      <text x="98" y="66" font-size="11.5" fill="#fff" letter-spacing=".6" opacity=".9">WATER &amp; AIR MONITORING</text>
+    </svg>
+    <div style="font-size:9pt;margin-top:6pt;font-style:italic;opacity:.95">Tu agua y tu aire, siempre bajo control.</div>
+  </div>
+  <div class="bc back">
+    <div class="who">Iván Gutiérrez Mateos</div>
+    <div class="role">Fundador · Ingeniería y ventas</div>
+    <div class="ln">☎ 600 123 456 (también WhatsApp)</div>
+    <div class="ln">✉ hola@levanter-monitor.es</div>
+    <div class="ln">🌐 www.levanter-monitor.es</div>
+    <div class="ln">📍 Algeciras (Cádiz) · Campo de Gibraltar</div>
+    <div class="stripe"></div>
+  </div>
+</div>
+<p class="small" style="text-align:center;margin-top:-2pt">Figura 3. Tarjeta de visita (anverso y reverso). Teléfono, correo y web son de ejemplo.</p></div>
+<h3>2º) El merchandising</h3>
+<p>Levanter no tiene tienda física: vende online y en persona. El merchandising se aplica en: un <b>stand portátil</b> para ferias (Feria de la Ciencia, ferias de emprendimiento y de piscinas) con roll-up, una <b>estación de demostración funcionando</b> conectada a una pantalla con el panel en tiempo real y un cubo de agua donde el público puede cambiar el pH; <b>expositores pequeños</b> con folletos y una estación de muestra en las tiendas de piscinas colaboradoras; y la <b>web</b> como escaparate, con fotos reales, vídeo y panel de demostración en vivo.</p>
+<h3>3º) Promoción de ventas</h3>
+<p><b>Prueba gratuita de 30 días</b> para centros educativos (si no les convence, la devuelven); <b>sorteo de una estación</b> entre los colegios que participen en los talleres; <b>regalo de una sonda de repuesto</b> por la compra de un Pack Comunidad durante la pre-temporada; <b>3 meses de Pro gratis</b> con cada estación; y código descuento del 10 % para seguidores en redes durante el lanzamiento.</p>
+<h3>4º) Fidelización</h3>
+<p><b>Programa «Amigos de Levanter»</b>: por cada cliente recomendado que compre, el cliente que recomienda recibe 6 meses de Pro gratis o una sonda de repuesto; <b>descuento del 20 % en repuestos</b> y recalibraciones para clientes; <b>recordatorios automáticos</b> de mantenimiento y calibración en el panel; boletín trimestral con consejos de calidad del aire y del agua; y prioridad para probar las nuevas funciones.</p>
+<h3>5º) Relaciones públicas</h3>
+<p>Patrocinio de una <b>Feria de la Ciencia escolar</b> del Campo de Gibraltar con un premio al mejor proyecto ambiental; colaboración en <b>jornadas de limpieza de playas</b> del Estrecho midiendo en directo la calidad del agua; <b>donación de una estación</b> a un colegio público por cada 20 vendidas; y publicación de un <b>mapa abierto</b> de calidad del aire de la zona con los datos que los clientes decidan compartir.</p>
+<h3>6º) Venta directa</h3>
+<p>Al principio vende el <b>propio fundador</b>. Sus actividades: <b>informar</b> (demostraciones en colegios, juntas de vecinos y reuniones con administradores de fincas), <b>persuadir</b> (mostrar datos reales de las instalaciones piloto y el ahorro frente a medir a mano), <b>cerrar la venta</b> con presupuesto en el momento y <b>recoger información</b> (necesidades, objeciones, sugerencias) que se registra en una hoja de seguimiento de clientes (CRM sencillo). Más adelante, las empresas de mantenimiento de piscinas actuarán como vendedores a comisión.</p>
+
+<h2>5. Distribución y plan de atención al cliente</h2>
+<h3>El canal de distribución</h3>
+<ul>
+  <li><b>a) Canal directo (principal):</b> Levanter es fabricante (monta, calibra y programa las estaciones) y vende directamente al cliente final a través de su <b>página web con tienda online</b>, por <b>venta personal</b> (visitas a colegios, comunidades y ayuntamientos) y en ferias. Esto permite precios bajos (sin intermediarios) y trato cercano.</li>
+  <li><b>b) Canal indirecto (corto):</b> venta a través de <b>minoristas</b>: tiendas de piscinas y de riego de la zona y <b>empresas de mantenimiento de piscinas</b>, que revenden e instalan la estación con un margen del 15–20 %. Para colegios, a través de <b>distribuidores de material educativo</b>. No se usarán mayoristas al principio.</li>
+  <li><b>c) Nuevas formas de distribución:</b> venta en <b>marketplaces</b> (Amazon) para llegar a toda España, venta por <b>correo electrónico y teléfono/WhatsApp</b> con presupuesto personalizado y participación en <b>contratos menores</b> de las administraciones. La <b>franquicia no tiene sentido</b> en esta fase porque no hay tienda física que replicar.</li>
+</ul>
+<h3>El plan de atención al cliente</h3>
+<ul>
+  <li><b>a) Organización:</b> se encarga el <b>fundador</b> (y, más adelante, un técnico de soporte). Horario de lunes a viernes de 9:00 a 14:00 y de 16:00 a 19:00, y sábados por la mañana en temporada de piscinas (mayo–septiembre). Habrá un <b>teléfono y WhatsApp de atención al cliente</b> y un correo de soporte. Todas las llamadas, correos y mensajes se registran como <b>incidencias numeradas</b> en el propio panel web de Levanter (fecha, cliente, motivo, estado y solución). La web y el panel tienen una pestaña <b>«Soporte»</b> para enviar consultas, reclamaciones y sugerencias.</li>
+  <li><b>b) Reclamaciones y sugerencias:</b> la reclamación se recoge por cualquier canal (y siempre está disponible la <b>hoja oficial de quejas y reclamaciones</b> de la Junta de Andalucía). La recibe y la soluciona el fundador o el técnico; se contesta al cliente por escrito en <b>menos de 48 horas</b> con la solución o los pasos a seguir, y se cierra la incidencia cuando el cliente está conforme. Las sugerencias se guardan en una lista en el panel que el fundador <b>revisa cada mes</b> para decidir mejoras del producto.</li>
+  <li><b>c) Postventa y garantía:</b> garantía legal de <b>3 años</b> y derecho de desistimiento de <b>14 días</b> en las compras online. El cliente solicita la devolución desde la web, recibe una etiqueta de envío y el técnico <b>comprueba la estación</b> en un banco de pruebas: si el fallo es de fabricación (sensor o placa defectuosos sin golpes, sin agua dentro de la caja ni manipulación), se repara o se sustituye sin coste; si se debe a un mal uso, se ofrece reparación con presupuesto. Servicios postventa: diagnóstico remoto, recalibración, repuestos, actualizaciones gratuitas del software y reinstalación.</li>
+  <li><b>d) Encuestas de satisfacción:</b> las elabora el fundador y se envían por correo a <b>todos los clientes</b> al mes de la instalación y después una vez al año. Incluyen: facilidad de instalación, fiabilidad de las mediciones, utilidad del panel y de las alertas, rapidez del soporte, relación calidad-precio, probabilidad de recomendar Levanter (0–10) y un campo libre de sugerencias. El panel web incluye además una <b>encuesta voluntaria</b> de una sola pregunta.</li>
+  <li><b>e) Orientación hacia el cliente:</b> la transmite el fundador mediante un <b>manual de bienvenida</b> para cada persona que se incorpore (o alumno en prácticas) con los valores de la empresa: <i>responder rápido, explicar sin tecnicismos, resolver a la primera y escuchar las sugerencias</i>; reuniones mensuales para revisar las incidencias y las encuestas; y dando ejemplo en el trato diario.</li>
+</ul>
+
+<h2>6. Plan de empresa: El marketing</h2>
+<h3>Estrategia de posicionamiento calidad-precio</h3>
+<p>Levanter se posiciona como un producto de <b>calidad media-alta a precio bajo</b>: por 99–149 € ofrece lo que la competencia vende por 180–300 € midiendo una sola cosa, o por más de 1.500 € en equipos profesionales. Como muestra el mapa de posicionamiento (figura 1), ocupa un hueco libre del mercado, el de buena calidad a precio bajo, frente a Kunak, Libelium y YSI (calidad y precio muy altos), Aranet, Airthings, IQAir y Blue Connect (calidad alta, precio medio-alto y un solo medio) y los medidores portátiles y tiras reactivas (baratos pero manuales). Queremos que el cliente perciba tranquilidad, control y una compra inteligente, y reforzaremos la calidad percibida con un diseño cuidado, certificado de calibración, garantía y testimonios de clientes piloto.</p>
+<h3>El producto</h3>
+<p>El producto básico es saber en todo momento si el agua y el aire son saludables y enterarse a tiempo de los problemas, para cuidar la salud y cumplir la normativa. El producto formal es una estación modular en tres configuraciones (Aula, Piscina y Completo) con caja estanca, cabezal sumergible, sensores calibrados de agua y aire, envase de cartón reciclado y panel web gratuito, bajo la marca Levanter, cuyo logotipo une líneas de viento y una ola y cuyo eslogan es <i>«Tu agua y tu aire, siempre bajo control»</i>. El producto ampliado incluye instalación, garantía de 3 años, recalibración el primer año, envío gratuito, pago fraccionado y suscripción Pro con informes para inspecciones. Sus sustitutivos son las tiras reactivas, los medidores portátiles y los equipos de un solo medio, y sus complementarios las sondas y soluciones de calibración y los sistemas de ventilación y dosificación. Está en la fase de <b>introducción (producto incógnita)</b>, por lo que la estrategia es darlo a conocer con pilotos, precios de lanzamiento y demostraciones, diferenciándolo por medir agua y aire sin cuotas, con datos propiedad del cliente y soporte local, e incorporando servicios como alertas, informes y talleres. El diseño modular permitirá alargar su vida con nuevos sensores, batería solar e inteligencia artificial.</p>
+<h3>Estrategia de precios</h3>
+<p>El precio se fija <b>según la competencia y lo que el cliente está dispuesto a pagar</b>, cubriendo siempre los costes. Usamos una estrategia de <b>penetración</b>, con el Kit Aula a 99 € como producto gancho y un precio de lanzamiento de 119 € en el Kit Piscina; <b>precios psicológicos</b> (99, 139, 149, 19 € y 3,99 €/mes); <b>discriminación</b> con un 15 % de descuento para centros públicos y ONG; un <b>precio de prestigio</b> de 199 € para la versión Pro Calibrada; <b>descuentos</b> por volumen, pronto pago y campañas de pre-temporada de piscinas y vuelta al cole; <b>packs</b> (Pack Comunidad a 179 € y Pack Centro a 279 €) y un modelo de <b>precio en dos partes</b>: la estación más la suscripción Pro opcional. La promoción combina web con tienda y demo en vivo, redes sociales, mailing a colegios y administradores de fincas, buzoneo en urbanizaciones, prensa local, ferias con una estación de demostración, prueba gratuita de 30 días, un programa de recomendación, patrocinio de ferias de ciencia y jornadas de limpieza de playas, y venta directa del fundador.</p>
+<h3>Distribución</h3>
+<p>Levanter usará principalmente el <b>canal directo</b>: fabrica las estaciones y las vende al cliente final por su tienda online, en visitas personales y en ferias. Lo complementa con un <b>canal indirecto corto</b> a través de tiendas de piscinas, empresas de mantenimiento que revenden e instalan con un margen del 15–20 % y distribuidores de material educativo, y con nuevas formas de venta como Amazon, el correo electrónico, el teléfono y WhatsApp y los contratos menores públicos. No se plantea la franquicia en esta fase.</p>
+<h3>Atención al cliente</h3>
+<p>La atención al cliente la realiza el fundador de lunes a viernes, y también los sábados en temporada de piscinas, por teléfono, WhatsApp, correo y la pestaña «Soporte» de la web, registrando cada consulta como incidencia numerada en el panel. Las reclamaciones se contestan por escrito en menos de 48 horas y siempre está disponible la hoja oficial de reclamaciones; las sugerencias se revisan cada mes. Ofrecemos garantía de 3 años, 14 días de desistimiento, comprobación técnica de cada devolución y servicios postventa de diagnóstico remoto, recalibración, repuestos y actualizaciones. Enviamos encuestas de satisfacción al mes de la instalación y cada año, y transmitimos la orientación al cliente con un manual de bienvenida y reuniones mensuales: responder rápido, explicar sin tecnicismos y resolver a la primera.</p>
+
+<!-- ===== ANEXO: FOLLETO ===== -->
+<div class="flyer">
+  <div class="top">
+    <svg width="270" height="81" viewBox="0 0 300 90" xmlns="http://www.w3.org/2000/svg" font-family="Calibri, Arial, sans-serif">
+      <circle cx="45" cy="45" r="38" fill="none" stroke="#fff" stroke-width="2"/>
+      <path d="M20 30 Q34 24 48 30 T70 30" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+      <path d="M24 39 Q36 34 48 39 T66 38" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".85"/>
+      <path d="M30 47 Q40 43 50 47" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".7"/>
+      <path d="M14 64 Q25 56 36 64 T58 64 T78 62" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <text x="96" y="47" font-size="31" font-weight="bold" fill="#fff" letter-spacing="1.5">LEVANTER</text>
+      <text x="98" y="66" font-size="11.5" fill="#fff" letter-spacing=".6">WATER &amp; AIR MONITORING</text>
+    </svg>
+    <div class="claim">¿Cómo está el aire de tu aula?<br>¿Y el agua de tu piscina?</div>
+    <div class="subc">Compruébalo desde el móvil, en tiempo real, las 24 horas. Sin tiras, sin apuntes en papel, sin sustos.</div>
+  </div>
+  <div class="mid">
+    <h3 style="margin-top:0">Una sola estación. Agua y aire. Alertas al instante.</h3>
+    <ul>
+      <li>pH, temperatura, sales y turbidez del agua</li>
+      <li>CO₂, partículas, humedad y temperatura del aire</li>
+      <li>Panel web en el móvil y el ordenador</li>
+      <li>Avisos si algo se sale de rango</li>
+      <li>Informes listos para la inspección</li>
+      <li>Instalación y soporte cerca de ti</li>
+      <li>Sin cuotas obligatorias: los datos son tuyos</li>
+      <li>Calibrada y con 3 años de garantía</li>
+    </ul>
+    <div class="grid">
+      <div class="card"><div class="nm">Kit Aula</div><div class="pr">99 €</div><div class="ds">Calidad del aire para aulas, oficinas y viviendas</div></div>
+      <div class="card" style="border-width:2pt;border-color:#1F3864"><div class="nm">Kit Piscina</div><div class="pr">139 €</div><div class="ds">Agua + aire para piscinas comunitarias y depósitos<br><b>Lanzamiento: 119 €</b></div></div>
+      <div class="card"><div class="nm">Kit Completo</div><div class="pr">149 €</div><div class="ds">Todos los sensores, para invernaderos y acuarios</div></div>
+    </div>
+    <h3>Así de fácil</h3>
+    <div class="steps">
+      <div class="step"><b class="n">1</b><b>Te la instalamos</b> en el borde de la piscina, en el aula o en el invernadero, en menos de una hora.</div>
+      <div class="step"><b class="n">2</b><b>Mide sola</b> cada pocos segundos, de día y de noche, y guarda todo el histórico.</div>
+      <div class="step"><b class="n">3</b><b>Te avisa al móvil</b> si el pH, el CO₂ o la turbidez se salen de lo recomendado.</div>
+    </div>
+    <div class="offer"><b>Pack Comunidad 179 €</b>: Kit Piscina + instalación + 1 año de panel Pro &nbsp;·&nbsp; <b>Colegios: prueba gratis 30 días</b> y −15 % en centros públicos</div>
+    <p style="font-size:9.5pt;color:#444;margin-top:8pt">Panel Pro opcional: 3,99 €/mes (histórico ilimitado, alertas por Telegram y correo, informes PDF). Descuentos por volumen a partir de 3 estaciones. IVA incluido.</p>
+    <p style="font-size:11pt;color:#1F3864;font-weight:bold;text-align:center;margin-top:12pt">«Tu agua y tu aire, siempre bajo control.»</p>
+  </div>
+  <div class="bot">
+    <div><b>Levanter</b> · Algeciras (Cádiz) · Campo de Gibraltar<br>Instalamos en toda la zona del Estrecho · Envío gratis en Andalucía</div>
+    <div style="text-align:right">☎ 600 123 456 · WhatsApp<br>✉ hola@levanter-monitor.es<br><b>www.levanter-monitor.es</b></div>
+  </div>
+</div>
+<p class="small" style="text-align:center">Anexo: folleto publicitario de una página. Teléfono, correo y web son de ejemplo.</p>
+
+</body>
+</html>
