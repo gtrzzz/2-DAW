@@ -1,0 +1,14 @@
+/* Paleta 2 · "Levante eléctrico": oscura y tecnológica */
+:root {
+    --color-fondo: #0e1116;          /* Noche */
+    --color-superficie: #161b23;
+    --color-principal: #2ef2c2;      /* Verde agua eléctrico */
+    --color-secundario: #6ec8ff;     /* Azul cielo */
+    --color-neutro: #e9eef2;         /* Niebla */
+    --color-acento: #ffb020;         /* Ámbar */
+    --color-texto: #e9eef2;
+    --color-texto-suave: #9aa7b4;
+    --color-borde: #2a3340;
+    --color-sobre-principal: #0e1116;
+    --degradado-hero: linear-gradient(135deg, #0e1116 0%, #12303a 60%, #1c5f63 120%);
+}

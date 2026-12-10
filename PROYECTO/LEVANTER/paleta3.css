@@ -1,0 +1,14 @@
+/* Paleta 3 · "Mediterráneo": cálida y cercana */
+:root {
+    --color-fondo: #faf7f2;          /* Cal */
+    --color-superficie: #ffffff;
+    --color-principal: #1446a0;      /* Azul cobalto */
+    --color-secundario: #9cc9e8;     /* Cielo de poniente */
+    --color-neutro: #7a8f5a;         /* Verde oliva */
+    --color-acento: #d9653b;         /* Terracota */
+    --color-texto: #1c2a40;
+    --color-texto-suave: #5b6576;
+    --color-borde: #e6ddd0;
+    --color-sobre-principal: #ffffff;
+    --degradado-hero: linear-gradient(135deg, #1446a0 0%, #2f62b8 60%, #d9653b 140%);
+}

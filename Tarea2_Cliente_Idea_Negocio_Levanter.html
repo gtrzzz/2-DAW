@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Levanter Tarea 2</title>
+<style>
+  @page { size: A4; margin: 1.6cm 1.8cm 1.7cm 1.8cm;
+    @bottom-right { content: counter(page); font: 9pt Calibri, Carlito, Arial, sans-serif; color: #666; }
+    @bottom-left { content: "Levanter · Tarea 2 · El cliente, la idea de negocio y los valores éticos y sociales"; font: 9pt Calibri, Carlito, Arial, sans-serif; color: #888; } }
+  * { box-sizing: border-box; }
+  body { font-family: Calibri, Carlito, "Helvetica Neue", Arial, sans-serif; font-size: 10pt; line-height: 1.32; color: #111; margin: 0; }
+  h1 { font-size: 22pt; margin: 0 0 2pt; color: #1F3864; letter-spacing: .5pt; }
+  .sub { font-size: 12pt; color: #2E75B6; margin: 0 0 14pt; }
+  .meta { font-size: 10pt; color: #333; border-top: 2px solid #1F3864; border-bottom: 1px solid #ccc; padding: 6pt 0; margin-bottom: 16pt; }
+  h2 { font-size: 13pt; color: #1F3864; border-bottom: 1.5px solid #2E75B6; padding-bottom: 2pt; margin: 12pt 0 5pt; break-after: avoid; }
+  h3 { font-size: 10.5pt; color: #2E75B6; margin: 7pt 0 2pt; break-after: avoid; }
+  p { margin: 0 0 5pt; text-align: justify; }
+  ul { margin: 0 0 5pt; padding-left: 15pt; }
+  li { margin-bottom: 2pt; text-align: justify; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.8pt; margin: 3pt 0 7pt; break-inside: avoid; }
+  table.split { break-inside: auto; } tr { break-inside: avoid; }
+  thead { display: table-header-group; }
+  th { background: #DEEAF6; text-align: left; }
+  th, td { border: .5pt solid #9aa; padding: 2.5pt 4pt; vertical-align: top; }
+  .c { text-align: center; }
+  .toc { font-size: 10.5pt; margin: 0 0 14pt; }
+  .toc h2 { margin-top: 0; }
+  .toc div { display: flex; margin: 3pt 0; }
+  .toc div.s { padding-left: 14pt; font-size: 10pt; color: #333; margin: 1.5pt 0; }
+  .toc span.t { flex: none; }
+  .toc span.d { flex: 1; border-bottom: 1px dotted #999; margin: 0 4pt 3pt; }
+  .toc span.n { flex: none; }
+  .box { background: #F3F7FB; border-left: 3px solid #2E75B6; padding: 5pt 8pt; margin: 4pt 0 7pt; }
+  .pb { break-before: page; }
+  .small { font-size: 8.5pt; color: #555; }
+</style>
+</head>
+<body>
+</head>
+<body>
+
+<h1>LEVANTER</h1>
+<p class="sub">Tarea 2 — El cliente, la idea de negocio y los valores éticos y sociales</p>
+<div class="meta"><b>Autor:</b> Iván Gutiérrez Mateos &nbsp;·&nbsp; <b>Ciclo:</b> 2º Desarrollo de Aplicaciones Web Y &nbsp;·&nbsp; <b>Profesora:</b> Carmen Amado García &nbsp;·&nbsp; <b>Fecha:</b> noviembre de 2026</div>
+
+<div class="toc">
+  <h2>Índice</h2>
+  <div><span class="t">1. El cliente: segmento de mercado y early adopters</span><span class="d"></span><span class="n">1</span></div>
+  <div class="s"><span class="t">1.1 Problemas actuales de los early adopters</span><span class="d"></span><span class="n">1</span></div>
+  <div class="s"><span class="t">1.2 Criterios de segmentación</span><span class="d"></span><span class="n">1</span></div>
+  <div class="s"><span class="t">1.3 Segmento de mercado, estrategia y early adopters</span><span class="d"></span><span class="n">2</span></div>
+  <div class="s"><span class="t">1.4 Estudio de los clientes</span><span class="d"></span><span class="n">3</span></div>
+  <div><span class="t">2. La idea de negocio</span><span class="d"></span><span class="n">3</span></div>
+  <div><span class="t">3. Balance social: indicadores y elementos sociales</span><span class="d"></span><span class="n">4</span></div>
+  <div><span class="t">4. Texto redactado: Levanter, la idea de negocio</span><span class="d"></span><span class="n">4</span></div>
+</div>
+
+<h2>1. El cliente: segmento de mercado y early adopters</h2>
+<p>Levanter es una estación de bajo coste (≈ 80 € de material, precio de venta 120–150 €) que mide en tiempo real la calidad del agua (temperatura, pH, sólidos disueltos y turbidez) y del aire (temperatura, humedad, CO₂ equivalente, compuestos volátiles y partículas PM2.5/PM10), y muestra los datos en un panel web con histórico y alertas. Antes de venderla es necesario saber <b>a quién</b> se dirige y <b>quién la comprará primero</b>.</p>
+
+<h3>1.1 Problemas actuales de los early adopters</h3>
+<ul>
+  <li><b>Miden a mano y de forma esporádica.</b> El socorrista o el conserje de una piscina comunitaria mide el pH y el cloro con tiras o un fotómetro varias veces al día y lo apunta en un libro de registro en papel; si nadie mide, nadie se entera.</li>
+  <li><b>Se enteran tarde de los problemas.</b> Un pH desajustado, un agua turbia o un aula con 1.500 ppm de CO₂ se detectan cuando ya hay quejas (picor de ojos, cansancio, dolor de cabeza, agua verde).</li>
+  <li><b>Los equipos profesionales son demasiado caros</b> (de 1.500 € a más de 10.000 €) para un instituto, una comunidad de vecinos o un pequeño invernadero, y los medidores baratos solo miden <i>una</i> cosa y no guardan histórico ni avisan.</li>
+  <li><b>No tienen datos para justificar decisiones</b> ante una inspección sanitaria, una junta de vecinos, el AMPA o el ayuntamiento.</li>
+  <li><b>Pagan cuotas o dependen de apps de terceros</b> que limitan el histórico o cobran por exportar los datos.</li>
+</ul>
+
+<h3>1.2 Criterios de segmentación</h3>
+<table class="split">
+  <tr><th style="width:22%">Criterio</th><th style="width:13%">¿Es útil?</th><th>Cómo se aplica a Levanter</th></tr>
+  <tr><td><b>Particular o empresa / organización</b></td><td class="c">Muy útil</td><td>Es el criterio principal. La mayoría de las ventas serán a organizaciones (B2B) y a administraciones (B2G): institutos, ayuntamientos, comunidades de vecinos, invernaderos. Los particulares (acuarios, aficionados) son un segmento secundario.</td></tr>
+  <tr><td><b>Profesión / sector de actividad</b></td><td class="c">Muy útil</td><td>Educación, gestión de piscinas y administración de fincas, agricultura de invernadero y acuicultura. Cada sector necesita medir parámetros distintos y tiene un “dolor” distinto.</td></tr>
+  <tr><td><b>Geográficos</b></td><td class="c">Útil</td><td>Al principio la empresa se centra en la <b>zona del Estrecho (Campo de Gibraltar y provincia de Cádiz)</b>, porque permite instalar y dar soporte en persona. Clima cálido: muchas piscinas comunitarias, invernaderos y viento de levante con polvo en suspensión.</td></tr>
+  <tr><td><b>Obligación legal de controlar</b> (criterio propio)</td><td class="c">Muy útil</td><td>Es el criterio más importante para la empresa: las piscinas de uso colectivo deben controlar el agua (RD 742/2013) y los edificios deben garantizar la calidad del aire interior (RITE). Quien está obligado a medir tiene una razón clara para comprar.</td></tr>
+  <tr><td><b>Presupuesto disponible / renta</b></td><td class="c">Útil</td><td>Se dirige a quien <b>no puede pagar</b> una estación profesional: presupuestos de 100 a 500 € (gasto menor de un instituto, derrama pequeña de una comunidad, pequeño agricultor).</td></tr>
+  <tr><td><b>Rasgos psicológicos y gustos</b></td><td class="c">Poco útil (salvo early adopters)</td><td>Sí ayudan a identificar a los primeros compradores: personas con interés por la tecnología, la sostenibilidad y el medio ambiente, que no temen probar un producto nuevo.</td></tr>
+  <tr><td><b>Demográficos</b> (edad, sexo)</td><td class="c">Poco útil</td><td>El producto lo compra una organización; la edad o el sexo del comprador no cambian la necesidad.</td></tr>
+</table>
+
+<h3>1.3 Segmento de mercado, estrategia y early adopters</h3>
+<p><b>Cliente objetivo:</b> organizaciones pequeñas y medianas de la zona del Estrecho que <b>necesitan (o están obligadas a) controlar la calidad del agua y/o del aire</b>, que hoy lo hacen a mano o no lo hacen, y que disponen de un presupuesto de 100 a 500 € por punto de medida.</p>
+<table>
+  <tr><th style="width:22%">Segmento</th><th>Qué necesita medir</th><th style="width:30%">Quién decide la compra</th><th style="width:12%">Prioridad</th></tr>
+  <tr><td><b>1. Centros educativos</b> (IES, colegios, centros de FP)</td><td>CO₂ y temperatura en aulas; agua en huertos escolares o proyectos STEM</td><td>Director/a, secretario/a, departamento de Tecnología o Ciencias</td><td class="c">Alta</td></tr>
+  <tr><td><b>2. Piscinas comunitarias y pequeñas instalaciones</b></td><td>pH, temperatura y turbidez del agua; aire en piscinas cubiertas</td><td>Administrador de fincas, presidente de la comunidad, empresa de mantenimiento</td><td class="c">Alta</td></tr>
+  <tr><td><b>3. Agricultura y acuicultura</b> (invernaderos, viveros, piscifactorías pequeñas)</td><td>pH y sales del agua de riego; temperatura y humedad del aire</td><td>El propio agricultor o gerente</td><td class="c">Media</td></tr>
+  <tr><td><b>4. Ayuntamientos pequeños</b></td><td>Calidad del aire en parques, colegios públicos; fuentes y depósitos</td><td>Concejalía de Medio Ambiente o Educación</td><td class="c">Media (venta lenta)</td></tr>
+  <tr><td><b>5. Particulares</b> (acuarios, makers, domótica)</td><td>Agua del acuario o del depósito; aire de casa</td><td>El propio usuario</td><td class="c">Baja</td></tr>
+</table>
+<p><b>Estrategia:</b> hay varios segmentos, por lo que se usará una <b>estrategia diferenciada</b>: el mismo producto base con <b>configuraciones distintas</b> según el cliente (pack <i>Aula</i>, solo sensores de aire; pack <i>Piscina</i>, sondas de agua + aire; pack <i>Completo</i>) y mensajes comerciales adaptados a cada uno. En el <b>primer año</b> la estrategia será <b>concentrada</b> en los segmentos 1 y 2, que son los que tienen más necesidad y más facilidad de compra, para no dispersar esfuerzos.</p>
+<p><b>Early adopters:</b></p>
+<ul>
+  <li><b>Profesores de Tecnología, Ciencias o FP de informática/electrónica</b> de institutos de la zona: les interesa la tecnología, buscan proyectos reales para sus alumnos (STEM, Erasmus+, Ecoescuelas) y tienen pequeño presupuesto de departamento. Ya conocen el ESP32 o Arduino y valoran que el código sea abierto.</li>
+  <li><b>Administradores de fincas jóvenes</b> que gestionan varias comunidades con piscina y quieren ahorrar visitas y tener los registros ordenados ante una inspección.</li>
+  <li><b>Pequeños agricultores de invernadero y acuariófilos avanzados</b> que ya usan medidores portátiles, están acostumbrados a controlar el pH y quieren automatizarlo.</li>
+</ul>
+<p>Les caracteriza que <b>sienten el problema a diario</b>, <b>están dispuestos a probar un producto nuevo</b> aunque no sea de una marca conocida, se mueven en <b>comunidades donde recomiendan</b> lo que les funciona (claustros, colegios profesionales, foros) y pueden decidir la compra sin largos procesos.</p>
+
+<h3>1.4 Estudio de los clientes</h3>
+<p><b>a) Problemas que encuentran en los productos parecidos:</b> los medidores de CO₂ (Aranet, Airthings) cuestan 180–300 € y solo miden aire interior; los monitores como IQAir no miden agua; las estaciones profesionales (Libelium, Kunak, YSI) son muy caras y exigen cuota; los medidores portátiles de pH o TDS de 15–30 € no guardan datos ni avisan y hay que calibrarlos a mano; las plataformas como ThingSpeak exigen saber programar. Además, muchas apps son solo en inglés o limitan la exportación de datos.</p>
+<p><b>b) Qué producto usan actualmente, quién, dónde, cuándo y cuánto compra:</b></p>
+<table>
+  <tr><th style="width:18%">Segmento</th><th>Qué usan hoy</th><th style="width:20%">Quién y dónde compra</th><th style="width:17%">Cuándo</th><th style="width:15%">Cuánto</th></tr>
+  <tr><td>Centros educativos</td><td>Medidores de CO₂ comprados en 2020–2021; en muchos casos ya averiados o sin uso</td><td>Secretaría del centro; Amazon o proveedor educativo</td><td>Al inicio de curso o con presupuesto de final de año</td><td>1–5 unidades; 50–250 € cada una</td></tr>
+  <tr><td>Piscinas comunitarias</td><td>Tiras reactivas, fotómetro y libro de registro en papel</td><td>Empresa de mantenimiento; tienda de piscinas</td><td>Antes de la temporada (abril–junio)</td><td>Reactivos 100–300 €/temporada</td></tr>
+  <tr><td>Agricultura</td><td>Medidores portátiles de pH/EC</td><td>El agricultor; cooperativa o tienda agrícola</td><td>Al inicio de campaña</td><td>1–3 medidores; 20–150 €</td></tr>
+  <tr><td>Particulares</td><td>Test de gotas, termómetro, medidor TDS</td><td>Tienda de acuarios u online</td><td>Todo el año</td><td>10–60 €</td></tr>
+</table>
+<p><b>c) Por qué lo compran:</b> por <b>obligación legal</b> (control de piscinas, ventilación de aulas), por <b>salud y bienestar</b> (familias, alumnos y vecinos lo reclaman), para <b>evitar pérdidas</b> (cultivos, peces, productos químicos desperdiciados) y porque es <b>lo más barato</b> que han encontrado.</p>
+<p><b>d) Cómo preferirían que fuese:</b> <b>automático</b> (que mida solo y avise al móvil), <b>todo en uno</b> (agua y aire en un equipo), <b>fácil de instalar</b> (“enchufar y funcionar”), con <b>histórico descargable</b> para inspecciones, <b>en español</b>, <b>sin cuotas obligatorias</b>, <b>con soporte cercano</b> y por debajo de <b>150 €</b>.</p>
+
+<h2>2. La idea de negocio</h2>
+<p><b>a) Actividad.</b> Diseño, montaje, venta e instalación de estaciones IoT de monitorización de la calidad del agua y del aire, junto con una plataforma web propia para consultar los datos. Productos y servicios:</p>
+<ul>
+  <li><b>Estación Levanter</b> en tres configuraciones: <i>Aula</i> (aire, 99 €), <i>Piscina</i> (agua + aire, 139 €) y <i>Completo</i> (todos los sensores, 149 €), montada y calibrada.</li>
+  <li><b>Panel web</b>: versión gratuita (datos en tiempo real y 30 días de histórico) y versión <b>Pro</b> por <b>4 €/mes</b> por estación (histórico ilimitado, alertas por correo/Telegram, informes PDF para inspecciones y varias estaciones).</li>
+  <li><b>Servicios</b>: instalación (30 €), recalibración anual y venta de repuestos (sondas de pH) y <b>talleres educativos</b> para centros.</li>
+</ul>
+<p><b>b) Clientes.</b> Centros educativos, comunidades de vecinos y empresas de mantenimiento de piscinas, pequeños agricultores, ayuntamientos pequeños y, en menor medida, particulares. <b>Sí están dispuestos a pagar</b>: ya gastan dinero en medidores, reactivos y horas de trabajo para hacer lo mismo de forma manual, y algunos están obligados por ley a controlar. El precio de Levanter está por debajo de lo que ya pagan por soluciones peores.</p>
+<p><b>c) Problema o necesidad que cubre.</b> La falta de un control <b>continuo, automático y asequible</b> de la calidad del agua y del aire. Cubre la necesidad de <b>salud y bienestar</b> (aire limpio en aulas, agua segura en piscinas), de <b>cumplir la normativa</b> con registros fiables y de <b>ahorrar</b> tiempo, productos químicos y pérdidas.</p>
+<p><b>d) Propuesta de valor.</b> <i>“Sabe cómo están tu agua y tu aire en todo momento, desde el móvil, por menos de lo que cuesta un medidor de CO₂.”</i> Diferenciación frente a la competencia:</p>
+<ul>
+  <li><b>Agua y aire en un único equipo</b>, algo que no ofrece ningún producto asequible del mercado.</li>
+  <li><b>Precio</b> entre 2 y 10 veces inferior a la competencia y <b>sin cuota obligatoria</b>.</li>
+  <li><b>Cercanía</b>: empresa local, instalación y soporte en persona y en español.</li>
+  <li><b>Transparencia</b>: código abierto, datos propiedad del cliente y exportables en cualquier momento.</li>
+  <li><b>Informes listos para inspección</b> y avisos automáticos cuando algo va mal.</li>
+</ul>
+<p><b>e) Objetivo a 1 año.</b> <b>Validar el producto y cubrir gastos</b>, aunque todavía sin generar un sueldo. En concreto:</p>
+<table>
+  <tr><th>Meta del primer año</th><th style="width:22%">Valor</th></tr>
+  <tr><td>Instalaciones piloto (cedidas o con descuento) en centros y piscinas de la zona</td><td>5</td></tr>
+  <tr><td>Estaciones vendidas (precio medio 130 €)</td><td>40 → 5.200 €</td></tr>
+  <tr><td>Suscripciones Pro activas al final del año (4 €/mes) + instalaciones y talleres</td><td>15 → ≈ 900 €</td></tr>
+  <tr><td><b>Ingresos estimados</b></td><td><b>≈ 6.100 €</b></td></tr>
+  <tr><td>Gastos: material (40 × 80 €), cuota de autónomo con tarifa plana, gestoría, seguro, ensayos de marcado CE y promoción</td><td>≈ 6.100 €</td></tr>
+  <tr><td><b>Resultado</b></td><td><b>Cubrir gastos (≈ 0 €)</b></td></tr>
+</table>
+<p>El segundo año, con la marca conocida y los primeros clientes recomendando el producto, el objetivo será <b>conseguir un sueldo</b> ampliando a toda la provincia y a los ayuntamientos.</p>
+
+<h2>3. Balance social: indicadores y elementos sociales</h2>
+<p>Levanter quiere ser una empresa responsable, no solo rentable. Se incorporan al proyecto los siguientes indicadores del <b>balance social</b>, cada uno con acciones concretas y una meta medible para el primer año:</p>
+<table class="split">
+  <tr><th style="width:20%">Indicador</th><th>Acciones concretas en Levanter</th><th style="width:24%">Cómo se mide (meta año 1)</th></tr>
+  <tr><td><b>1. Sostenibilidad ambiental</b></td><td>El propio producto ayuda a cuidar el medio ambiente (evita el exceso de productos químicos en piscinas y de agua y abonos en riego). Diseño <b>reparable y modular</b>: cada sensor se sustituye por separado en vez de cambiar la estación entera. <b>Programa de recogida</b> de estaciones y sondas usadas para reutilizar piezas y reciclar el resto como RAEE. Envíos sin plásticos y con cajas recicladas.</td><td>% de estaciones reparadas en lugar de sustituidas (≥ 80 %); kg de RAEE recogidos y reciclados; % de embalaje reciclado (100 %).</td></tr>
+  <tr><td><b>2. Compromiso con la comunidad y el entorno</b></td><td><b>Datos abiertos</b>: el cliente puede publicar voluntariamente sus datos de aire en un mapa público de la zona del Estrecho y en la red ciudadana Sensor.Community. <b>1 estación donada</b> por cada 20 vendidas a un colegio público de la comarca. <b>Talleres gratuitos</b> en institutos sobre IoT y calidad del aire. Compra de material a proveedores locales siempre que sea posible.</td><td>Nº de estaciones donadas (2); nº de talleres gratuitos (4); nº de alumnos participantes (≥ 100); nº de estaciones con datos públicos (≥ 10).</td></tr>
+  <tr><td><b>3. Igualdad y calidad del empleo</b></td><td>Cuando se contrate o se acojan alumnos en prácticas: <b>igualdad salarial</b> entre hombres y mujeres, procesos de selección con currículum ciego, <b>conciliación</b> (horario flexible y teletrabajo en tareas de software) y colaboración con centros de FP para acoger alumnado en prácticas, fomentando la presencia de mujeres en perfiles técnicos.</td><td>Brecha salarial (0 %); nº de alumnos en prácticas acogidos (1–2); % de mujeres en la plantilla y en prácticas.</td></tr>
+  <tr><td><b>4. Transparencia y ética</b></td><td><b>Código abierto</b> del firmware; <b>los datos son del cliente</b> y nunca se venden a terceros; precios públicos en la web, sin letra pequeña ni permanencias; cumplimiento del RGPD desde el diseño.</td><td>Nº de reclamaciones sobre datos (0); % de clientes satisfechos en la encuesta anual (≥ 90 %).</td></tr>
+</table>
+
+<h2>4. Texto redactado: Levanter, la idea de negocio</h2>
+<p><b>Levanter</b> nace en la zona del Estrecho de Gibraltar, y su nombre recuerda al viento de levante que une mar y aire, igual que el producto une la medición de la calidad del agua y del aire. Es una estación IoT de bajo coste, basada en el microcontrolador ESP32, que mide de forma continua la temperatura, el pH, los sólidos disueltos y la turbidez del agua, así como la temperatura, la humedad, el CO₂ y las partículas del aire, y envía los datos a un panel web propio donde se consultan en tiempo real, se guardan en un histórico y generan alertas cuando algo va mal.</p>
+<p>El <b>problema</b> que resuelve es claro: hoy muchas organizaciones controlan su agua y su aire a mano, de forma esporádica o no lo controlan, porque las estaciones profesionales cuestan miles de euros y los medidores baratos solo miden una cosa, no guardan datos y no avisan. Así, un pH desajustado en una piscina, un aula con el aire cargado o un agua de riego con exceso de sales se detectan tarde, cuando ya hay consecuencias.</p>
+<p>Para segmentar a los clientes, los criterios que más nos ayudan son si el cliente es <b>particular u organización</b>, su <b>sector de actividad</b>, la <b>zona geográfica</b> —empezando por el Campo de Gibraltar y la provincia de Cádiz para poder instalar y dar soporte en persona—, su <b>presupuesto</b> y, sobre todo, un criterio propio: <b>si está obligado por ley a controlar</b> el agua o el aire. Con ellos definimos cinco segmentos: centros educativos, piscinas comunitarias, agricultura y acuicultura, ayuntamientos pequeños y particulares. Aplicaremos una <b>estrategia diferenciada</b>, con configuraciones y mensajes adaptados a cada tipo de cliente, aunque el primer año nos <b>concentraremos</b> en centros educativos y piscinas comunitarias. Nuestros <b>early adopters</b> serán los profesores de Tecnología y Ciencias que buscan proyectos reales para su alumnado, los administradores de fincas que gestionan comunidades con piscina y los pequeños agricultores y acuariófilos que ya miden el pH a mano: personas que sufren el problema a diario, no temen probar algo nuevo y recomiendan lo que les funciona.</p>
+<p>Estos clientes usan hoy medidores de CO₂ de 180–300 €, tiras reactivas y libros de registro en papel o medidores portátiles de pH, que compran al inicio de curso, de temporada o de campaña. Los compran por obligación, por salud y para evitar pérdidas, pero se quejan de que son caros, limitados y manuales. Preferirían un equipo <b>automático, todo en uno, fácil de instalar, en español, sin cuotas y por menos de 150 €</b>.</p>
+<p>Eso es exactamente nuestra <b>propuesta de valor</b>: saber cómo están tu agua y tu aire en todo momento, desde el móvil, por menos de lo que cuesta un medidor de CO₂. Venderemos la estación en tres configuraciones (Aula, Piscina y Completo, de 99 a 149 €), un panel gratuito y otro Pro por 4 € al mes, e instalación, recalibración y talleres. Nos diferenciamos por medir agua y aire en un único equipo, por el precio, por la cercanía y por la transparencia: código abierto y datos que pertenecen al cliente. Nuestro <b>objetivo para el primer año</b> es validar el producto con cinco instalaciones piloto, vender unas 40 estaciones y <b>cubrir gastos</b>, para conseguir un sueldo a partir del segundo año.</p>
+<p>Por último, Levanter quiere ser una empresa con <b>valores éticos y sociales</b>. Medimos nuestro impacto con indicadores del balance social: <b>sostenibilidad ambiental</b> (diseño reparable, recogida y reciclaje de equipos), <b>compromiso con la comunidad</b> (datos abiertos, una estación donada a un colegio público por cada 20 vendidas y talleres gratuitos), <b>igualdad y empleo de calidad</b> (igualdad salarial, conciliación y prácticas para alumnado de FP) y <b>transparencia</b> (los datos nunca se venden y los precios son claros). Porque medir la calidad del agua y del aire no debería ser un lujo, sino algo al alcance de cualquier colegio, comunidad o pequeño negocio.</p>
+
+</body>
+</html>

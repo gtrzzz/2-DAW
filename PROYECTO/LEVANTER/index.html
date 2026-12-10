@@ -3,36 +3,340 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Página web demo para comprobar paletas de colores</title>
+    <title>Levanter · Demo de marca</title>
+
+    <!-- Textos (Inter) y datos (JetBrains Mono). Coolvetica se carga en estilos.css -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+
+    <!-- Paletas: solo una está activa a la vez -->
+    <link rel="stylesheet" href="paleta1.css" id="paleta1">
+    <link rel="stylesheet" href="paleta2.css" id="paleta2" disabled>
+    <link rel="stylesheet" href="paleta3.css" id="paleta3" disabled>
+    <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 
-    <head>
-        <h1>levanter</h1>
-    </head>
+    <!-- Símbolo del logo: dos columnas (Hércules / sensores), viento arriba y ola entre ellas -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="simbolo" viewBox="0 0 48 48">
+            <rect x="6" y="10" width="7" height="32" rx="3.5" fill="currentColor"/>
+            <rect x="35" y="10" width="7" height="32" rx="3.5" fill="currentColor"/>
+            <path d="M15 9 Q21 5 27 9 T39 8" fill="none" stroke="var(--color-secundario)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M14 33 Q19 27 24 33 T34 33" fill="none" stroke="var(--color-secundario)" stroke-width="3.4" stroke-linecap="round"/>
+        </symbol>
+    </svg>
+
+    <header class="cabecera">
+        <div class="contenedor">
+            <a href="#" class="logo">
+                <svg><use href="#simbolo"/></svg>
+                <span class="marca">levanter</span>
+            </a>
+            <nav class="selector" aria-label="Elegir paleta">
+                <button class="activo" onclick="cambiarPaleta('paleta1', this)">1 · Estrecho</button>
+                <button onclick="cambiarPaleta('paleta2', this)">2 · Levante</button>
+                <button onclick="cambiarPaleta('paleta3', this)">3 · Mediterráneo</button>
+            </nav>
+        </div>
+    </header>
 
     <main>
-    <!--Varios css y botones que cambien de paleta -->
-    <link rel="stylesheet" href="paleta1.css" id="paleta1">
-    <link rel="stylesheet" href="paleta2.css" id="paleta2">
-    <link rel="stylesheet" href="paleta3.css" id="paleta3">
+        <!-- Portada -->
+        <section class="hero">
+            <div class="contenedor">
+                <div>
+                    <span class="etiqueta" style="color:#fff;opacity:.8">Water &amp; Air Monitoring · Hecho en el Estrecho</span>
+                    <h1>Lo que trae el levante, <em>Levanter</em> lo mide.</h1>
+                    <p>La calidad del agua y del aire de tu piscina, tu aula o tu invernadero, en tiempo real y desde el móvil. Una sola estación, alertas al instante y sin cuotas obligatorias.</p>
+                    <div class="botones">
+                        <a href="#precios" class="boton boton-principal">Ver estaciones</a>
+                        <a href="#panel" class="boton boton-secundario">Probar el panel</a>
+                    </div>
+                </div>
+                <div class="mini-panel" aria-label="Ejemplo de lecturas en vivo">
+                    <div class="en-vivo">En vivo · Piscina comunitaria, Algeciras</div>
+                    <div class="fila"><span>pH del agua</span><span class="valor" data-vivo="ph">7,42</span></div>
+                    <div class="fila"><span>Temperatura del agua</span><span class="valor" data-vivo="tagua">26,1 °C</span></div>
+                    <div class="fila"><span>CO₂ en el aula</span><span class="valor" data-vivo="co2">612 ppm</span></div>
+                    <div class="fila"><span>Partículas PM2.5</span><span class="valor" data-vivo="pm">9 µg/m³</span></div>
+                </div>
+            </div>
+        </section>
 
-    <button onclick="cambiarPaleta('paleta1')">Paleta 1</button>
-    <button onclick="cambiarPaleta('paleta2')">Paleta 2</button>
-    <button onclick="cambiarPaleta('paleta3')">Paleta 3</button>
+        <!-- Paleta activa -->
+        <section>
+            <div class="contenedor">
+                <span class="etiqueta">Identidad</span>
+                <h2>Paleta de color</h2>
+                <p class="intro">Los colores cambian según la paleta elegida arriba. Los tres colores de estado son fijos en todas para que una alerta nunca se confunda con un color de marca.</p>
+                <div class="muestras" id="muestras"></div>
+            </div>
+        </section>
 
-    <script>
-        function cambiarPaleta(paleta) {
-            // Lógica para cambiar la paleta de colores
-            document.getElementById('paleta1').disabled = (paleta !== 'paleta1');
-            document.getElementById('paleta2').disabled = (paleta !== 'paleta2');
-            document.getElementById('paleta3').disabled = (paleta !== 'paleta3');
-        }
-    </script>
+        <!-- Tipografía -->
+        <section style="padding-top:0">
+            <div class="contenedor">
+                <span class="etiqueta">Identidad</span>
+                <h2>Tipografía</h2>
+                <div class="tipos">
+                    <div class="tipo">
+                        <div class="uso">Marca y titulares · Coolvetica</div>
+                        <div class="grande marca">levanter</div>
+                        <div class="uso">Se usa en el logo, titulares y precios. Nunca en textos largos.</div>
+                    </div>
+                    <div class="tipo">
+                        <div class="uso">Textos e interfaz · Inter</div>
+                        <div class="grande" style="font-family:var(--fuente-texto);font-weight:700">Aa Bb 123</div>
+                        <div class="uso">Párrafos, menús, botones y formularios. Muy legible en pantalla.</div>
+                    </div>
+                    <div class="tipo">
+                        <div class="uso">Datos y lecturas · JetBrains Mono</div>
+                        <div class="grande" style="font-family:var(--fuente-datos)">7,42 pH</div>
+                        <div class="uso">Números de ancho fijo: las cifras no “bailan” al actualizarse.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Panel de sensores -->
+        <section id="panel" style="padding-top:0">
+            <div class="contenedor">
+                <div class="panel-cabecera">
+                    <div>
+                        <span class="etiqueta">Producto</span>
+                        <h2>Así se vería el panel</h2>
+                    </div>
+                    <span class="insignia ok" id="estado-general">Estación conectada · actualizado ahora</span>
+                </div>
+
+                <p class="grupo">Agua</p>
+                <div class="sensores" id="sensores-agua"></div>
+                <p class="grupo">Aire</p>
+                <div class="sensores" id="sensores-aire"></div>
+
+                <div class="alertas">
+                    <div class="alerta">
+                        <span class="insignia aviso">Aviso</span>
+                        <div><strong>El CO₂ del aula 2ºB supera 1.000 ppm</strong><small>Hace 4 min · Recomendado: abrir ventanas 5 minutos</small></div>
+                    </div>
+                    <div class="alerta peligro-borde">
+                        <span class="insignia peligro">Peligro</span>
+                        <div><strong>pH de la piscina en 8,3: fuera del rango legal (7,2–8,0)</strong><small>Hace 1 h · Revisar dosificación antes de abrir al baño</small></div>
+                    </div>
+                    <div class="alerta ok-borde">
+                        <span class="insignia ok">Resuelto</span>
+                        <div><strong>La turbidez ha vuelto a la normalidad</strong><small>Ayer, 18:40 · Filtro limpiado por mantenimiento</small></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Componentes -->
+        <section style="padding-top:0">
+            <div class="contenedor">
+                <span class="etiqueta">Interfaz</span>
+                <h2>Componentes</h2>
+                <div class="componentes">
+                    <div class="caja">
+                        <h3>Botones</h3>
+                        <div class="fila-botones">
+                            <button class="boton boton-principal">Principal</button>
+                            <button class="boton boton-secundario">Secundario</button>
+                            <button class="boton boton-acento">Destacado</button>
+                        </div>
+                    </div>
+                    <div class="caja">
+                        <h3>Estados</h3>
+                        <div class="fila-botones">
+                            <span class="insignia ok">Correcto</span>
+                            <span class="insignia aviso">Precaución</span>
+                            <span class="insignia peligro">Peligro</span>
+                        </div>
+                    </div>
+                    <div class="caja">
+                        <h3>Formulario</h3>
+                        <label class="campo">Nombre de la estación
+                            <input type="text" placeholder="Piscina comunidad Los Pinos">
+                        </label>
+                        <label class="campo">Avisarme cuando el pH sea mayor que
+                            <select><option>7,8</option><option selected>8,0</option><option>8,2</option></select>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Precios -->
+        <section id="precios" style="padding-top:0">
+            <div class="contenedor">
+                <span class="etiqueta">Tienda</span>
+                <h2>Elige tu estación</h2>
+                <p class="intro">Precios con IVA. Panel web gratuito incluido; panel Pro opcional por 3,99 €/mes.</p>
+                <div class="precios">
+                    <div class="plan">
+                        <h3>Aula</h3>
+                        <div class="precio">99 €</div>
+                        <p class="intro" style="margin:0">Calidad del aire para aulas y oficinas.</p>
+                        <ul><li>CO₂, partículas y humedad</li><li>Alertas al móvil</li><li>3 años de garantía</li></ul>
+                        <button class="boton boton-secundario" style="color:var(--color-principal)">Elegir</button>
+                    </div>
+                    <div class="plan destacado">
+                        <span class="cinta">Más vendido</span>
+                        <h3>Piscina</h3>
+                        <div class="precio">139 €</div>
+                        <p class="intro" style="margin:0">Agua y aire para piscinas y depósitos.</p>
+                        <ul><li>pH, temperatura, sales y turbidez</li><li>Informes para la inspección</li><li>Instalación en la zona del Estrecho</li></ul>
+                        <button class="boton boton-principal">Elegir</button>
+                    </div>
+                    <div class="plan">
+                        <h3>Completo</h3>
+                        <div class="precio">149 €</div>
+                        <p class="intro" style="margin:0">Todos los sensores, para invernaderos y acuarios.</p>
+                        <ul><li>Agua y aire completos</li><li>Histórico exportable</li><li>Recalibración el primer año</li></ul>
+                        <button class="boton boton-secundario" style="color:var(--color-principal)">Elegir</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tarjeta de visita (datos de ejemplo, sin información real) -->
+        <section style="padding-top:0">
+            <div class="contenedor">
+                <span class="etiqueta">Papelería</span>
+                <h2>Tarjeta de visita</h2>
+                <p class="intro">Vista previa con campos de ejemplo. Los datos reales se rellenarán en la plantilla editable.</p>
+                <div class="tarjetas">
+                    <div class="tarjeta anverso">
+                        <div>
+                            <div class="logo"><svg><use href="#simbolo"/></svg><span class="marca">levanter</span></div>
+                            <p>Lo que trae el levante, Levanter lo mide.</p>
+                        </div>
+                    </div>
+                    <div class="tarjeta reverso">
+                        <div class="quien">Nombre Apellido</div>
+                        <div class="cargo">Cargo · Levanter</div>
+                        <div class="dato">Teléfono · 000 000 000</div>
+                        <div class="dato">correo@tudominio.es</div>
+                        <div class="dato">www.tudominio.es</div>
+                        <div class="dato">Ciudad (Cádiz)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer>
-        <p>© 2026 Levanter. Todos los derechos reservados.</p>
+        <div class="contenedor">
+            <span class="marca" style="font-size:1.2rem;color:var(--color-principal)">levanter</span>
+            <p>© 2026 Levanter. Todos los derechos reservados.</p>
+        </div>
     </footer>
+
+    <script>
+        // ---------- Cambio de paleta ----------
+        const paletas = ['paleta1', 'paleta2', 'paleta3'];
+
+        function cambiarPaleta(paleta, boton) {
+            paletas.forEach(id => document.getElementById(id).disabled = (id !== paleta));
+            document.querySelectorAll('.selector button').forEach(b => b.classList.toggle('activo', b === boton));
+            try { localStorage.setItem('levanter-paleta', paleta); } catch (e) {}
+            // esperamos a que el navegador aplique la hoja antes de leer los colores
+            requestAnimationFrame(() => requestAnimationFrame(pintarMuestras));
+        }
+
+        // ---------- Muestras de color (leen las variables CSS de la paleta activa) ----------
+        const colores = [
+            ['--color-principal', 'Principal'],
+            ['--color-secundario', 'Secundario'],
+            ['--color-acento', 'Acento'],
+            ['--color-neutro', 'Neutro'],
+            ['--color-fondo', 'Fondo'],
+            ['--estado-ok', 'Estado: correcto'],
+            ['--estado-aviso', 'Estado: precaución'],
+            ['--estado-peligro', 'Estado: peligro'],
+        ];
+
+        function pintarMuestras() {
+            const estilo = getComputedStyle(document.documentElement);
+            document.getElementById('muestras').innerHTML = colores.map(([variable, nombre]) => {
+                const valor = estilo.getPropertyValue(variable).trim();
+                return `<div class="muestra"><div class="color" style="background:${valor}"></div>
+                        <div><strong>${nombre}</strong><br><code>${valor.toUpperCase()}</code></div></div>`;
+            }).join('');
+        }
+
+        // ---------- Sensores simulados ----------
+        // min/max: rango recomendado · aviso: margen antes de pasar a peligro
+        const sensores = [
+            { grupo: 'agua', nombre: 'pH', unidad: '', valor: 7.4, min: 7.2, max: 7.8, aviso: 0.2, decimales: 2, paso: 0.04 },
+            { grupo: 'agua', nombre: 'Temperatura', unidad: '°C', valor: 26.1, min: 24, max: 28, aviso: 1.5, decimales: 1, paso: 0.1 },
+            { grupo: 'agua', nombre: 'Turbidez', unidad: 'NTU', valor: 0.6, min: 0, max: 1, aviso: 1, decimales: 2, paso: 0.05 },
+            { grupo: 'agua', nombre: 'Sólidos disueltos', unidad: 'ppm', valor: 820, min: 0, max: 1500, aviso: 300, decimales: 0, paso: 12 },
+            { grupo: 'aire', nombre: 'CO₂', unidad: 'ppm', valor: 640, min: 400, max: 800, aviso: 400, decimales: 0, paso: 25 },
+            { grupo: 'aire', nombre: 'Partículas PM2.5', unidad: 'µg/m³', valor: 9, min: 0, max: 15, aviso: 10, decimales: 0, paso: 1 },
+            { grupo: 'aire', nombre: 'Humedad', unidad: '%', valor: 52, min: 40, max: 60, aviso: 10, decimales: 0, paso: 1 },
+            { grupo: 'aire', nombre: 'Temperatura', unidad: '°C', valor: 22.4, min: 19, max: 26, aviso: 2, decimales: 1, paso: 0.1 },
+        ];
+        sensores.forEach(s => s.historial = Array.from({ length: 24 }, () => s.valor));
+
+        function estadoDe(s) {
+            if (s.valor >= s.min && s.valor <= s.max) return ['ok', 'Correcto'];
+            const fuera = s.valor < s.min ? s.min - s.valor : s.valor - s.max;
+            return fuera <= s.aviso ? ['aviso', 'Precaución'] : ['peligro', 'Peligro'];
+        }
+
+        const formato = (n, d) => n.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+        function grafica(historial) {
+            const min = Math.min(...historial), max = Math.max(...historial), alto = max - min || 1;
+            return historial.map((v, i) => `${(i / (historial.length - 1)) * 100},${38 - ((v - min) / alto) * 34}`).join(' ');
+        }
+
+        function pintarSensores() {
+            ['agua', 'aire'].forEach(grupo => {
+                document.getElementById('sensores-' + grupo).innerHTML = sensores.filter(s => s.grupo === grupo).map(s => {
+                    const [clase, texto] = estadoDe(s);
+                    return `<div class="sensor">
+                        <div class="arriba"><span class="nombre">${s.nombre}</span><span class="insignia ${clase}">${texto}</span></div>
+                        <span class="lectura">${formato(s.valor, s.decimales)}</span><span class="unidad">${s.unidad}</span>
+                        <div class="rango">Recomendado: ${formato(s.min, s.decimales)} – ${formato(s.max, s.decimales)} ${s.unidad}</div>
+                        <svg viewBox="0 0 100 40" preserveAspectRatio="none"><polyline points="${grafica(s.historial)}"/></svg>
+                    </div>`;
+                }).join('');
+            });
+        }
+
+        function actualizar() {
+            sensores.forEach(s => {
+                // paseo aleatorio que tiende a volver al centro del rango
+                const centro = (s.min + s.max) / 2;
+                s.valor += (Math.random() - 0.5) * s.paso * 2 + (centro - s.valor) * 0.03;
+                s.valor = Math.max(0, s.valor);
+                s.historial.push(s.valor);
+                s.historial.shift();
+            });
+            pintarSensores();
+
+            // lecturas del mini panel de la portada
+            const buscar = nombre => sensores.find(s => s.nombre === nombre);
+            document.querySelector('[data-vivo="ph"]').textContent = formato(buscar('pH').valor, 2);
+            document.querySelector('[data-vivo="tagua"]').textContent = formato(sensores[1].valor, 1) + ' °C';
+            document.querySelector('[data-vivo="co2"]').textContent = formato(buscar('CO₂').valor, 0) + ' ppm';
+            document.querySelector('[data-vivo="pm"]').textContent = formato(buscar('Partículas PM2.5').valor, 0) + ' µg/m³';
+        }
+
+        // ---------- Inicio ----------
+        let guardada = null;
+        try { guardada = localStorage.getItem('levanter-paleta'); } catch (e) {}
+        if (paletas.includes(guardada)) {
+            cambiarPaleta(guardada, document.querySelectorAll('.selector button')[paletas.indexOf(guardada)]);
+        } else {
+            pintarMuestras();
+        }
+        pintarSensores();
+        setInterval(actualizar, 2000);
+    </script>
 </body>
 </html>
