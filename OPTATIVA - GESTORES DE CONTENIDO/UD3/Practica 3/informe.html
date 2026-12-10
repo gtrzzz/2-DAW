@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- Fuente del PDF de la Práctica UD3 (Gestores de contenido). Se imprime con Edge headless. -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>UD3 Práctica - Gutiérrez Mateos, Iván</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; color: #1e293b; line-height: 1.45; }
+  .portada { height: 250mm; display: flex; flex-direction: column; justify-content: center; text-align: center; page-break-after: always; }
+  .portada .mod { color: #64748b; text-transform: uppercase; letter-spacing: .06em; }
+  .portada h1 { font-size: 24pt; color: #1f3b57; margin: 6mm 0 6mm; }
+  .portada .tema { font-size: 12.5pt; margin: 0 20mm 12mm; }
+  .portada table { margin: 0 auto; font-size: 11.5pt; }
+  .portada td { padding: 1.2mm 3mm; text-align: left; }
+  .portada td:first-child { color: #64748b; text-align: right; }
+  h2 { color: #1f3b57; border-bottom: 2px solid #1f3b57; padding-bottom: 1mm; font-size: 14pt; margin-top: 0; }
+  h3 { font-size: 11pt; color: #1f3b57; margin: 4mm 0 1mm; }
+  section { page-break-before: always; }
+  section.seguido { page-break-before: auto; }
+  figure { margin: 2mm 0 5mm; page-break-inside: avoid; }
+  figure img { max-width: 100%; max-height: 105mm; border: 1px solid #cbd5e1; display: block; margin: 0 auto; }
+  figcaption { text-align: center; font-size: 8.5pt; color: #64748b; margin-top: 1mm; }
+  .exp { background: #f1f5f9; border-left: 4px solid #1f3b57; padding: 2.5mm 4mm; margin: 2mm 0 4mm; }
+  ul { margin: 1mm 0 3mm; padding-left: 6mm; }
+</style>
+</head>
+<body>
+
+<div class="portada">
+  <div class="mod">Optativa · Gestores de contenido · 2º DAW</div>
+  <h1>Práctica UD3<br>Creación y gestión de contenidos en WordPress</h1>
+  <div class="tema"><strong>Temática elegida: Aeviternus Automation.</strong> Web corporativa con blog de una empresa que crea y gestiona webs, audita las webs de otras empresas y automatiza sus procesos.</div>
+  <table>
+    <tr><td>Alumno</td><td>Iván Gutiérrez Mateos</td></tr>
+    <tr><td>Curso y grupo</td><td>2º CFGS Desarrollo de Aplicaciones Web</td></tr>
+    <tr><td>Centro</td><td>IES Kursaal</td></tr>
+    <tr><td>Fecha</td><td>8 de diciembre de 2026</td></tr>
+  </table>
+</div>
+
+<!-- ================= SECCIÓN 1 ================= -->
+<section class="seguido">
+<h2>Sección 1 · Evidencia de configuración</h2>
+<div class="exp">He seguido la temática de la UD2 (Aeviternus Automation). Además de las páginas Inicio y Blog que ya hacían de portada y de página de entradas, he creado o completado las tres páginas estáticas del enunciado: <strong>Quiénes somos</strong>, <strong>Servicios</strong> y <strong>Contacto</strong>. También he publicado cuatro entradas nuevas. Las categorías tienen una categoría padre, <strong>Transformación digital</strong>, con cuatro subcategorías que corresponden a lo que hace la empresa, y una categoría aparte, <strong>Actualidad</strong>, para noticias y tendencias.</div>
+<figure><img src="capturas/01_escritorio_menu_lateral.png"><figcaption>Captura 1 · Escritorio de WordPress con el menú lateral completo</figcaption></figure>
+<figure><img src="capturas/02_listado_paginas.png"><figcaption>Captura 2 · Listado de páginas: Quiénes somos, Servicios y Contacto publicadas (además de Inicio y Blog)</figcaption></figure>
+</section>
+<section>
+<figure><img src="capturas/03_listado_entradas.png"><figcaption>Captura 3 · Listado de entradas con las 4 entradas nuevas publicadas, con sus categorías y etiquetas</figcaption></figure>
+<figure><img src="capturas/04_categorias_jerarquia.png"><figcaption>Captura 4 · Estructura de categorías: Transformación digital → Auditorías, Automatización, Diseño web y Seguridad web</figcaption></figure>
+</section>
+
+<!-- ================= SECCIÓN 2 ================= -->
+<section>
+<h2>Sección 2 · Evidencia de contenido</h2>
+<div class="exp"><strong>Quiénes somos</strong> tiene una introducción de más de 100 palabras, la sección "Nuestra historia" en H2, una lista de cuatro valores y una imagen con texto ALT. <strong>Servicios</strong> presenta los tres servicios en un bloque de columnas, cada uno con su imagen, un título H3 y más de 50 palabras de descripción. <strong>Contacto</strong> lleva datos ficticios, el horario de atención y un mapa de Google Maps embebido. En todas las páginas el título es el H1 y las secciones van en H2 y H3 para mantener una jerarquía semántica correcta.</div>
+<figure><img src="capturas/05a_quienes_somos_editor.png"><figcaption>Captura 5 (a) · Página "Quiénes somos" en el editor: imagen e introducción</figcaption></figure>
+<figure><img src="capturas/05b_quienes_somos_editor_historia_valores.png"><figcaption>Captura 5 (b) · Página "Quiénes somos": sección "Nuestra historia" (H2) y lista de valores</figcaption></figure>
+</section>
+<section>
+<figure><img src="capturas/06_servicios_editor.png"><figcaption>Captura 6 · Página "Servicios" en el editor: tres columnas con imagen, título H3 y descripción</figcaption></figure>
+<figure><img src="capturas/07_entrada_novedades_categorias_etiquetas.png"><figcaption>Captura 7 · Entrada "Novedades en automatización para empresas" con la categoría Automatización y 4 etiquetas en el panel lateral</figcaption></figure>
+</section>
+<section>
+<div class="exp">Las once imágenes son ilustraciones propias, creadas para la web con los colores de la marca. Antes de subirlas les puse nombres de archivo descriptivos, como <em>servicio-auditoria-web.png</em> o <em>tendencias-desarrollo-web-2026.png</em>. En la biblioteca cada una tiene además un título y un texto ALT que describe lo que muestra.</div>
+<figure><img src="capturas/08_biblioteca_medios.png"><figcaption>Captura 8 · Biblioteca de medios con las imágenes organizadas y nombradas de forma descriptiva</figcaption></figure>
+</section>
+
+<!-- ================= SECCIÓN 3 ================= -->
+<section>
+<h2>Sección 3 · Evidencia de organización</h2>
+<div class="exp">El <strong>menú principal</strong> sigue la estructura del enunciado: Inicio, Quiénes somos, Servicios, Blog (con el submenú Todas las entradas, Auditorías, Automatización y Actualidad) y Contacto. Está asignado a la ubicación "Menú principal" del tema Astra. He creado <strong>15 etiquetas</strong> y cada entrada lleva entre 4 y 5. Son conceptos más concretos que las categorías (SEO, rendimiento, accesibilidad…), para no repetir lo mismo en las dos taxonomías, y todas van en minúscula, salvo siglas y nombres propios.</div>
+<figure><img src="capturas/09_menu_navegacion.png"><figcaption>Captura 9 · Apariencia → Menús: estructura del menú principal con el submenú del Blog</figcaption></figure>
+</section>
+<section>
+<figure><img src="capturas/10_etiquetas.png"><figcaption>Captura 10 · Listado de etiquetas utilizadas en las entradas</figcaption></figure>
+<figure><img src="capturas/11_imagen_texto_alt.png"><figcaption>Captura 11 · Detalles de la imagen "Servicio de auditoría web" con su texto ALT descriptivo</figcaption></figure>
+</section>
+<section>
+<figure><img src="capturas/12_vista_lista_bloques_gutenberg.png"><figcaption>Captura 12 · Vista de lista de bloques en Gutenberg de la entrada "Tendencias de desarrollo web en 2026": párrafo, títulos H2, imágenes y párrafos</figcaption></figure>
+
+<!-- ================= SECCIÓN 4 ================= -->
+<h2 style="margin-top:8mm">Sección 4 · Breve explicación</h2>
+<h3>Configuración</h3>
+<p>Separo el contenido fijo en páginas (quiénes somos, servicios, contacto) y el que se publica con fecha en entradas del blog. Las categorías siguen los servicios de la empresa, para que cada artículo quede agrupado con el servicio del que habla.</p>
+<h3>Contenido</h3>
+<p>Cada entrada sigue el formato que pedía el enunciado: Novedades con tres novedades y conclusión, Top 5 con lista numerada y enlaces oficiales, Guía con cinco pasos, tabla comparativa y recomendaciones, y Tendencias con tres ejemplos ilustrados. Todas tienen imagen destacada.</p>
+<h3>Organización</h3>
+<p>El menú lleva al usuario a las secciones principales y, desde Blog, directamente a las categorías. Las etiquetas recogen temas transversales que aparecen en varias entradas, como rendimiento o auditoría, y los textos ALT hacen la web más accesible y ayudan al SEO de las imágenes.</p>
+</section>
+
+</body>
+</html>

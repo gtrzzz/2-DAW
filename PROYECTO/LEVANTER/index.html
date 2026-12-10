@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página web demo para comprobar paletas de colores</title>
+</head>
+<body>
+
+    <head>
+        <h1>levanter</h1>
+    </head>
+
+    <main>
+    <!--Varios css y botones que cambien de paleta -->
+    <link rel="stylesheet" href="paleta1.css" id="paleta1">
+    <link rel="stylesheet" href="paleta2.css" id="paleta2">
+    <link rel="stylesheet" href="paleta3.css" id="paleta3">
+
+    <button onclick="cambiarPaleta('paleta1')">Paleta 1</button>
+    <button onclick="cambiarPaleta('paleta2')">Paleta 2</button>
+    <button onclick="cambiarPaleta('paleta3')">Paleta 3</button>
+
+    <script>
+        function cambiarPaleta(paleta) {
+            // Lógica para cambiar la paleta de colores
+            document.getElementById('paleta1').disabled = (paleta !== 'paleta1');
+            document.getElementById('paleta2').disabled = (paleta !== 'paleta2');
+            document.getElementById('paleta3').disabled = (paleta !== 'paleta3');
+        }
+    </script>
+    </main>
+
+    <footer>
+        <p>© 2026 Levanter. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>
