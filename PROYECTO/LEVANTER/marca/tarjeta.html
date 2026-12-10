@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<!--
+    Levanter · Tarjeta de contacto (anverso y reverso)
+    Autor: Iván Gutiérrez Mateos
+
+    Tamaño estándar 85 × 55 mm. Todo se edita en el formulario: los cambios se
+    ven al momento, se guardan en el navegador y el código QR apunta a la web
+    que escribas. Se descarga en SVG (editable, con las fuentes dentro), en PNG
+    a 300 ppp o se imprime / guarda como PDF con el tamaño exacto.
+
+    Para cambiar los valores por defecto, edita DATOS_POR_DEFECTO en tarjeta.js.
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Levanter · Tarjeta de contacto</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0..1&display=block" rel="stylesheet">
+    <link rel="stylesheet" href="marca.css">
+    <!-- Generador de códigos QR -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+    <style>
+        .editor { display: grid; gap: 32px; }
+        @media (min-width: 1000px) { .editor { grid-template-columns: 320px 1fr; align-items: start; } }
+        .formulario { display: grid; gap: 16px; padding: 24px; border: 1px solid var(--c-borde); border-radius: 24px; background: var(--c-superficie); }
+        .campo label { display: block; margin-bottom: 4px; font-size: 14px; line-height: 20px; font-weight: 600; }
+        .campo small { display: block; margin-top: 4px; color: var(--c-texto-suave); font-size: 12px; line-height: 16px; }
+        .casilla { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; }
+        .acciones { display: flex; flex-wrap: wrap; gap: 8px; }
+        .caras { display: grid; gap: 24px; }
+        .cara h2 { margin-bottom: 8px; color: var(--c-texto-suave); font-size: 12px; line-height: 16px; text-transform: uppercase; letter-spacing: 0.06em; }
+        .cara svg { display: block; width: 100%; max-width: 680px; height: auto; border-radius: 12px; box-shadow: 0 16px 48px rgb(31 45 69 / 0.18); }
+
+        /* Impresión: una cara por página, al tamaño real de la tarjeta */
+        @page { size: 85mm 55mm; margin: 0; }
+        @media print {
+            body { background: none; }
+            .cabecera-herramienta, .formulario, .cara h2, .aviso-error { display: none !important; }
+            .contenido, .editor, .caras { display: block; max-width: none; padding: 0; margin: 0; }
+            .cara { break-after: page; }
+            .cara svg { width: 85mm; height: 55mm; max-width: none; border-radius: 0; box-shadow: none; }
+            .con-sangrado .cara svg { width: 91mm; height: 61mm; }
+        }
+    </style>
+    <style id="pagina-sangrado" media="print"></style>
+</head>
+<body>
+    <header class="cabecera-herramienta">
+        <div>
+            <h1>Tarjeta de contacto</h1>
+            <p>85 × 55 mm. Edita los datos y el QR se actualiza solo.</p>
+        </div>
+        <a class="volver" href="../index.html#marca">Volver a la web</a>
+    </header>
+
+    <main class="contenido">
+        <div class="editor">
+            <form class="formulario js-formulario" novalidate>
+                <div class="campo"><label for="nombre">Nombre</label><input type="text" id="nombre" name="nombre"></div>
+                <div class="campo"><label for="cargo">Cargo</label><input type="text" id="cargo" name="cargo"></div>
+                <div class="campo"><label for="telefono">Teléfono</label><input type="tel" id="telefono" name="telefono"><small>Si lo dejas vacío, la línea no sale.</small></div>
+                <div class="campo"><label for="correo">Correo</label><input type="email" id="correo" name="correo"></div>
+                <div class="campo">
+                    <label for="web">Web (a la que apunta el QR)</label>
+                    <input type="url" id="web" name="web" inputmode="url">
+                    <small>Escribe la dirección completa, con https://</small>
+                </div>
+                <div class="campo"><label for="ubicacion">Ubicación</label><input type="text" id="ubicacion" name="ubicacion"></div>
+                <div class="campo"><label for="eslogan">Eslogan del reverso</label><input type="text" id="eslogan" name="eslogan"></div>
+                <label class="casilla"><input type="checkbox" name="sangrado"> Sangrado de 3 mm (para imprenta)</label>
+                <p class="aviso-error js-error" role="alert" hidden></p>
+                <div class="acciones">
+                    <button type="button" class="boton js-svg" data-cara="anverso">SVG anverso</button>
+                    <button type="button" class="boton js-svg" data-cara="reverso">SVG reverso</button>
+                    <button type="button" class="boton boton--claro js-png">PNG 300 ppp</button>
+                    <button type="button" class="boton boton--claro js-imprimir">Imprimir o PDF</button>
+                    <button type="button" class="boton boton--claro js-restablecer">Restablecer</button>
+                </div>
+            </form>
+
+            <div class="caras">
+                <section class="cara"><h2>Anverso</h2><div class="js-anverso"></div></section>
+                <section class="cara"><h2>Reverso</h2><div class="js-reverso"></div></section>
+            </div>
+        </div>
+    </main>
+
+    <script src="marca.js"></script>
+    <script src="tarjeta.js"></script>
+    <script>
+        'use strict';
+
+        const CLAVE = CLAVE_TARJETA;
+        const form = document.querySelector('.js-formulario');
+        const error = document.querySelector('.js-error');
+
+        const cargarDatos = cargarDatosTarjeta;
+        function guardarDatos(d) {
+            try { localStorage.setItem(CLAVE, JSON.stringify(d)); } catch (e) { /* sin memoria, no pasa nada */ }
+        }
+
+        let caras = {};
+        function pintar() {
+            const d = Object.fromEntries(new FormData(form));
+            d.sangrado = form.sangrado.checked;
+            guardarDatos(d);
+            document.querySelector('.js-anverso').innerHTML = anverso(d);
+            document.querySelector('.js-reverso').innerHTML = reverso(d);
+            caras = {
+                anverso: document.querySelector('.js-anverso svg'),
+                reverso: document.querySelector('.js-reverso svg')
+            };
+            centrarLogo(caras.anverso);
+            document.body.classList.toggle('con-sangrado', d.sangrado);
+            // Tamaño de página de impresión según el sangrado
+            document.getElementById('pagina-sangrado').textContent = d.sangrado ? '@page { size: 91mm 61mm; margin: 0; }' : '';
+        }
+
+        function rellenar(d) {
+            Object.entries(d).forEach(([k, v]) => {
+                const campo = form.elements[k];
+                if (!campo) return;
+                if (campo.type === 'checkbox') campo.checked = v; else campo.value = v;
+            });
+        }
+
+        async function exportar(boton, tarea) {
+            boton.setAttribute('aria-busy', 'true');
+            error.hidden = true;
+            try { await tarea(); }
+            catch (e) {
+                error.hidden = false;
+                error.textContent = 'No se pudo exportar: hace falta conexión para incrustar las fuentes. Vuelve a intentarlo.';
+                console.error(e);
+            } finally { boton.removeAttribute('aria-busy'); }
+        }
+
+        // Eventos
+        form.addEventListener('input', pintar);
+        form.addEventListener('submit', e => e.preventDefault());
+        document.querySelectorAll('.js-svg').forEach(b => b.addEventListener('click', () => exportar(b, async () =>
+            descargar(`levanter-tarjeta-${b.dataset.cara}.svg`, await svgAutonomo(caras[b.dataset.cara])))));
+        document.querySelector('.js-png').addEventListener('click', e => exportar(e.currentTarget, async () => {
+            // 300 ppp: 85 mm ≈ 1004 px (91 mm con sangrado ≈ 1075 px)
+            const ancho = Math.round((caras.anverso.viewBox.baseVal.width / 25.4) * 300);
+            descargar('levanter-tarjeta-anverso.png', await aPNG(caras.anverso, ancho));
+            descargar('levanter-tarjeta-reverso.png', await aPNG(caras.reverso, ancho));
+        }));
+        document.querySelector('.js-imprimir').addEventListener('click', () => window.print());
+        document.querySelector('.js-restablecer').addEventListener('click', () => { rellenar(DATOS_POR_DEFECTO); pintar(); });
+
+        rellenar(cargarDatos());
+        fuentesListas().then(pintar);
+    </script>
+</body>
+</html>

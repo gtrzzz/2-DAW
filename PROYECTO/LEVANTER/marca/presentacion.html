@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<!--
+    Levanter · Presentación de marca: logos por colores y tarjeta de contacto
+    Autor: Iván Gutiérrez Mateos
+
+    Cinco láminas en proporción A4 apaisado:
+      1. Portada con el logo principal y el eslogan.
+      2. El logo en todas las combinaciones de color de la paleta D.
+      3. Logos por producto y avatares con la medusa.
+      4. Tarjeta de contacto, anverso y reverso.
+      5. Paleta y tipografías.
+    Al imprimir (o "Guardar como PDF") sale una lámina por página.
+    La tarjeta usa los datos guardados en tarjeta.html o los de por defecto.
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Levanter · Presentación de marca</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0..1&family=JetBrains+Mono:wght@400&display=block" rel="stylesheet">
+    <link rel="stylesheet" href="marca.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+    <style>
+        /* Cada lámina tiene proporción A4 apaisado (297 × 210) */
+        .laminas { display: grid; gap: 32px; max-width: 1152px; margin: 0 auto; padding: 0 16px 96px; }
+        .lamina {
+            position: relative;
+            aspect-ratio: 297 / 210;
+            overflow: hidden;
+            border-radius: 24px;
+            background: var(--c-fondo);
+            box-shadow: 0 16px 48px rgb(31 45 69 / 0.12);
+            container-type: inline-size;      /* las medidas internas van en cqw */
+        }
+        .lamina__dentro { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 5cqw 6cqw; }
+        .lamina__cabecera { display: flex; justify-content: space-between; align-items: baseline; gap: 2cqw; margin-bottom: 3cqw; }
+        .lamina__titulo { font: 400 3.2cqw/1.1 Fraunces, Georgia, serif; font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 72; letter-spacing: -0.02em; }
+        .lamina__num { color: var(--c-texto-suave); font: 1.2cqw/1 "JetBrains Mono", monospace; }
+
+        /* 1 · Portada */
+        .portada { background: #566F90; }
+        .portada__logo { position: absolute; left: 50%; top: 40%; width: 56cqw; transform: translate(-50%, -50%); }
+        .portada__eslogan {
+            position: absolute; left: 0; right: 0; top: 58%;
+            color: #A8E2E4; text-align: center;
+            font: 300 2cqw/1.3 Fraunces, Georgia, serif; font-variation-settings: "SOFT" 0, "opsz" 9; letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+        .portada__bahia { position: absolute; left: 0; right: 0; bottom: 0; }
+
+        /* 2 · Combinaciones (5 × 2) y 3 · productos */
+        .mosaico { flex: 1; display: grid; gap: 1.4cqw; grid-template-columns: repeat(5, 1fr); grid-auto-rows: 1fr; }
+        .mosaico--4 { grid-template-columns: repeat(4, 1fr); }
+        .baldosa { display: flex; flex-direction: column; gap: 0.8cqw; min-height: 0; }
+        .baldosa__vista { flex: 1; min-height: 0; display: grid; place-items: center; border-radius: 1.2cqw; overflow: hidden; background: #FFFFFF; box-shadow: inset 0 0 0 1px rgb(31 45 69 / 0.08); }
+        .baldosa__vista svg { width: 100%; height: 100%; }
+        .baldosa__vista--transparente {
+            background-color: #FFFFFF;
+            background-image: conic-gradient(#EEEAE3 25%, transparent 0 50%, #EEEAE3 0 75%, transparent 0);
+            background-size: 1.2cqw 1.2cqw;
+        }
+        .baldosa__vista--oscura { background: #1F2D45; }
+        .baldosa__vista--sin-fondo svg { width: 82%; }
+        .baldosa__nombre { font-size: 1.15cqw; line-height: 1.3; font-weight: 600; }
+        .baldosa__hex { color: var(--c-texto-suave); font: 0.95cqw/1.3 "JetBrains Mono", monospace; }
+        .subtitulo { margin: 2.4cqw 0 1.2cqw; color: var(--c-texto-suave); font-size: 1.15cqw; line-height: 1.3; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+        .fila-avatares { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.4cqw; }
+        .fila-avatares .baldosa__vista { aspect-ratio: 1; }
+
+        /* 4 · Tarjeta */
+        .mesa-tarjeta { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 4cqw; align-items: center; }
+        .tarjeta-cara { display: grid; gap: 1.2cqw; }
+        .tarjeta-cara svg { width: 100%; height: auto; border-radius: 0.8cqw; box-shadow: 0 1.6cqw 4cqw rgb(31 45 69 / 0.22); }
+        .tarjeta-cara:first-child svg { transform: rotate(-2deg); }
+        .tarjeta-cara:last-child svg { transform: rotate(1.5deg); }
+        .tarjeta-cara p { color: var(--c-texto-suave); font-size: 1.15cqw; line-height: 1.3; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; text-align: center; }
+        .pie-lamina { color: var(--c-texto-suave); font-size: 1.1cqw; line-height: 1.4; }
+
+        /* 5 · Paleta y tipografía */
+        .muestrario { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.4cqw; }
+        .color { display: grid; gap: 0.6cqw; }
+        .color i { display: block; aspect-ratio: 1 / 1.7; border-radius: 1.2cqw; border: 1px solid rgb(0 0 0 / 0.06); }
+        .color b { font-size: 1.2cqw; line-height: 1.3; }
+        .color span { color: var(--c-texto-suave); font: 1cqw/1.3 "JetBrains Mono", monospace; }
+        .tipos-lamina { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4cqw; margin-top: auto; }
+        .tipo-lamina { padding: 1.8cqw; border-radius: 1.2cqw; background: #FFFFFF; }
+        .tipo-lamina__muestra { font-size: 3.4cqw; line-height: 1.1; }
+        .tipo-lamina__nombre { margin-top: 0.8cqw; color: var(--c-texto-suave); font-size: 1.1cqw; line-height: 1.3; }
+
+        .acciones-presentacion { display: flex; gap: 8px; }
+
+        /* Impresión: una lámina por página A4 apaisada */
+        @page { size: A4 landscape; margin: 0; }
+        @media print {
+            body { background: #FFFFFF; }
+            .cabecera-herramienta { display: none; }
+            .laminas { display: block; max-width: none; padding: 0; }
+            .lamina { width: 297mm; height: 210mm; aspect-ratio: auto; border-radius: 0; box-shadow: none; break-after: page; }
+            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+    <header class="cabecera-herramienta">
+        <div>
+            <h1>Presentación de marca</h1>
+            <p>Logos por colores y tarjeta de contacto, en láminas A4 apaisadas.</p>
+        </div>
+        <div class="acciones-presentacion">
+            <button type="button" class="boton js-imprimir">Imprimir o PDF</button>
+            <a class="boton boton--claro" href="../index.html#marca">Volver a la web</a>
+        </div>
+    </header>
+
+    <main class="laminas">
+        <!-- 1 · Portada -->
+        <section class="lamina portada" aria-label="Portada">
+            <div class="portada__logo js-portada-logo"></div>
+            <p class="portada__eslogan js-eslogan"></p>
+            <div class="portada__bahia js-portada-bahia"></div>
+        </section>
+
+        <!-- 2 · Combinaciones de color -->
+        <section class="lamina" aria-labelledby="t2">
+            <div class="lamina__dentro">
+                <header class="lamina__cabecera"><h2 class="lamina__titulo" id="t2">El logo en color</h2><span class="lamina__num">02</span></header>
+                <div class="mosaico js-combinaciones"></div>
+            </div>
+        </section>
+
+        <!-- 3 · Productos y avatares -->
+        <section class="lamina" aria-labelledby="t3">
+            <div class="lamina__dentro">
+                <header class="lamina__cabecera"><h2 class="lamina__titulo" id="t3">Un lema para cada producto</h2><span class="lamina__num">03</span></header>
+                <div class="mosaico mosaico--4 js-productos"></div>
+                <p class="subtitulo">Avatar con la medusa · redes, app y favicon</p>
+                <div class="fila-avatares js-avatares"></div>
+            </div>
+        </section>
+
+        <!-- 4 · Tarjeta de contacto -->
+        <section class="lamina" aria-labelledby="t4">
+            <div class="lamina__dentro">
+                <header class="lamina__cabecera"><h2 class="lamina__titulo" id="t4">Tarjeta de contacto</h2><span class="lamina__num">04</span></header>
+                <div class="mesa-tarjeta">
+                    <figure class="tarjeta-cara" style="margin:0"><div class="js-anverso"></div><p>Anverso</p></figure>
+                    <figure class="tarjeta-cara" style="margin:0"><div class="js-reverso"></div><p>Reverso</p></figure>
+                </div>
+                <p class="pie-lamina">85 × 55 mm · El código QR lleva a <span class="js-web"></span></p>
+            </div>
+        </section>
+
+        <!-- 5 · Paleta y tipografía -->
+        <section class="lamina" aria-labelledby="t5">
+            <div class="lamina__dentro">
+                <header class="lamina__cabecera"><h2 class="lamina__titulo" id="t5">Paleta Bahía y tipografías</h2><span class="lamina__num">05</span></header>
+                <div class="muestrario js-muestrario"></div>
+                <div class="tipos-lamina">
+                    <div class="tipo-lamina">
+                        <p class="tipo-lamina__muestra" style="font-family:Fraunces;font-variation-settings:'SOFT' 100,'WONK' 1,'opsz' 144;letter-spacing:-0.04em">levanter</p>
+                        <p class="tipo-lamina__nombre">Fraunces · logo y nombre</p>
+                    </div>
+                    <div class="tipo-lamina">
+                        <p class="tipo-lamina__muestra">Aa Bb 123</p>
+                        <p class="tipo-lamina__nombre">DM Sans · textos y web</p>
+                    </div>
+                    <div class="tipo-lamina">
+                        <p class="tipo-lamina__muestra" style="font-family:'JetBrains Mono',monospace;font-size:2.6cqw">7,42 pH</p>
+                        <p class="tipo-lamina__nombre">JetBrains Mono · cifras del panel</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="marca.js"></script>
+    <script src="tarjeta.js"></script>
+    <script>
+        'use strict';
+
+        /** Crea una baldosa con un logo, su nombre y sus colores. */
+        function baldosa(contenedor, c, lineas, formato, texto) {
+            const b = document.createElement('figure');
+            b.className = 'baldosa';
+            b.style.margin = '0';
+            const extra = c.fondo ? '' : (c.vistaOscura ? ' baldosa__vista--oscura baldosa__vista--sin-fondo' : ' baldosa__vista--transparente baldosa__vista--sin-fondo');
+            b.innerHTML = `<div class="baldosa__vista${extra}"></div>
+                <figcaption><p class="baldosa__nombre">${texto || c.nombre}</p>
+                <p class="baldosa__hex">${c.fondo ? c.fondo + ' · ' : ''}${c.palabra}</p></figcaption>`;
+            contenedor.appendChild(b);
+            const vista = b.querySelector('.baldosa__vista');
+            // La baldosa toma el color de fondo del logo, así el logo entra entero sin recortes
+            if (c.fondo) vista.style.background = c.fondo;
+            return crearLogo(vista, { combinacion: c, lineas, formato });
+        }
+
+        const porId = id => COMBINACIONES.find(c => c.id === id);
+
+        function montar() {
+            // 1 · Portada: logo grande sin fondo (la lámina ya es azul bahía) y la bahía abajo
+            const principal = { ...porId('bahia'), fondo: null };
+            crearLogo(document.querySelector('.js-portada-logo'), { combinacion: principal, lineas: LEMAS[0].lineas });
+            document.querySelector('.js-eslogan').textContent = ESLOGAN;
+            document.querySelector('.js-portada-bahia').innerHTML =
+                `<svg viewBox="0 0 1000 220" preserveAspectRatio="xMidYMax slice" style="display:block;width:100%" aria-hidden="true">
+                    <circle cx="520" cy="${53 + 70}" r="40" fill="${COLORES.atardecer}"/>
+                    <path d="${PENON_PATH}" transform="translate(0 53)" fill="${COLORES.marBahia}"/>
+                </svg>`;
+
+            // 2 · Todas las combinaciones con el lema de marca
+            const comb = document.querySelector('.js-combinaciones');
+            COMBINACIONES.forEach(c => baldosa(comb, c, LEMAS[0].lineas, 'completo'));
+
+            // 3 · Un lema por producto (combinaciones distintas para que se vean opciones)
+            const prod = document.querySelector('.js-productos');
+            [['bahia', 'marca'], ['sal', 'aire'], ['noche', 'agua'], ['atardecer', 'panel']].forEach(([cid, lid]) => {
+                const lema = LEMAS.find(l => l.id === lid);
+                baldosa(prod, porId(cid), lema.lineas, 'completo', `${lema.nombre} · ${porId(cid).nombre}`);
+            });
+            const av = document.querySelector('.js-avatares');
+            ['bahia', 'noche', 'sal', 'atardecer', 'poniente', 'espuma'].forEach(id => baldosa(av, porId(id), [], 'avatar'));
+
+            // 4 · Tarjeta con los datos del editor
+            const d = { ...cargarDatosTarjeta(), sangrado: false };
+            document.querySelector('.js-anverso').innerHTML = anverso(d);
+            document.querySelector('.js-reverso').innerHTML = reverso(d);
+            centrarLogo(document.querySelector('.js-anverso svg'));
+            document.querySelector('.js-web').textContent = webVisible(d.web);
+
+            // 5 · Muestrario de la paleta
+            const nombres = [['Azul bahía', 'bahia'], ['Turquesa sal', 'sal'], ['Azul noche', 'noche'],
+                ['Espuma cálida', 'espuma'], ['Naranja atardecer', 'atardecer'], ['Oro de poniente', 'oro']];
+            document.querySelector('.js-muestrario').innerHTML = nombres.map(([n, k]) =>
+                `<div class="color"><i style="background:${COLORES[k]}"></i><b>${n}</b><span>${COLORES[k]}</span></div>`).join('');
+        }
+
+        document.querySelector('.js-imprimir').addEventListener('click', () => window.print());
+        fuentesListas().then(montar);
+    </script>
+</body>
+</html>

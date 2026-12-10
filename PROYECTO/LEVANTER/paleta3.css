@@ -1,0 +1,36 @@
+/*
+ * Levanter · Paleta C "Mediterráneo"
+ * Autor: Iván Gutiérrez Mateos
+ *
+ * Cálida y cercana: más "marca de aquí" que "empresa tecnológica".
+ */
+:root {
+    --c-fondo: #FAF7F2;          /* Cal */
+    --c-superficie: #FFFFFF;
+    --c-texto: #142850;          /* Cobalto oscurecido, para que se lea bien */
+    --c-texto-suave: #5B6478;
+    --c-principal: #1446A0;      /* Azul cobalto */
+    --c-sobre-principal: #FAF7F2;
+    --c-secundario: #7A8F5A;     /* Verde oliva */
+    --c-neutro: #9CC9E8;         /* Cielo de poniente */
+    --c-acento: #D9653B;         /* Terracota */
+    --c-borde: #E7E0D4;
+    --c-banda: #1446A0;
+    --c-sobre-banda: #FAF7F2;
+
+    /* En esta paleta el panel es claro, a juego con la cal */
+    --panel-fondo: #FFFFFF;
+    --panel-superficie: #FAF7F2;
+    --panel-texto: #142850;
+    --panel-suave: #5B6478;
+    --panel-borde: #E7E0D4;
+    --panel-acento: #1446A0;
+
+    /* Escena de la bahía (sol, roca, mar y medusa) */
+    --bahia-sol: #D9653B;
+    --bahia-roca: #0C2A63;
+    --bahia-mar: #1A4FAF;
+    --bahia-medusa: #9CC9E8;
+
+    color-scheme: light;
+}

@@ -1,38 +1,417 @@
 <!DOCTYPE html>
+<!--
+    Levanter · Prototipo de web para orientar el branding
+    Autor: Iván Gutiérrez Mateos (2º DAW, IES Kursaal)
+
+    No es la web final: sirve para comparar en contexto real las tres
+    paletas, los cuatro conceptos de logo y los eslóganes de la propuesta
+    de marca. La "mesa de marca" (abajo a la derecha) cambia las tres cosas.
+-->
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Página web demo para comprobar paletas de colores</title>
+    <title>Levanter · Sensores de aire y agua hechos en el Estrecho</title>
+    <meta name="description" content="Levanter mide el aire de tus aulas y el agua de tu piscina en tiempo real, con avisos claros en el móvil. Hecho en el Estrecho.">
+    <!-- Es un prototipo: que no lo indexen los buscadores -->
+    <meta name="robots" content="noindex, nofollow">
+    <meta property="og:title" content="Levanter · Lo que el levante trae, Levanter lo mide">
+    <meta property="og:description" content="Sensores de aire y agua para colegios y piscinas, hechos en el Estrecho.">
+
+    <!-- Favicon: concepto "Columnas de Hércules", el que mejor funciona en pequeño -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%230B2A4A'/%3E%3Crect x='11' y='10' width='6' height='26' rx='3' fill='%23F5F8FA'/%3E%3Crect x='31' y='10' width='6' height='26' rx='3' fill='%23F5F8FA'/%3E%3Cpath d='M15 31q4.5-5 9 0t9 0' fill='none' stroke='%2314B8C4' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+
+    <!-- Tipografías: DM Sans para textos y JetBrains Mono para las cifras del panel.
+         Coolvetica no está en Google Fonts: si la tienes instalada se usa con local(). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Fraunces (con los ejes SOFT y WONK) para el logo estilo "salt" del concepto 5 -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0..1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Iconos Phosphor -->
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+
+    <!-- Las cuatro paletas. Solo una está activa; el resto se desactiva desde JS -->
+    <link rel="stylesheet" href="paleta1.css" id="paleta1" disabled>
+    <link rel="stylesheet" href="paleta2.css" id="paleta2" disabled>
+    <link rel="stylesheet" href="paleta3.css" id="paleta3" disabled>
+    <link rel="stylesheet" href="paleta4.css" id="paleta4">
+    <script>
+        // Se ejecuta antes de pintar para no ver un parpadeo de la paleta por defecto
+        (function () {
+            var paleta = 'paleta4';
+            try { paleta = localStorage.getItem('levanter-paleta') || paleta; } catch (e) {}
+            ['paleta1', 'paleta2', 'paleta3', 'paleta4'].forEach(function (id) {
+                document.getElementById(id).disabled = (id !== paleta);
+            });
+        })();
+    </script>
+
+    <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-    <head>
-        <h1>levanter</h1>
-    </head>
+    <!-- ============ NAVEGACIÓN (isla flotante) ============ -->
+    <header class="cabecera">
+        <nav class="isla" aria-label="Principal">
+            <a href="#inicio" class="isla__logo js-logo" aria-label="Levanter, ir al inicio"></a>
+            <ul class="isla__enlaces">
+                <li><a href="#mide">Qué mide</a></li>
+                <li><a href="#como">Cómo funciona</a></li>
+                <li><a href="#quien">Para quién</a></li>
+                <li><a href="#marca">Marca</a></li>
+                <li><a href="#preguntas">Preguntas</a></li>
+            </ul>
+            <a href="#demo" class="boton boton--peq isla__cta">Pide una demo</a>
+            <button class="hamburguesa" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
+                <span></span><span></span>
+            </button>
+        </nav>
+        <!-- Menú de pantalla completa para móvil -->
+        <div class="menu-movil" id="menu-movil" hidden>
+            <ul>
+                <li><a href="#mide">Qué mide</a></li>
+                <li><a href="#como">Cómo funciona</a></li>
+                <li><a href="#quien">Para quién</a></li>
+                <li><a href="#marca">Marca</a></li>
+                <li><a href="#preguntas">Preguntas</a></li>
+                <li><a href="#demo" class="boton">Pide una demo</a></li>
+            </ul>
+        </div>
+    </header>
 
-    <main>
-    <!--Varios css y botones que cambien de paleta -->
-    <link rel="stylesheet" href="paleta1.css" id="paleta1">
-    <link rel="stylesheet" href="paleta2.css" id="paleta2">
-    <link rel="stylesheet" href="paleta3.css" id="paleta3">
+    <main id="contenido">
 
-    <button onclick="cambiarPaleta('paleta1')">Paleta 1</button>
-    <button onclick="cambiarPaleta('paleta2')">Paleta 2</button>
-    <button onclick="cambiarPaleta('paleta3')">Paleta 3</button>
+        <!-- ============ HERO ============ -->
+        <section class="hero contenedor" id="inicio">
+            <div class="hero__texto revelar">
+                <p class="etiqueta"><i class="ph ph-map-pin" aria-hidden="true"></i> Hecho en Algeciras, frente al Peñón</p>
+                <!-- El titular es el eslogan elegido en la mesa de marca -->
+                <h1 class="hero__titular js-eslogan">Lo que el levante trae, Levanter lo mide.</h1>
+                <p class="hero__sub">
+                    Sensores de aire y agua para colegios y piscinas.
+                    Ves el CO₂ de cada aula y el pH de tu piscina en el móvil,
+                    y te avisamos en cristiano cuando algo se sale de lo normal.
+                </p>
+                <div class="hero__acciones">
+                    <a href="#demo" class="boton">Pide una estación de prueba <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+                </div>
+                <p class="hero__prueba"><i class="ph ph-check-circle" aria-hidden="true"></i> Un mes de prueba sin compromiso. La instalas tú en 10 minutos.</p>
+            </div>
 
-    <script>
-        function cambiarPaleta(paleta) {
-            // Lógica para cambiar la paleta de colores
-            document.getElementById('paleta1').disabled = (paleta !== 'paleta1');
-            document.getElementById('paleta2').disabled = (paleta !== 'paleta2');
-            document.getElementById('paleta3').disabled = (paleta !== 'paleta3');
-        }
-    </script>
+            <!-- Panel de sensores simulado (los datos se mueven desde app.js) -->
+            <div class="panel revelar" aria-label="Ejemplo del panel de Levanter con datos simulados">
+                <div class="panel__cabecera">
+                    <div>
+                        <p class="panel__lugar">CEIP Mar del Sur · Piscina municipal</p>
+                        <p class="panel__vivo"><span class="punto-vivo" aria-hidden="true"></span> En directo · datos de ejemplo</p>
+                    </div>
+                    <button type="button" class="boton-panel js-simular" aria-pressed="false">
+                        <i class="ph ph-bell-ringing" aria-hidden="true"></i> Simular aviso
+                    </button>
+                </div>
+                <div class="panel__rejilla js-sensores">
+                    <!-- Esqueletos de carga: tienen la forma de las tarjetas reales -->
+                    <div class="sensor sensor--cargando"></div>
+                    <div class="sensor sensor--cargando"></div>
+                    <div class="sensor sensor--cargando"></div>
+                    <div class="sensor sensor--cargando"></div>
+                </div>
+                <!-- Aviso en lenguaje claro (tono de voz de la marca) -->
+                <div class="aviso js-aviso" role="status" aria-live="polite" hidden></div>
+            </div>
+        </section>
+
+        <!-- ============ QUÉ MIDE ============ -->
+        <section class="seccion contenedor" id="mide">
+            <header class="seccion__cabecera revelar">
+                <p class="etiqueta">Qué mide</p>
+                <h2>El aire de dentro y el agua de fuera, en una sola pantalla</h2>
+            </header>
+            <div class="dos-columnas">
+                <article class="tarjeta revelar">
+                    <span class="tarjeta__icono"><i class="ph ph-wind" aria-hidden="true"></i></span>
+                    <h3>Aire</h3>
+                    <ul class="lista-beneficios">
+                        <li><strong>Sabes cuándo ventilar.</strong> El CO₂ de cada aula avisa antes de que la clase se duerma.</li>
+                        <li><strong>Polvo y polen a la vista.</strong> Partículas PM2,5 para los días de levante y calima.</li>
+                        <li><strong>Temperatura y humedad.</strong> Para decidir con datos si se enciende el aire.</li>
+                    </ul>
+                </article>
+                <article class="tarjeta revelar">
+                    <span class="tarjeta__icono"><i class="ph ph-drop" aria-hidden="true"></i></span>
+                    <h3>Agua</h3>
+                    <ul class="lista-beneficios">
+                        <li><strong>pH y cloro sin tiras.</strong> Lecturas cada minuto en lugar de dos veces al día.</li>
+                        <li><strong>Registro para Sanidad.</strong> Exportas el histórico en PDF cuando te lo pidan.</li>
+                        <li><strong>Temperatura del vaso.</strong> Para ajustar la climatización y gastar menos.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- ============ ESLOGAN GRANDE + ESCENA DE LA BAHÍA ============
+             Las palabras se iluminan al hacer scroll. Debajo, el Peñón visto
+             desde la playa del Rinconcillo (Algeciras), con el sol detrás y
+             una medusa en el agua: lo que trae el viento y lo que lleva el mar. -->
+        <section class="banda" aria-label="Lema">
+            <p class="banda__texto js-palabras contenedor">
+                Lo que trae el viento y lo que lleva el agua.
+                Levanter lo mide, para que tú respires tranquilo.
+            </p>
+            <div class="bahia" role="img" aria-label="Silueta del Peñón de Gibraltar al atardecer, vista desde la playa del Rinconcillo, con una medusa en el agua">
+                <span class="bahia__sol"></span>
+                <span class="bahia__penon js-penon"></span>
+                <div class="bahia__mar">
+                    <span class="bahia__reflejo"></span>
+                    <span class="bahia__reflejo"></span>
+                    <span class="bahia__reflejo"></span>
+                    <span class="medusa medusa--bahia"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CÓMO FUNCIONA ============ -->
+        <section class="seccion contenedor" id="como">
+            <header class="seccion__cabecera revelar">
+                <p class="etiqueta">Cómo funciona</p>
+                <h2>De la caja al móvil en tres pasos</h2>
+            </header>
+            <ol class="pasos">
+                <li class="paso revelar">
+                    <span class="paso__num">1</span>
+                    <h3>Cuelgas la estación</h3>
+                    <p>En el aula, en el cuarto de máquinas o al borde del vaso. Va a la corriente o con batería de 8 meses.</p>
+                </li>
+                <li class="paso revelar">
+                    <span class="paso__num">2</span>
+                    <h3>La conectas al wifi</h3>
+                    <p>Escaneas el código QR de la pegatina y la estación aparece sola en tu panel.</p>
+                </li>
+                <li class="paso revelar">
+                    <span class="paso__num">3</span>
+                    <h3>Miras y te avisa</h3>
+                    <p>Consultas el panel cuando quieras. Si algo se sale de rango, te llega un aviso que se entiende.</p>
+                </li>
+            </ol>
+        </section>
+
+        <!-- ============ PARA QUIÉN ============ -->
+        <section class="seccion contenedor" id="quien">
+            <header class="seccion__cabecera revelar">
+                <p class="etiqueta">Para quién</p>
+                <h2>Pensado para quien cuida de mucha gente a la vez</h2>
+            </header>
+            <div class="tres-columnas">
+                <article class="tarjeta revelar">
+                    <span class="tarjeta__icono"><i class="ph ph-student" aria-hidden="true"></i></span>
+                    <h3>Colegios e institutos</h3>
+                    <p>Un sensor por aula y un semáforo en la sala de profesores. Ventilar deja de ser a ojo.</p>
+                </article>
+                <article class="tarjeta revelar">
+                    <span class="tarjeta__icono"><i class="ph ph-swimming-pool" aria-hidden="true"></i></span>
+                    <h3>Piscinas</h3>
+                    <p>Municipales, de comunidad o de hotel. El socorrista ve el pH y el cloro desde la silla.</p>
+                </article>
+                <article class="tarjeta revelar">
+                    <span class="tarjeta__icono"><i class="ph ph-buildings" aria-hidden="true"></i></span>
+                    <h3>Ayuntamientos</h3>
+                    <p>Todas las instalaciones del municipio en un mapa, con informes mensuales listos para el pleno.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ============ HOJA DE MARCA (solo en el prototipo) ============ -->
+        <section class="seccion contenedor marca" id="marca">
+            <header class="seccion__cabecera revelar">
+                <p class="etiqueta"><i class="ph ph-flask" aria-hidden="true"></i> Solo en el prototipo</p>
+                <h2>Hoja de marca</h2>
+                <p class="seccion__intro">Elegido: paleta D, logo 5 y "Lo que el levante trae, Levanter lo mide." El resto se queda para comparar.</p>
+                <p class="marca__enlaces">
+                    <a class="boton boton--peq" href="marca/logos.html"><i class="ph ph-shapes" aria-hidden="true"></i> Logos por colores</a>
+                    <a class="boton boton--peq" href="marca/tarjeta.html"><i class="ph ph-identification-card" aria-hidden="true"></i> Tarjeta de contacto</a>
+                    <a class="boton boton--peq" href="marca/presentacion.html"><i class="ph ph-presentation" aria-hidden="true"></i> Presentación de marca</a>
+                </p>
+            </header>
+
+            <h3 class="marca__titulo">Paletas</h3>
+            <div class="paletas js-paletas"></div>
+
+            <h3 class="marca__titulo">Colores de estado de los sensores</h3>
+            <p class="marca__nota">Fijos en todas las paletas, para que el color de marca nunca se confunda con una alerta.</p>
+            <div class="estados">
+                <div class="estado"><span class="estado__color" style="background:#22C55E"></span><span>Correcto<br><code>#22C55E</code></span></div>
+                <div class="estado"><span class="estado__color" style="background:#F5B400"></span><span>Precaución<br><code>#F5B400</code></span></div>
+                <div class="estado"><span class="estado__color" style="background:#EF4444"></span><span>Peligro<br><code>#EF4444</code></span></div>
+            </div>
+
+            <h3 class="marca__titulo">Logotipo</h3>
+            <div class="logos js-logos"></div>
+
+            <h3 class="marca__titulo">Eslogan</h3>
+            <div class="esloganes js-esloganes"></div>
+
+            <h3 class="marca__titulo">Ilustraciones</h3>
+            <p class="marca__nota">Guiños a Algeciras: el perfil del Peñón desde el Rinconcillo (calcado de la foto) y la medusa de la bahía. Se tiñen con la paleta.</p>
+            <div class="ilustraciones">
+                <figure class="ilustracion">
+                    <span class="ilustracion__penon js-penon"></span>
+                    <figcaption>El Peñón desde el Rinconcillo</figcaption>
+                </figure>
+                <figure class="ilustracion">
+                    <span class="medusa medusa--muestra"></span>
+                    <figcaption>Medusa de la bahía</figcaption>
+                </figure>
+            </div>
+
+            <h3 class="marca__titulo">Tipografía</h3>
+            <div class="tipos">
+                <div class="tipo">
+                    <p class="tipo__muestra tipo__muestra--titular">levanter</p>
+                    <p class="tipo__nombre">Coolvetica · logo y titulares</p>
+                    <p class="tipo__nota js-aviso-coolvetica"></p>
+                </div>
+                <div class="tipo">
+                    <p class="tipo__muestra tipo__muestra--serif">levanter</p>
+                    <p class="tipo__nombre">Fraunces · logo del concepto 5 (estilo salt)</p>
+                </div>
+                <div class="tipo">
+                    <p class="tipo__muestra">Tu piscina tiene el pH alto.</p>
+                    <p class="tipo__nombre">DM Sans · textos y web</p>
+                </div>
+                <div class="tipo">
+                    <p class="tipo__muestra tipo__muestra--mono">7,42 pH · 612 ppm</p>
+                    <p class="tipo__nombre">JetBrains Mono · cifras del panel</p>
+                </div>
+            </div>
+
+            <h3 class="marca__titulo">Tono de voz</h3>
+            <div class="tono">
+                <div class="tono__col tono__col--si">
+                    <p class="tono__cabecera"><i class="ph ph-check" aria-hidden="true"></i> Así sí</p>
+                    <p>“Tu piscina tiene el pH alto. Añade reductor y vuelve a mirar en 4 horas.”</p>
+                    <p>“El aula 2.ºB lleva 20 minutos sin ventilar. Abre una ventana un ratito.”</p>
+                </div>
+                <div class="tono__col tono__col--no">
+                    <p class="tono__cabecera"><i class="ph ph-x" aria-hidden="true"></i> Así no</p>
+                    <p>“Desviación del parámetro pH respecto al umbral configurado.”</p>
+                    <p>“ALERTA CRÍTICA: concentración de CO₂ fuera de rango.”</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ PREGUNTAS FRECUENTES ============ -->
+        <section class="seccion contenedor seccion--estrecha" id="preguntas">
+            <header class="seccion__cabecera revelar">
+                <p class="etiqueta">Preguntas</p>
+                <h2>Lo que nos suelen preguntar</h2>
+            </header>
+            <div class="faq revelar">
+                <details>
+                    <summary>¿Necesito obra o un técnico para instalarla?</summary>
+                    <p>No. La estación se cuelga con dos tornillos o con cinta de doble cara y se configura desde el móvil.</p>
+                </details>
+                <details>
+                    <summary>¿Qué pasa si se cae el wifi?</summary>
+                    <p>La estación guarda hasta 72 horas de lecturas y las sube cuando vuelve la conexión. No pierdes datos.</p>
+                </details>
+                <details>
+                    <summary>¿Sustituye a las mediciones manuales de la piscina?</summary>
+                    <p>Te ayuda a llevarlas al día, pero la normativa sanitaria sigue pidiendo controles manuales. Levanter los complementa y guarda el registro.</p>
+                </details>
+                <details>
+                    <summary>¿Cada cuánto hay que calibrar los sensores?</summary>
+                    <p>Los de aire, una vez al año. La sonda de pH, cada tres meses; el panel te recuerda cuándo toca.</p>
+                </details>
+                <details>
+                    <summary>¿Quién ve los datos?</summary>
+                    <p>Solo las personas que tú invites. Los datos se guardan en servidores en España.</p>
+                </details>
+                <details>
+                    <summary>¿Y si no me convence?</summary>
+                    <p>La estación de prueba es gratis durante un mes. Si no te encaja, la recogemos sin coste.</p>
+                </details>
+            </div>
+        </section>
+
+        <!-- ============ LLAMADA FINAL + FORMULARIO ============ -->
+        <section class="seccion contenedor" id="demo">
+            <div class="cta-final revelar">
+                <div class="cta-final__texto">
+                    <h2>Prueba Levanter un mes, gratis</h2>
+                    <p>Te dejamos una estación en tu centro y te enseñamos el panel en una videollamada de 20 minutos.</p>
+                </div>
+                <!-- novalidate: la validación la hace app.js con mensajes propios -->
+                <form class="formulario js-formulario" novalidate>
+                    <div class="campo">
+                        <label for="nombre">Tu nombre</label>
+                        <input id="nombre" name="nombre" type="text" autocomplete="name" required>
+                        <p class="campo__error" id="error-nombre"></p>
+                    </div>
+                    <div class="campo">
+                        <label for="correo">Correo</label>
+                        <input id="correo" name="correo" type="email" autocomplete="email" required>
+                        <p class="campo__error" id="error-correo"></p>
+                    </div>
+                    <div class="campo">
+                        <label for="centro">Tipo de centro</label>
+                        <select id="centro" name="centro" required>
+                            <option value="">Elige uno</option>
+                            <option>Colegio o instituto</option>
+                            <option>Piscina</option>
+                            <option>Ayuntamiento</option>
+                            <option>Otro</option>
+                        </select>
+                        <p class="campo__error" id="error-centro"></p>
+                    </div>
+                    <button type="submit" class="boton boton--ancho">Pide una estación de prueba</button>
+                    <p class="formulario__ok js-ok" role="status" hidden></p>
+                </form>
+            </div>
+        </section>
     </main>
 
-    <footer>
-        <p>© 2026 Levanter. Todos los derechos reservados.</p>
+    <!-- ============ PIE ============ -->
+    <footer class="pie">
+        <!-- El perfil del Peñón hace de línea de horizonte sobre el pie -->
+        <span class="pie__penon js-penon" aria-hidden="true"></span>
+        <div class="contenedor pie__dentro">
+            <div class="pie__marca">
+                <span class="js-logo"></span>
+                <p>Mide lo invisible. Hecho en Algeciras, con el Peñón enfrente.</p>
+            </div>
+            <ul class="pie__legal">
+                <!-- Páginas legales todavía sin redactar: se muestran desactivadas -->
+                <li><span aria-disabled="true" title="Pendiente">Aviso legal</span></li>
+                <li><span aria-disabled="true" title="Pendiente">Privacidad</span></li>
+                <li><span aria-disabled="true" title="Pendiente">Cookies</span></li>
+            </ul>
+            <p class="pie__autor">© 2026 Levanter · Prototipo de marca por Iván Gutiérrez Mateos</p>
+        </div>
     </footer>
+
+    <!-- ============ MESA DE MARCA (control del prototipo) ============ -->
+    <aside class="mesa" aria-label="Mesa de marca">
+        <button class="mesa__abrir" type="button" aria-expanded="true" aria-controls="mesa-contenido">
+            <i class="ph ph-palette" aria-hidden="true"></i> Mesa de marca
+        </button>
+        <div class="mesa__contenido" id="mesa-contenido">
+            <fieldset>
+                <legend>Paleta</legend>
+                <div class="mesa__opciones js-mesa-paletas"></div>
+            </fieldset>
+            <fieldset>
+                <legend>Logo</legend>
+                <div class="mesa__opciones js-mesa-logos"></div>
+            </fieldset>
+            <label class="mesa__eslogan">
+                <span>Eslogan</span>
+                <select class="js-mesa-eslogan"></select>
+            </label>
+        </div>
+    </aside>
+
+    <script src="app.js"></script>
 </body>
 </html>

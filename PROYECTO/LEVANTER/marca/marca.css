@@ -1,0 +1,118 @@
+/*
+ * Levanter · Estilos de las herramientas de marca (logos y tarjeta)
+ * Autor: Iván Gutiérrez Mateos
+ * Mismo sistema que la web: paleta D, escala de Tailwind, espaciados fijos.
+ */
+:root {
+    --c-fondo: #F6F3EE;
+    --c-superficie: #FFFFFF;
+    --c-texto: #1F2D45;
+    --c-texto-suave: #56657C;
+    --c-principal: #566F90;
+    --c-sobre-principal: #F6F3EE;
+    --c-secundario: #A8E2E4;
+    --c-borde: #E3DED5;
+    --muelle: cubic-bezier(0.32, 0.72, 0, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+    margin: 0;
+    background: var(--c-fondo);
+    color: var(--c-texto);
+    font: 400 16px/24px "DM Sans", system-ui, sans-serif;
+}
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--c-principal); outline-offset: 2px; }
+
+.cabecera-herramienta {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    max-width: 1152px; margin: 0 auto; padding: 32px 16px 24px;
+}
+.cabecera-herramienta h1 { font-size: 30px; line-height: 36px; font-weight: 600; letter-spacing: -0.02em; }
+.cabecera-herramienta p { margin-top: 4px; color: var(--c-texto-suave); }
+.volver { color: var(--c-texto-suave); font-size: 14px; line-height: 20px; text-decoration: none; }
+.volver:hover { color: var(--c-texto); }
+
+.contenido { max-width: 1152px; margin: 0 auto; padding: 0 16px 96px; }
+
+/* Barra de opciones */
+.opciones {
+    display: grid; gap: 16px;
+    padding: 24px; margin-bottom: 32px;
+    border: 1px solid var(--c-borde); border-radius: 24px;
+    background: var(--c-superficie);
+}
+@media (min-width: 900px) { .opciones { grid-template-columns: auto 1fr; align-items: start; column-gap: 32px; } }
+.opciones fieldset { margin: 0; padding: 0; border: 0; }
+.opciones legend, .etiqueta-campo {
+    margin-bottom: 8px; padding: 0;
+    color: var(--c-texto-suave); font-size: 12px; line-height: 16px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.06em;
+}
+.botonera { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip {
+    padding: 4px 12px;
+    border: 1px solid var(--c-borde); border-radius: 9999px;
+    background: transparent; color: var(--c-texto);
+    font: 500 14px/20px inherit; font-family: inherit;
+    cursor: pointer;
+    transition: background-color 700ms var(--muelle), border-color 700ms var(--muelle), transform 700ms var(--muelle);
+}
+.chip:hover { border-color: var(--c-principal); }
+.chip:active { transform: scale(0.98); }
+.chip[aria-pressed="true"] { background: var(--c-principal); border-color: var(--c-principal); color: var(--c-sobre-principal); }
+
+.lineas-lema { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+input[type="text"], input[type="email"], input[type="tel"], input[type="url"] {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--c-borde); border-radius: 12px;
+    background: var(--c-fondo); color: var(--c-texto);
+    font: 400 16px/24px "DM Sans", system-ui, sans-serif;
+}
+.lineas-lema input { width: 144px; }
+
+.boton {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 12px; border: 0; border-radius: 12px;
+    background: var(--c-principal); color: var(--c-sobre-principal);
+    font: 600 14px/20px "DM Sans", system-ui, sans-serif;
+    cursor: pointer; text-decoration: none;
+    transition: transform 700ms var(--muelle), opacity 700ms var(--muelle);
+}
+.boton:hover { transform: translateY(-2px); }
+.boton:active { transform: scale(0.98); }
+.boton[aria-busy="true"] { opacity: 0.6; cursor: progress; }
+.boton--claro { background: var(--c-fondo); color: var(--c-texto); border: 1px solid var(--c-borde); }
+
+/* Rejilla de logos */
+.rejilla { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.ficha { border: 1px solid var(--c-borde); border-radius: 24px; background: var(--c-superficie); padding: 8px; }
+/* radio interior 16 = 24 − 8 */
+.ficha__vista {
+    display: grid; place-items: center;
+    aspect-ratio: 16 / 10;
+    padding: 24px;
+    border-radius: 16px;
+    background: var(--c-fondo);
+}
+.ficha__vista svg { width: 100%; height: 100%; max-height: 100%; }
+/* Logos sin fondo: cuadros grises para que se note la transparencia */
+.ficha__vista--transparente {
+    background-color: #FFFFFF;
+    background-image: conic-gradient(#EEEAE3 25%, transparent 0 50%, #EEEAE3 0 75%, transparent 0);
+    background-size: 16px 16px;
+}
+.ficha__vista--oscura { background-color: #1F2D45; background-image: none; }
+.ficha__vista--avatar svg { width: auto; height: 100%; aspect-ratio: 1; border-radius: 16px; }
+.ficha__pie { display: grid; gap: 12px; padding: 16px; }
+.ficha__nombre { font-weight: 600; }
+.ficha__colores { display: flex; flex-wrap: wrap; gap: 8px; color: var(--c-texto-suave); font: 12px/16px "JetBrains Mono", ui-monospace, monospace; }
+.ficha__colores span { display: inline-flex; align-items: center; gap: 4px; }
+.ficha__colores i { width: 12px; height: 12px; border-radius: 4px; border: 1px solid rgb(0 0 0 / 0.12); }
+.ficha__acciones { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.aviso-error { margin-top: 8px; color: #B3261E; font-size: 14px; line-height: 20px; }
+.nota { color: var(--c-texto-suave); font-size: 14px; line-height: 20px; }

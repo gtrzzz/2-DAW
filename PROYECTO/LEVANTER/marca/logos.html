@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<!--
+    Levanter · Logos por colores
+    Autor: Iván Gutiérrez Mateos
+
+    Dibuja el logo 5 (levanter + lema apilado) en todas las combinaciones de la
+    paleta D y deja descargar cada una en SVG (con las fuentes dentro) o en PNG.
+    El lema se puede cambiar para hacer el logo de cada producto.
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Levanter · Logos por colores</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0..1&family=JetBrains+Mono:wght@400&display=block" rel="stylesheet">
+    <link rel="stylesheet" href="marca.css">
+</head>
+<body>
+    <header class="cabecera-herramienta">
+        <div>
+            <h1>Logos por colores</h1>
+            <p>Logo 5 con la paleta D. Elige el lema y el formato, y descarga el que necesites.</p>
+        </div>
+        <a class="volver" href="../index.html#marca">Volver a la web</a>
+    </header>
+
+    <main class="contenido">
+        <section class="opciones" aria-label="Opciones del logo">
+            <fieldset>
+                <legend>Formato</legend>
+                <div class="botonera js-formatos">
+                    <button type="button" class="chip" data-formato="completo">Completo</button>
+                    <button type="button" class="chip" data-formato="palabra">Solo palabra</button>
+                    <button type="button" class="chip" data-formato="avatar">Avatar medusa</button>
+                </div>
+            </fieldset>
+            <fieldset class="js-bloque-lema">
+                <legend>Lema (uno por producto)</legend>
+                <div class="botonera js-lemas"></div>
+                <!-- Las tres líneas se pueden escribir a mano -->
+                <div class="lineas-lema">
+                    <input type="text" id="linea1" class="js-linea" maxlength="14" aria-label="Línea 1 del lema">
+                    <input type="text" id="linea2" class="js-linea" maxlength="14" aria-label="Línea 2 del lema">
+                    <input type="text" id="linea3" class="js-linea" maxlength="14" aria-label="Línea 3 del lema">
+                </div>
+            </fieldset>
+        </section>
+
+        <p class="aviso-error js-error" role="alert" hidden></p>
+        <div class="rejilla js-rejilla" aria-live="polite"></div>
+    </main>
+
+    <script src="marca.js"></script>
+    <script>
+        'use strict';
+        // Estado de la página: formato y líneas del lema
+        const estado = { formato: 'completo', lineas: [...LEMAS[0].lineas] };
+        const rejilla = document.querySelector('.js-rejilla');
+        const campos = [...document.querySelectorAll('.js-linea')];
+        const error = document.querySelector('.js-error');
+
+        // Botones de lema predefinido
+        document.querySelector('.js-lemas').innerHTML = LEMAS.map(l =>
+            `<button type="button" class="chip" data-lema="${l.id}">${l.nombre}</button>`).join('');
+
+        function marcar() {
+            document.querySelectorAll('[data-formato]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.formato === estado.formato)));
+            const actual = LEMAS.find(l => l.lineas.join('|') === estado.lineas.join('|'));
+            document.querySelectorAll('[data-lema]').forEach(b => b.setAttribute('aria-pressed', String(actual && b.dataset.lema === actual.id)));
+            campos.forEach((c, i) => { if (document.activeElement !== c) c.value = estado.lineas[i] || ''; });
+            // El lema no se usa en "solo palabra" ni en el avatar
+            document.querySelector('.js-bloque-lema').disabled = estado.formato !== 'completo';
+        }
+
+        // Nombre de archivo: levanter-<lema>-<combinación>.<ext>
+        function nombreArchivo(c, ext) {
+            const lema = estado.formato === 'completo'
+                ? '-' + estado.lineas.join('-').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9-]+/g, '-')
+                : '';
+            return `levanter-${estado.formato}${lema}-${c.id}.${ext}`;
+        }
+
+        /** Pinta todas las combinaciones con el formato y lema actuales. */
+        function pintar() {
+            marcar();
+            rejilla.innerHTML = '';
+            COMBINACIONES.forEach(c => {
+                const ficha = document.createElement('article');
+                ficha.className = 'ficha';
+                const claseVista = c.fondo ? '' : (c.vistaOscura ? ' ficha__vista--oscura' : ' ficha__vista--transparente');
+                ficha.innerHTML = `
+                    <div class="ficha__vista${claseVista}${estado.formato === 'avatar' ? ' ficha__vista--avatar' : ''}"></div>
+                    <div class="ficha__pie">
+                        <h2 class="ficha__nombre">${c.nombre}</h2>
+                        <p class="ficha__colores">
+                            ${c.fondo ? `<span><i style="background:${c.fondo}"></i>fondo ${c.fondo}</span>` : '<span>sin fondo</span>'}
+                            <span><i style="background:${c.palabra}"></i>logo ${c.palabra}</span>
+                            ${estado.formato === 'completo' && c.lema !== c.palabra ? `<span><i style="background:${c.lema}"></i>lema ${c.lema}</span>` : ''}
+                        </p>
+                        <div class="ficha__acciones">
+                            <button type="button" class="boton js-svg">Descargar SVG</button>
+                            <button type="button" class="boton boton--claro js-png">PNG</button>
+                        </div>
+                    </div>`;
+                rejilla.appendChild(ficha);
+                const svg = crearLogo(ficha.querySelector('.ficha__vista'), { combinacion: c, lineas: estado.lineas, formato: estado.formato });
+
+                // Descargas (las fuentes se incrustan la primera vez, puede tardar un segundo)
+                ficha.querySelector('.js-svg').addEventListener('click', e => exportar(e.currentTarget, async () =>
+                    descargar(nombreArchivo(c, 'svg'), await svgAutonomo(svg))));
+                ficha.querySelector('.js-png').addEventListener('click', e => exportar(e.currentTarget, async () =>
+                    descargar(nombreArchivo(c, 'png'), await aPNG(svg, estado.formato === 'avatar' ? 1024 : 2400))));
+            });
+        }
+
+        /** Envuelve una exportación: marca el botón como ocupado y enseña el error si falla. */
+        async function exportar(boton, tarea) {
+            boton.setAttribute('aria-busy', 'true');
+            error.hidden = true;
+            try { await tarea(); }
+            catch (e) {
+                error.hidden = false;
+                error.textContent = 'No se pudo exportar: hace falta conexión para incrustar las fuentes. Vuelve a intentarlo.';
+                console.error(e);
+            } finally { boton.removeAttribute('aria-busy'); }
+        }
+
+        // Eventos de los controles
+        document.addEventListener('click', e => {
+            const f = e.target.closest('[data-formato]');
+            const l = e.target.closest('[data-lema]');
+            if (f) { estado.formato = f.dataset.formato; pintar(); }
+            if (l) { estado.lineas = [...LEMAS.find(x => x.id === l.dataset.lema).lineas]; pintar(); }
+        });
+        campos.forEach((c, i) => c.addEventListener('input', () => {
+            estado.lineas[i] = c.value.trim();
+            pintar();
+        }));
+
+        // Hay que esperar a la fuente para medir bien el ancho de "levanter"
+        fuentesListas().then(pintar);
+    </script>
+</body>
+</html>

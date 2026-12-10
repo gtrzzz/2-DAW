@@ -6,6 +6,13 @@
       "runtimeExecutable": "python3",
       "runtimeArgs": ["-m", "http.server", "8765", "--directory", "DISEÑO DE INTERFACES WEB/U2/Trabajo Bootstrap"],
       "port": 8765
+    },
+    {
+      "name": "levanter",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8790", "--directory", "proyecto/levanter"],
+      "port": 8790,
+      "autoPort": false
     }
   ]
 }

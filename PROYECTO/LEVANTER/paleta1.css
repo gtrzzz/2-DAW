@@ -1,7 +1,42 @@
-* {
-    background-color: #f5f8fa;
-    main-color: #0b2a4a;
-    secondary-color: #14b8c4;
-    color: #e8d9b5;
-    alert-color: #ff6b4a;
+/*
+ * Levanter · Paleta A "Estrecho"
+ * Autor: Iván Gutiérrez Mateos
+ *
+ * Sobria y de confianza: la más segura para colegios y ayuntamientos.
+ * El panel de sensores usa los colores de la paleta B (modo oscuro),
+ * que es la combinación recomendada en la propuesta de marca.
+ *
+ * Cada paleta solo define variables. estilos.css las usa todas,
+ * así que cambiar de paleta es activar un archivo y desactivar los otros.
+ */
+:root {
+    /* Marca */
+    --c-fondo: #F5F8FA;          /* Blanco espuma */
+    --c-superficie: #FFFFFF;
+    --c-texto: #0B2A4A;          /* Azul Estrecho: también sirve de texto */
+    --c-texto-suave: #4A6178;
+    --c-principal: #0B2A4A;      /* Azul Estrecho (mar profundo) */
+    --c-sobre-principal: #F5F8FA; /* Texto encima del color principal */
+    --c-secundario: #14B8C4;     /* Turquesa Atlántico (solo decoración, poco contraste como texto) */
+    --c-neutro: #E8D9B5;         /* Arena de Tarifa */
+    --c-acento: #FF6B4A;         /* Coral */
+    --c-borde: #DCE4EA;
+    --c-banda: #0B2A4A;          /* Fondo de la franja oscura (eslogan grande) */
+    --c-sobre-banda: #F5F8FA;
+
+    /* Panel de sensores: modo oscuro de la paleta B */
+    --panel-fondo: #0E1116;
+    --panel-superficie: #161B22;
+    --panel-texto: #E9EEF2;
+    --panel-suave: #9AA6B2;
+    --panel-borde: #252C36;
+    --panel-acento: #2EF2C2;
+
+    /* Escena de la bahía (sol, roca, mar y medusa) */
+    --bahia-sol: #FF6B4A;
+    --bahia-roca: #061A2F;
+    --bahia-mar: #0D3157;
+    --bahia-medusa: #14B8C4;
+
+    color-scheme: light;
 }

@@ -1,0 +1,36 @@
+/*
+ * Levanter · Paleta D "Bahía"
+ * Autor: Iván Gutiérrez Mateos
+ *
+ * Sacada de las referencias: el azul polvo y el turquesa claro del logo
+ * de "salt" y el atardecer sobre el Peñón visto desde el Rinconcillo.
+ */
+:root {
+    --c-fondo: #F6F3EE;          /* Espuma cálida */
+    --c-superficie: #FFFFFF;
+    --c-texto: #1F2D45;          /* Azul noche */
+    --c-texto-suave: #56657C;
+    --c-principal: #566F90;      /* Azul bahía (fondo de la referencia) */
+    --c-sobre-principal: #F6F3EE;
+    --c-secundario: #A8E2E4;     /* Turquesa sal (letras de la referencia) */
+    --c-neutro: #F4C27A;         /* Oro de poniente */
+    --c-acento: #E8673A;         /* Naranja atardecer */
+    --c-borde: #E3DED5;
+    --c-banda: #566F90;          /* La franja es la tarjeta de "salt": azul y turquesa */
+    --c-sobre-banda: #A8E2E4;
+
+    --panel-fondo: #18202E;
+    --panel-superficie: #212B3B;
+    --panel-texto: #EAF4F6;
+    --panel-suave: #A3B3C6;
+    --panel-borde: #2E3A4D;
+    --panel-acento: #A8E2E4;
+
+    /* Escena de la bahía (sol, roca, mar y medusa) */
+    --bahia-sol: #E8673A;
+    --bahia-roca: #2A3B55;
+    --bahia-mar: #4D6584;
+    --bahia-medusa: #A8E2E4;
+
+    color-scheme: light;
+}

@@ -1,0 +1,35 @@
+/*
+ * Levanter · Paleta B "Levante eléctrico"
+ * Autor: Iván Gutiérrez Mateos
+ *
+ * Oscura, tecnológica y moderna. Pensada sobre todo como modo oscuro del panel web.
+ */
+:root {
+    --c-fondo: #0E1116;          /* Noche */
+    --c-superficie: #161B22;
+    --c-texto: #E9EEF2;          /* Niebla */
+    --c-texto-suave: #9AA6B2;
+    --c-principal: #2EF2C2;      /* Verde agua eléctrico */
+    --c-sobre-principal: #0E1116;
+    --c-secundario: #6EC8FF;     /* Azul cielo */
+    --c-neutro: #E9EEF2;         /* Niebla */
+    --c-acento: #FFB020;         /* Ámbar */
+    --c-borde: #252C36;
+    --c-banda: #161B22;
+    --c-sobre-banda: #E9EEF2;
+
+    --panel-fondo: #0E1116;
+    --panel-superficie: #161B22;
+    --panel-texto: #E9EEF2;
+    --panel-suave: #9AA6B2;
+    --panel-borde: #2A323D;
+    --panel-acento: #2EF2C2;
+
+    /* Escena de la bahía (sol, roca, mar y medusa) */
+    --bahia-sol: #FFB020;
+    --bahia-roca: #07090C;
+    --bahia-mar: #1C232D;
+    --bahia-medusa: #2EF2C2;
+
+    color-scheme: dark;
+}
