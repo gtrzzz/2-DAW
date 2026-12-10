@@ -34,36 +34,67 @@
   .pb { break-before: page; }
   .small { font-size: 8.5pt; color: #555; }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0..1&family=JetBrains+Mono&display=block">
 <style>
   .logo-row { display: flex; align-items: center; gap: 14pt; margin: 4pt 0 8pt; }
   .figure { text-align: center; margin: 6pt 0 8pt; break-inside: avoid; }
   .figure .cap { font-size: 8.5pt; color: #555; margin-top: 2pt; }
-  .flyer { break-before: page; border: 1.5pt solid #1F3864; border-radius: 10pt; overflow: hidden; height: 25.3cm; display: flex; flex-direction: column; }
-  .flyer .top { background: linear-gradient(135deg, #1F3864, #2E9CCA); color: #fff; padding: 16pt 18pt 14pt; }
-  .flyer .top .claim { font-size: 21pt; font-weight: 700; line-height: 1.15; margin: 10pt 0 4pt; }
-  .flyer .top .subc { font-size: 11pt; opacity: .95; }
-  .flyer .mid { padding: 12pt 18pt; flex: 1; }
+  .flyer { break-before: page; border-radius: 10pt; overflow: hidden; height: 25.3cm; display: flex; flex-direction: column; border: 1pt solid #E3DED5; }
+  .flyer .top { background: #566F90; color: #F6F3EE; padding: 18pt 20pt 0; position: relative; }
+  .flyer .top .claim { font-family: Fraunces, Georgia, serif; font-variation-settings: "SOFT" 100, "opsz" 72; font-size: 22pt; font-weight: 500; line-height: 1.12; margin: 10pt 0 5pt; color: #F6F3EE; }
+  .flyer .top .subc { font-size: 10.8pt; color: #A8E2E4; max-width: 78%; }
+  .flyer .top .penon { display: block; width: calc(100% + 40pt); margin: 4pt -20pt 0; }
+  .flyer .mid { padding: 10pt 20pt; flex: 1; background: #F6F3EE; }
+  .flyer h3 { font-family: Fraunces, Georgia, serif; font-variation-settings: "SOFT" 100, "opsz" 72; font-weight: 500; font-size: 13pt; color: #1F2D45; }
   .flyer .grid { display: flex; gap: 8pt; margin: 6pt 0 10pt; }
-  .flyer .card { flex: 1; border: 1pt solid #2E9CCA; border-radius: 8pt; padding: 8pt; text-align: center; }
-  .flyer .card .nm { font-weight: 700; color: #1F3864; font-size: 12pt; }
-  .flyer .card .pr { font-size: 22pt; font-weight: 700; color: #2E9CCA; margin: 2pt 0; }
-  .flyer .card .ds { font-size: 8.8pt; color: #333; }
-  .flyer ul { columns: 2; column-gap: 16pt; font-size: 11pt; list-style: none; padding-left: 0; } .flyer li { margin-bottom: 4pt; text-align: left; break-inside: avoid; } .flyer li::before { content: "✓ "; color: #2E9CCA; font-weight: 700; } .steps { display: flex; gap: 8pt; margin: 10pt 0 4pt; } .step { flex: 1; background: #F3F7FB; border-radius: 8pt; padding: 8pt; font-size: 9.8pt; } .step b.n { display: inline-block; width: 18pt; height: 18pt; line-height: 18pt; border-radius: 50%; background: #1F3864; color: #fff; text-align: center; margin-right: 4pt; }
-  .flyer .offer { background: #FFF4D6; border: 1pt dashed #C9A227; border-radius: 6pt; padding: 7pt 10pt; font-size: 10.5pt; margin: 8pt 0; text-align: center; }
-  .flyer .bot { background: #F3F7FB; padding: 10pt 18pt; font-size: 10pt; display: flex; justify-content: space-between; align-items: center; border-top: 1pt solid #cdd; }
+  .flyer .card { flex: 1; background: #fff; border: 1pt solid #E3DED5; border-radius: 8pt; padding: 8pt; text-align: center; }
+  .flyer .card.dest { border: 1.6pt solid #566F90; }
+  .flyer .card .nm { font-weight: 600; color: #1F2D45; font-size: 11.5pt; }
+  .flyer .card .pr { font-family: Fraunces, Georgia, serif; font-variation-settings: "SOFT" 100, "opsz" 144; font-size: 25pt; color: #566F90; margin: 1pt 0; }
+  .flyer .card .ds { font-size: 8.6pt; color: #56657C; }
+  .flyer .card .lz { display: inline-block; margin-top: 4pt; background: #E8673A; color: #fff; border-radius: 99pt; padding: 1pt 7pt; font-size: 8.4pt; font-weight: 600; }
+  .flyer ul { columns: 2; column-gap: 16pt; font-size: 10.6pt; list-style: none; padding-left: 0; } .flyer li { margin-bottom: 4pt; text-align: left; break-inside: avoid; } .flyer li::before { content: "✓ "; color: #566F90; font-weight: 700; } .steps { display: flex; gap: 8pt; margin: 8pt 0 4pt; } .step { flex: 1; background: #fff; border-radius: 8pt; padding: 8pt; font-size: 9.4pt; } .step b.n { display: inline-block; width: 17pt; height: 17pt; line-height: 17pt; border-radius: 50%; background: #566F90; color: #F6F3EE; text-align: center; margin-right: 4pt; }
+  .flyer .offer { background: #FBE8C9; border: 1pt dashed #E8673A; border-radius: 6pt; padding: 7pt 10pt; font-size: 10.2pt; margin: 8pt 0; text-align: center; }
+  .flyer .eslogan { font-family: Fraunces, Georgia, serif; font-variation-settings: "SOFT" 100, "opsz" 72; font-size: 14pt; color: #566F90; text-align: center; margin-top: 10pt; }
+  .flyer .bot { background: #1F2D45; color: #F6F3EE; padding: 10pt 20pt; font-size: 9.6pt; display: flex; justify-content: space-between; align-items: center; }
+  .flyer .bot b { color: #A8E2E4; }
   .bizcards { display: flex; gap: 14pt; justify-content: center; margin: 8pt 0; break-inside: avoid; }
-  .bc { width: 8.5cm; height: 5.5cm; border: .8pt solid #999; border-radius: 6pt; overflow: hidden; position: relative; box-shadow: 0 1pt 3pt rgba(0,0,0,.15); }
-  .bc.front { background: linear-gradient(135deg, #1F3864, #2E9CCA); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; }
-  .bc.back { background: #fff; padding: 12pt 14pt; font-size: 9pt; color: #222; }
-  .bc.back .who { font-size: 12pt; font-weight: 700; color: #1F3864; }
-  .bc.back .role { color: #2E9CCA; font-size: 9pt; margin-bottom: 8pt; }
-  .bc.back .ln { margin: 2.5pt 0; }
-  .bc.back .stripe { position: absolute; left: 0; right: 0; bottom: 0; height: 6pt; background: linear-gradient(90deg, #1F3864, #2E9CCA); }
+  .bizcards svg { width: 8.5cm; height: 5.5cm; border-radius: 5pt; box-shadow: 0 1pt 4pt rgba(31,45,69,.25); }
+
+  /* ===== Marca Levanter: paleta D "Bahía" ===== */
+  body { font-family: "DM Sans", Calibri, Arial, sans-serif; font-size: 9.6pt; color: #1F2D45; }
+  h1 { color: #1F2D45; margin-bottom: 4pt; }
+  .sub { color: #566F90; }
+  .meta { border-top-color: #566F90; }
+  h2 { color: #1F2D45; border-bottom-color: #566F90; font-family: Fraunces, Georgia, serif; font-weight: 500; font-variation-settings: "SOFT" 100, "opsz" 72; font-size: 14pt; }
+  h3 { color: #566F90; }
+  .box { background: #F6F3EE; border-left-color: #566F90; }
+  .lv-palabra { font-family: Fraunces, Georgia, serif; font-weight: 400; font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144; letter-spacing: -0.04em; }
+  .lv-lema { font-family: Fraunces, Georgia, serif; font-weight: 300; font-variation-settings: "SOFT" 0, "WONK" 0, "opsz" 9; letter-spacing: 0.06em; }
+  .lv-nombre { font-family: Fraunces, Georgia, serif; font-weight: 450; font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 72; letter-spacing: -0.01em; }
+  .lv-texto { font-family: "DM Sans", system-ui, sans-serif; }
+  .marca-fila { display: flex; gap: 10pt; align-items: center; justify-content: center; margin: 6pt 0 2pt; break-inside: avoid; }
+  .marca-fila svg { display: block; border-radius: 4pt; }
+  .swatches { display: flex; gap: 5pt; margin: 4pt 0 2pt; break-inside: avoid; }
+  .sw { flex: 1; border: .6pt solid #E3DED5; border-radius: 4pt; overflow: hidden; font-size: 7.6pt; line-height: 1.25; }
+  .sw i { display: block; height: 22pt; }
+  .sw span { display: block; padding: 3pt 4pt; }
+  .sw code { font-family: "JetBrains Mono", Menlo, monospace; font-size: 7pt; color: #56657C; }
+  .tipos { display: flex; gap: 8pt; margin: 4pt 0; break-inside: avoid; }
+  .tipos div { flex: 1; background: #F6F3EE; border-radius: 4pt; padding: 5pt 7pt; font-size: 8.4pt; }
+  .tipos b.m { display: block; font-size: 15pt; font-weight: 400; color: #1F2D45; line-height: 1.2; }
 </style>
 </head>
 <body>
 
-<h1>LEVANTER</h1>
+<h1 aria-label="Levanter"><svg height="62" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="levanter, Mide lo invisible" viewBox="-9.88 -107.88 418.14 143.26">
+        
+        <rect class="lv-fondo" fill="none" x="-9.88" y="-107.88" width="418.14" height="143.26"/>
+        <g class="lv-contenido">
+        <text class="lv-palabra" x="0" y="0" font-size="100" fill="#1F2D45">levanter</text>
+        <text class="lv-lema" font-size="17" fill="#566F90"><tspan x="304.4114990234375" y="-42">MIDE</tspan><tspan x="304.4114990234375" y="-21">LO</tspan><tspan x="304.4114990234375" y="0">INVISIBLE</tspan></text>
+    </g>
+    </svg></h1>
 <p class="sub">Tarea 4 — El marketing</p>
 <div class="meta"><b>Autor:</b> Iván Gutiérrez Mateos &nbsp;·&nbsp; <b>Ciclo:</b> 2º Desarrollo de Aplicaciones Web Y &nbsp;·&nbsp; <b>Profesora:</b> Carmen Amado García &nbsp;·&nbsp; <b>Fecha:</b> diciembre de 2026</div>
 
@@ -72,9 +103,9 @@
   <div><span class="t">1. Estrategia de posicionamiento calidad-precio</span><span class="d"></span><span class="n">1</span></div>
   <div><span class="t">2. El producto: niveles, ciclo de vida, marca y estrategias</span><span class="d"></span><span class="n">2</span></div>
   <div><span class="t">3. Estrategia de precios</span><span class="d"></span><span class="n">3</span></div>
-  <div><span class="t">4. Promoción</span><span class="d"></span><span class="n">3</span></div>
-  <div><span class="t">5. Distribución y plan de atención al cliente</span><span class="d"></span><span class="n">4</span></div>
-  <div><span class="t">6. Plan de empresa: El marketing</span><span class="d"></span><span class="n">5</span></div>
+  <div><span class="t">4. Promoción</span><span class="d"></span><span class="n">4</span></div>
+  <div><span class="t">5. Distribución y plan de atención al cliente</span><span class="d"></span><span class="n">5</span></div>
+  <div><span class="t">6. Plan de empresa: El marketing</span><span class="d"></span><span class="n">6</span></div>
   <div><span class="t">Anexo: folleto publicitario</span><span class="d"></span><span class="n">7</span></div>
 </div>
 
@@ -88,16 +119,16 @@
 </ul>
 <div class="figure">
 <svg width="410" height="242" viewBox="0 0 560 330" xmlns="http://www.w3.org/2000/svg" font-family="Calibri, Arial, sans-serif">
-  <rect x="60" y="15" width="480" height="270" fill="#F8FAFD" stroke="#cfd8e3"/>
+  <rect x="60" y="15" width="480" height="270" fill="#F6F3EE" stroke="#cfd8e3"/>
   <line x1="300" y1="15" x2="300" y2="285" stroke="#b8c4d2" stroke-dasharray="4 4"/>
   <line x1="60" y1="150" x2="540" y2="150" stroke="#b8c4d2" stroke-dasharray="4 4"/>
-  <line x1="60" y1="285" x2="545" y2="285" stroke="#1F3864" stroke-width="1.6"/>
-  <polygon points="545,281 553,285 545,289" fill="#1F3864"/>
-  <line x1="60" y1="285" x2="60" y2="8" stroke="#1F3864" stroke-width="1.6"/>
-  <polygon points="56,10 60,2 64,10" fill="#1F3864"/>
-  <text x="300" y="306" text-anchor="middle" font-size="12" fill="#1F3864" font-weight="bold">PRECIO →</text>
+  <line x1="60" y1="285" x2="545" y2="285" stroke="#1F2D45" stroke-width="1.6"/>
+  <polygon points="545,281 553,285 545,289" fill="#1F2D45"/>
+  <line x1="60" y1="285" x2="60" y2="8" stroke="#1F2D45" stroke-width="1.6"/>
+  <polygon points="56,10 60,2 64,10" fill="#1F2D45"/>
+  <text x="300" y="306" text-anchor="middle" font-size="12" fill="#1F2D45" font-weight="bold">PRECIO →</text>
   <text x="70" y="300" font-size="10" fill="#555">Bajo</text><text x="510" y="300" font-size="10" fill="#555">Alto</text>
-  <text x="22" y="150" font-size="12" fill="#1F3864" font-weight="bold" transform="rotate(-90 22 150)" text-anchor="middle">CALIDAD →</text>
+  <text x="22" y="150" font-size="12" fill="#1F2D45" font-weight="bold" transform="rotate(-90 22 150)" text-anchor="middle">CALIDAD →</text>
   <text x="44" y="280" font-size="10" fill="#555" transform="rotate(-90 44 280)">Baja</text>
   <text x="44" y="40" font-size="10" fill="#555" transform="rotate(-90 44 40)">Alta</text>
   <text x="180" y="30" text-anchor="middle" font-size="9.5" fill="#7a8899" font-style="italic">Ganga (hueco libre)</text>
@@ -114,9 +145,9 @@
     <circle cx="105" cy="250" r="6" fill="#8a9bb0"/><text x="114" y="254">Tiras reactivas</text>
     <circle cx="120" cy="178" r="6" fill="#8a9bb0"/><text x="129" y="182">Montaje casero (DIY)</text>
   </g>
-  <circle cx="205" cy="78" r="11" fill="#2E9CCA" stroke="#1F3864" stroke-width="2"/>
-  <text x="222" y="75" font-size="13" font-weight="bold" fill="#1F3864">LEVANTER</text>
-  <text x="222" y="89" font-size="9.5" fill="#1F3864">99–149 € · agua + aire</text>
+  <circle cx="205" cy="78" r="11" fill="#E8673A" stroke="#1F2D45" stroke-width="2"/>
+  <text x="222" y="76" font-size="17" class="lv-palabra" fill="#1F2D45">levanter</text>
+  <text x="222" y="90" font-size="9.5" fill="#566F90">99–149 € · agua + aire</text>
 </svg>
 <div class="cap">Figura 1. Mapa de posicionamiento calidad-precio de Levanter frente a la competencia (posiciones aproximadas).</div>
 </div>
@@ -128,7 +159,7 @@
   <li><b>b) Producto formal:</b>
     <ul>
       <li><b>Cantidad y calidad:</b> una estación por punto de medida, en tres configuraciones: <i>Aula</i> (aire), <i>Piscina</i> (agua + aire) y <i>Completo</i> (todos los sensores). Calidad media-alta con calibración individual.</li>
-      <li><b>Diseño y envase:</b> caja estanca IP65 en blanco con el logotipo, cabezal sumergible en tubo azul, protector solar para los sensores de aire. Se entrega en una caja de cartón reciclado con guía rápida ilustrada y código QR para la instalación.</li>
+      <li><b>Diseño y envase:</b> caja estanca IP65 en blanco espuma con el logotipo en azul bahía, cabezal sumergible en tubo azul, protector solar para los sensores de aire. Se entrega en una caja de cartón reciclado con guía rápida ilustrada y código QR para la instalación.</li>
       <li><b>Marca:</b> Levanter (ver apartado 4º).</li>
       <li><b>Características técnicas:</b> ESP32 con Wi-Fi; temperatura, pH, sólidos disueltos y turbidez del agua; temperatura, humedad, presión, CO₂ equivalente, compuestos volátiles y partículas PM2.5/PM10 del aire; lectura cada pocos segundos; alimentación USB de 5 V. No caduca, pero la sonda de pH tiene una vida útil de 12–18 meses y se sustituye fácilmente.</li>
       <li><b>Servicio añadido:</b> panel web gratuito (tiempo real y 30 días de histórico) con alertas básicas.</li>
@@ -145,23 +176,74 @@
 <h3>4º) Estrategias de producto</h3>
 <ul>
   <li><b>a) Diferenciación:</b> único equipo asequible que mide agua y aire a la vez; sin cuotas obligatorias; datos propiedad del cliente y exportables; diseño modular y reparable; informes listos para inspección sanitaria; soporte local en persona.</li>
-  <li><b>b) Marca:</b> el nombre <b>Levanter</b> es el viento de levante del Estrecho de Gibraltar, que une el aire y el mar. El logotipo combina un círculo (una gota y un sensor) con <b>tres líneas de viento</b> arriba y <b>una ola</b> abajo, en azul marino y azul turquesa.</li>
+  <li><b>b) Marca:</b> el nombre <b>Levanter</b> es el viento de levante del Estrecho de Gibraltar, que une el aire y el mar, y la identidad visual es un guiño a <b>Algeciras y al Campo de Gibraltar</b>. El logotipo es la palabra <b>«levanter» en minúsculas</b> con una serif suave (Fraunces), cercana y nada fría, con un <b>lema apilado</b> a la derecha en versalitas: <i>MIDE / LO / INVISIBLE</i>, porque Levanter mide lo que no se ve: lo que trae el viento y lo que lleva el agua. Se completa con un <b>avatar de una medusa</b> (redes sociales, app y favicon) y con la <b>silueta del Peñón</b> al atardecer vista desde la playa del Rinconcillo, que aparece en la tarjeta, el folleto y la web.</li>
 </ul>
-<div class="logo-row">
-<svg width="300" height="90" viewBox="0 0 300 90" xmlns="http://www.w3.org/2000/svg" font-family="Calibri, Arial, sans-serif">
-  <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F3864"/><stop offset="1" stop-color="#2E9CCA"/></linearGradient></defs>
-  <circle cx="45" cy="45" r="38" fill="url(#lg)"/>
-  <path d="M20 30 Q34 24 48 30 T70 30" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-  <path d="M24 39 Q36 34 48 39 T66 38" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".85"/>
-  <path d="M30 47 Q40 43 50 47" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".7"/>
-  <path d="M9 60 Q20 51 31 60 T53 60 T75 60 Q79 57 82 58 L80 66 Q66 82 45 83 Q22 82 10 66 Z" fill="#fff" opacity=".95"/>
-  <path d="M14 66 Q25 58 36 66 T58 66 T78 64" stroke="#2E9CCA" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-  <text x="96" y="47" font-size="31" font-weight="bold" fill="#1F3864" letter-spacing="1.5">LEVANTER</text>
-  <text x="98" y="66" font-size="11.5" fill="#2E9CCA" letter-spacing=".6">WATER &amp; AIR MONITORING</text>
-</svg>
-<div style="flex:1"><p style="margin:0"><b>Eslogan:</b> <i>«Levanter. Tu agua y tu aire, siempre bajo control.»</i></p><p class="small" style="margin:3pt 0 0">Variante para redes: <i>«Mide lo que respiras. Cuida lo que bañas.»</i></p></div>
+<div class="marca-fila"><svg height="86" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="levanter, Mide lo invisible" viewBox="-92.63 -190.63 583.63 308.75">
+        
+        <rect class="lv-fondo" fill="#566F90" x="-92.63" y="-190.63" width="583.63" height="308.75"/>
+        <g class="lv-contenido">
+        <text class="lv-palabra" x="0" y="0" font-size="100" fill="#A8E2E4">levanter</text>
+        <text class="lv-lema" font-size="17" fill="#A8E2E4"><tspan x="304.4114990234375" y="-42">MIDE</tspan><tspan x="304.4114990234375" y="-21">LO</tspan><tspan x="304.4114990234375" y="0">INVISIBLE</tspan></text>
+    </g>
+    </svg><svg height="86" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="levanter, Mide lo invisible" viewBox="-92.63 -190.63 583.63 308.75">
+        
+        <rect class="lv-fondo" fill="#1F2D45" x="-92.63" y="-190.63" width="583.63" height="308.75"/>
+        <g class="lv-contenido">
+        <text class="lv-palabra" x="0" y="0" font-size="100" fill="#F6F3EE">levanter</text>
+        <text class="lv-lema" font-size="17" fill="#A8E2E4"><tspan x="304.4114990234375" y="-42">MIDE</tspan><tspan x="304.4114990234375" y="-21">LO</tspan><tspan x="304.4114990234375" y="0">INVISIBLE</tspan></text>
+    </g>
+    </svg><svg height="86" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Avatar de Levanter: medusa">
+            
+            <rect width="512" height="512" fill="#566F90"/>
+            <mask id="lv7" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+                <image href="PROYECTO/LEVANTER/img/medusa.png" x="147.99306759098786" y="66" width="216.01386481802427" height="380"/>
+            </mask>
+            <rect width="512" height="512" fill="#A8E2E4" mask="url(#lv7)"/></svg></div>
+<p class="small" style="text-align:center;margin:2pt 0 4pt">Figura 2. Logotipo principal (fondo azul bahía), versión sobre azul noche y avatar de la medusa.</p>
+<ul style="list-style:none;padding-left:15pt">
+  <li><b>Eslogan:</b> <i>«Lo que el levante trae, Levanter lo mide.»</i> El lema corto <i>«Mide lo invisible»</i> acompaña al logotipo y <b>cambia para cada producto</b>, manteniendo siempre la misma palabra:</li>
+</ul>
+<div class="marca-fila"><svg height="44" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="levanter, El aire de tu aula" viewBox="-9.88 -107.88 396.3 143.26">
+        
+        <rect class="lv-fondo" fill="none" x="-9.88" y="-107.88" width="396.3" height="143.26"/>
+        <g class="lv-contenido">
+        <text class="lv-palabra" x="0" y="0" font-size="100" fill="#1F2D45">levanter</text>
+        <text class="lv-lema" font-size="17" fill="#566F90"><tspan x="304.4114990234375" y="-42">EL AIRE</tspan><tspan x="304.4114990234375" y="-21">DE TU</tspan><tspan x="304.4114990234375" y="0">AULA</tspan></text>
+    </g>
+    </svg><svg height="44" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="levanter, El agua de tu piscina" viewBox="-9.88 -107.88 404.61 143.26">
+        
+        <rect class="lv-fondo" fill="none" x="-9.88" y="-107.88" width="404.61" height="143.26"/>
+        <g class="lv-contenido">
+        <text class="lv-palabra" x="0" y="0" font-size="100" fill="#1F2D45">levanter</text>
+        <text class="lv-lema" font-size="17" fill="#566F90"><tspan x="304.4114990234375" y="-42">EL AGUA</tspan><tspan x="304.4114990234375" y="-21">DE TU</tspan><tspan x="304.4114990234375" y="0">PISCINA</tspan></text>
+    </g>
+    </svg><svg height="44" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="levanter, Tus datos en vivo" viewBox="-9.88 -107.88 402.15 143.26">
+        
+        <rect class="lv-fondo" fill="none" x="-9.88" y="-107.88" width="402.15" height="143.26"/>
+        <g class="lv-contenido">
+        <text class="lv-palabra" x="0" y="0" font-size="100" fill="#1F2D45">levanter</text>
+        <text class="lv-lema" font-size="17" fill="#566F90"><tspan x="304.4114990234375" y="-42">TUS</tspan><tspan x="304.4114990234375" y="-21">DATOS</tspan><tspan x="304.4114990234375" y="0">EN VIVO</tspan></text>
+    </g>
+    </svg></div>
+<p class="small" style="text-align:center;margin:2pt 0 4pt">Figura 3. Lemas por producto: Kit Aula (aire), Kit Piscina (agua) y panel web.</p>
+<ul style="list-style:none;padding-left:15pt">
+  <li><b>Colores (paleta «Bahía»):</b> salen del atardecer sobre el Peñón y del mar de la bahía. Las alertas de los sensores usan siempre tres <b>colores de estado fijos</b> (verde, ámbar y rojo), distintos de los de marca, para que un aviso nunca se confunda con la decoración.</li>
+</ul>
+<div class="swatches">
+  <div class="sw"><i style="background:#566F90"></i><span><b>Azul bahía</b><br><code>#566F90</code></span></div>
+  <div class="sw"><i style="background:#A8E2E4"></i><span><b>Turquesa sal</b><br><code>#A8E2E4</code></span></div>
+  <div class="sw"><i style="background:#1F2D45"></i><span><b>Azul noche</b><br><code>#1F2D45</code></span></div>
+  <div class="sw"><i style="background:#F6F3EE"></i><span><b>Espuma</b><br><code>#F6F3EE</code></span></div>
+  <div class="sw"><i style="background:#E8673A"></i><span><b>Atardecer</b><br><code>#E8673A</code></span></div>
+  <div class="sw"><i style="background:#F4C27A"></i><span><b>Oro de poniente</b><br><code>#F4C27A</code></span></div>
+  <div class="sw"><i style="background:linear-gradient(90deg,#22C55E 33%,#F5B400 33% 66%,#EF4444 66%)"></i><span><b>Estados</b><br><code>ok · aviso · peligro</code></span></div>
 </div>
-<p class="small" style="text-align:center;margin-top:-4pt">Figura 2. Logotipo de Levanter: líneas de viento (aire) sobre una ola (agua).</p>
+<div class="tipos">
+  <div><b class="m lv-palabra">levanter</b>Fraunces: logotipo, nombres y titulares.</div>
+  <div><b class="m" style="font-family:'DM Sans';font-weight:600">Aa Bb 123</b>DM Sans: textos, web y panel.</div>
+  <div><b class="m" style="font-family:'JetBrains Mono'">7,42 pH</b>JetBrains Mono: lecturas de los sensores.</div>
+</div>
+<p class="small" style="text-align:center;margin:2pt 0 6pt">Figura 4. Paleta de color y tipografías de la marca. El tono de voz es cercano, claro y sin alarmismo («Tu piscina tiene el pH alto»).</p>
 <ul>
   <li><b>c) Servicios adicionales:</b> instalación y puesta en marcha, recalibración anual, alertas por Telegram o correo, informes PDF mensuales para la inspección sanitaria o el consejo escolar, y talleres de IoT y calidad del aire para el alumnado.</li>
   <li><b>d) Alargamiento de la vida del producto:</b> no aplica todavía (fase de introducción), pero el diseño modular permitirá alargarla: nuevos sensores enchufables (cloro libre, ruido, radón), versión con batería y placa solar, conexión LoRaWAN para zonas sin Wi-Fi y alertas predictivas con inteligencia artificial, todo actualizable sin cambiar la estación.</li>
@@ -185,46 +267,48 @@
   <li><b>a) Medios adecuados:</b> no los medios masivos (televisión, radio nacional) por su coste. Sí: <b>página web propia</b> con tienda online y demo del panel en vivo; <b>redes sociales</b> (Instagram y TikTok con vídeos cortos de instalación y datos reales; LinkedIn para ayuntamientos y empresas); <b>mailing</b> a colegios, AMPAS y administradores de fincas de la provincia; <b>buzoneo</b> selectivo en urbanizaciones con piscina comunitaria; posicionamiento en Google (SEO y anuncios locales); y prensa y radio local (Europa Sur, radios comarcales) con notas de prensa sobre las instalaciones piloto.</li>
   <li><b>b) Folleto publicitario:</b> se incluye al final del documento (anexo), en una sola página, con productos, precios, oferta de lanzamiento y contacto.</li>
 </ul>
-<div style="break-inside: avoid; page-break-inside: avoid;"><ul style="margin-bottom:2pt"><li><b>c) Tarjeta de visita:</b></li></ul>
-<div class="bizcards">
-  <div class="bc front">
-    <svg width="240" height="72" viewBox="0 0 300 90" xmlns="http://www.w3.org/2000/svg" font-family="Calibri, Arial, sans-serif">
-      <circle cx="45" cy="45" r="38" fill="#fff" opacity=".15"/><circle cx="45" cy="45" r="38" fill="none" stroke="#fff" stroke-width="2"/>
-      <path d="M20 30 Q34 24 48 30 T70 30" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-      <path d="M24 39 Q36 34 48 39 T66 38" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".85"/>
-      <path d="M30 47 Q40 43 50 47" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".7"/>
-      <path d="M14 64 Q25 56 36 64 T58 64 T78 62" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <text x="96" y="47" font-size="31" font-weight="bold" fill="#fff" letter-spacing="1.5">LEVANTER</text>
-      <text x="98" y="66" font-size="11.5" fill="#fff" letter-spacing=".6" opacity=".9">WATER &amp; AIR MONITORING</text>
-    </svg>
-    <div style="font-size:9pt;margin-top:6pt;font-style:italic;opacity:.95">Tu agua y tu aire, siempre bajo control.</div>
-  </div>
-  <div class="bc back">
-    <div class="who">Iván Gutiérrez Mateos</div>
-    <div class="role">Fundador · Ingeniería y ventas</div>
-    <div class="ln">☎ 600 123 456 (también WhatsApp)</div>
-    <div class="ln">✉ hola@levanter-monitor.es</div>
-    <div class="ln">🌐 www.levanter-monitor.es</div>
-    <div class="ln">📍 Algeciras (Cádiz) · Campo de Gibraltar</div>
-    <div class="stripe"></div>
-  </div>
-</div>
-<p class="small" style="text-align:center;margin-top:-2pt">Figura 3. Tarjeta de visita (anverso y reverso). Teléfono, correo y web son de ejemplo.</p></div>
+<div style="break-inside: avoid; page-break-inside: avoid;"><ul style="margin-bottom:2pt"><li><b>c) Tarjeta de visita:</b> tamaño estándar de 85 × 55 mm. El anverso lleva el logotipo sobre azul bahía con el Peñón y el sol del atardecer; el reverso, los datos de contacto y un <b>código QR que lleva a la web</b>. Los datos se editan en una plantilla y se puede imprimir con sangrado de 3 mm para imprenta.</li></ul>
+<div class="bizcards"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 85 55" role="img" aria-label="Anverso de la tarjeta de Levanter">
+        
+        <rect x="0" y="0" width="85" height="55" fill="#566F90"/>
+        <circle cx="44.2" cy="46.755" r="3.4" fill="#E8673A"/>
+        <path d="M0 167 L0 160 L30 155 L40 140 L52 130 L62 121 L72 98 L84 80 L100 70 L125 66 L145 68 L165 77 L190 83 L208 93 L230 89 L255 81 L300 81 L350 80 L385 76 L415 76 L440 86 L465 89 L500 79 L530 73 L550 71 L575 73 L615 76 L640 77 L665 92 L700 110 L730 130 L760 138 L790 143 L840 148 L900 150 L960 154 L1000 157 L1000 167 Z" transform="translate(0 40.805) scale(0.085)" fill="#4D6584"/>
+        <g class="js-centrar" transform="translate(16.61 27.70)"><g class="lv-contenido">
+        <text class="lv-palabra" x="0" y="0" font-size="13" fill="#A8E2E4">levanter</text>
+        <text class="lv-lema" font-size="2.21" fill="#A8E2E4"><tspan x="39.57161361694336" y="-5.46">MIDE</tspan><tspan x="39.57161361694336" y="-2.73">LO</tspan><tspan x="39.57161361694336" y="0">INVISIBLE</tspan></text>
+    </g></g>
+    </svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 85 55" role="img" aria-label="Reverso de la tarjeta de Levanter">
+        
+        <rect x="0" y="0" width="85" height="55" fill="#F6F3EE"/>
+        <text class="lv-nombre" x="6" y="12" font-size="4.4" fill="#1F2D45">Iván Gutiérrez Mateos</text>
+        <text class="lv-texto" x="6" y="16.6" font-size="2.5" font-weight="500" fill="#56657C">Fundador</text>
+        <circle cx="6.6" cy="30.15" r="0.55" fill="#566F90"/>
+                <text class="lv-texto" x="8.4" y="31" font-size="2.45" fill="#1F2D45">hola@levanter.es</text><circle cx="6.6" cy="34.449999999999996" r="0.55" fill="#566F90"/>
+                <text class="lv-texto" x="8.4" y="35.3" font-size="2.45" fill="#1F2D45">levanter.es</text><circle cx="6.6" cy="38.75" r="0.55" fill="#566F90"/>
+                <text class="lv-texto" x="8.4" y="39.6" font-size="2.45" fill="#1F2D45">Algeciras, Cádiz</text>
+        <rect x="58.5" y="5" width="21" height="21" rx="2" fill="#FFFFFF"/>
+        <path d="M0.000 0.000h0.680v0.680h-0.680zM0.680 0.000h0.680v0.680h-0.680zM1.360 0.000h0.680v0.680h-0.680zM2.040 0.000h0.680v0.680h-0.680zM2.720 0.000h0.680v0.680h-0.680zM3.400 0.000h0.680v0.680h-0.680zM4.080 0.000h0.680v0.680h-0.680zM5.440 0.000h0.680v0.680h-0.680zM10.880 0.000h0.680v0.680h-0.680zM12.240 0.000h0.680v0.680h-0.680zM12.920 0.000h0.680v0.680h-0.680zM13.600 0.000h0.680v0.680h-0.680zM14.280 0.000h0.680v0.680h-0.680zM14.960 0.000h0.680v0.680h-0.680zM15.640 0.000h0.680v0.680h-0.680zM16.320 0.000h0.680v0.680h-0.680zM0.000 0.680h0.680v0.680h-0.680zM4.080 0.680h0.680v0.680h-0.680zM5.440 0.680h0.680v0.680h-0.680zM6.800 0.680h0.680v0.680h-0.680zM12.240 0.680h0.680v0.680h-0.680zM16.320 0.680h0.680v0.680h-0.680zM0.000 1.360h0.680v0.680h-0.680zM1.360 1.360h0.680v0.680h-0.680zM2.040 1.360h0.680v0.680h-0.680zM2.720 1.360h0.680v0.680h-0.680zM4.080 1.360h0.680v0.680h-0.680zM6.800 1.360h0.680v0.680h-0.680zM8.840 1.360h0.680v0.680h-0.680zM9.520 1.360h0.680v0.680h-0.680zM10.200 1.360h0.680v0.680h-0.680zM12.240 1.360h0.680v0.680h-0.680zM13.600 1.360h0.680v0.680h-0.680zM14.280 1.360h0.680v0.680h-0.680zM14.960 1.360h0.680v0.680h-0.680zM16.320 1.360h0.680v0.680h-0.680zM0.000 2.040h0.680v0.680h-0.680zM1.360 2.040h0.680v0.680h-0.680zM2.040 2.040h0.680v0.680h-0.680zM2.720 2.040h0.680v0.680h-0.680zM4.080 2.040h0.680v0.680h-0.680zM5.440 2.040h0.680v0.680h-0.680zM8.160 2.040h0.680v0.680h-0.680zM8.840 2.040h0.680v0.680h-0.680zM9.520 2.040h0.680v0.680h-0.680zM12.240 2.040h0.680v0.680h-0.680zM13.600 2.040h0.680v0.680h-0.680zM14.280 2.040h0.680v0.680h-0.680zM14.960 2.040h0.680v0.680h-0.680zM16.320 2.040h0.680v0.680h-0.680zM0.000 2.720h0.680v0.680h-0.680zM1.360 2.720h0.680v0.680h-0.680zM2.040 2.720h0.680v0.680h-0.680zM2.720 2.720h0.680v0.680h-0.680zM4.080 2.720h0.680v0.680h-0.680zM6.120 2.720h0.680v0.680h-0.680zM6.800 2.720h0.680v0.680h-0.680zM10.200 2.720h0.680v0.680h-0.680zM12.240 2.720h0.680v0.680h-0.680zM13.600 2.720h0.680v0.680h-0.680zM14.280 2.720h0.680v0.680h-0.680zM14.960 2.720h0.680v0.680h-0.680zM16.320 2.720h0.680v0.680h-0.680zM0.000 3.400h0.680v0.680h-0.680zM4.080 3.400h0.680v0.680h-0.680zM6.800 3.400h0.680v0.680h-0.680zM8.160 3.400h0.680v0.680h-0.680zM10.880 3.400h0.680v0.680h-0.680zM12.240 3.400h0.680v0.680h-0.680zM16.320 3.400h0.680v0.680h-0.680zM0.000 4.080h0.680v0.680h-0.680zM0.680 4.080h0.680v0.680h-0.680zM1.360 4.080h0.680v0.680h-0.680zM2.040 4.080h0.680v0.680h-0.680zM2.720 4.080h0.680v0.680h-0.680zM3.400 4.080h0.680v0.680h-0.680zM4.080 4.080h0.680v0.680h-0.680zM5.440 4.080h0.680v0.680h-0.680zM6.800 4.080h0.680v0.680h-0.680zM8.160 4.080h0.680v0.680h-0.680zM9.520 4.080h0.680v0.680h-0.680zM10.880 4.080h0.680v0.680h-0.680zM12.240 4.080h0.680v0.680h-0.680zM12.920 4.080h0.680v0.680h-0.680zM13.600 4.080h0.680v0.680h-0.680zM14.280 4.080h0.680v0.680h-0.680zM14.960 4.080h0.680v0.680h-0.680zM15.640 4.080h0.680v0.680h-0.680zM16.320 4.080h0.680v0.680h-0.680zM5.440 4.760h0.680v0.680h-0.680zM6.800 4.760h0.680v0.680h-0.680zM7.480 4.760h0.680v0.680h-0.680zM10.200 4.760h0.680v0.680h-0.680zM0.000 5.440h0.680v0.680h-0.680zM1.360 5.440h0.680v0.680h-0.680zM2.040 5.440h0.680v0.680h-0.680zM3.400 5.440h0.680v0.680h-0.680zM4.080 5.440h0.680v0.680h-0.680zM4.760 5.440h0.680v0.680h-0.680zM8.840 5.440h0.680v0.680h-0.680zM12.240 5.440h0.680v0.680h-0.680zM14.280 5.440h0.680v0.680h-0.680zM15.640 5.440h0.680v0.680h-0.680zM16.320 5.440h0.680v0.680h-0.680zM0.000 6.120h0.680v0.680h-0.680zM0.680 6.120h0.680v0.680h-0.680zM1.360 6.120h0.680v0.680h-0.680zM2.040 6.120h0.680v0.680h-0.680zM3.400 6.120h0.680v0.680h-0.680zM5.440 6.120h0.680v0.680h-0.680zM6.120 6.120h0.680v0.680h-0.680zM7.480 6.120h0.680v0.680h-0.680zM8.840 6.120h0.680v0.680h-0.680zM10.880 6.120h0.680v0.680h-0.680zM12.920 6.120h0.680v0.680h-0.680zM15.640 6.120h0.680v0.680h-0.680zM0.000 6.800h0.680v0.680h-0.680zM1.360 6.800h0.680v0.680h-0.680zM2.040 6.800h0.680v0.680h-0.680zM2.720 6.800h0.680v0.680h-0.680zM3.400 6.800h0.680v0.680h-0.680zM4.080 6.800h0.680v0.680h-0.680zM4.760 6.800h0.680v0.680h-0.680zM7.480 6.800h0.680v0.680h-0.680zM8.840 6.800h0.680v0.680h-0.680zM10.880 6.800h0.680v0.680h-0.680zM13.600 6.800h0.680v0.680h-0.680zM0.000 7.480h0.680v0.680h-0.680zM1.360 7.480h0.680v0.680h-0.680zM2.040 7.480h0.680v0.680h-0.680zM2.720 7.480h0.680v0.680h-0.680zM3.400 7.480h0.680v0.680h-0.680zM6.800 7.480h0.680v0.680h-0.680zM8.160 7.480h0.680v0.680h-0.680zM11.560 7.480h0.680v0.680h-0.680zM13.600 7.480h0.680v0.680h-0.680zM14.280 7.480h0.680v0.680h-0.680zM14.960 7.480h0.680v0.680h-0.680zM0.680 8.160h0.680v0.680h-0.680zM2.720 8.160h0.680v0.680h-0.680zM3.400 8.160h0.680v0.680h-0.680zM4.080 8.160h0.680v0.680h-0.680zM4.760 8.160h0.680v0.680h-0.680zM5.440 8.160h0.680v0.680h-0.680zM7.480 8.160h0.680v0.680h-0.680zM8.160 8.160h0.680v0.680h-0.680zM9.520 8.160h0.680v0.680h-0.680zM10.200 8.160h0.680v0.680h-0.680zM11.560 8.160h0.680v0.680h-0.680zM12.240 8.160h0.680v0.680h-0.680zM13.600 8.160h0.680v0.680h-0.680zM14.960 8.160h0.680v0.680h-0.680zM15.640 8.160h0.680v0.680h-0.680zM16.320 8.160h0.680v0.680h-0.680zM3.400 8.840h0.680v0.680h-0.680zM4.760 8.840h0.680v0.680h-0.680zM7.480 8.840h0.680v0.680h-0.680zM8.160 8.840h0.680v0.680h-0.680zM9.520 8.840h0.680v0.680h-0.680zM10.200 8.840h0.680v0.680h-0.680zM10.880 8.840h0.680v0.680h-0.680zM12.240 8.840h0.680v0.680h-0.680zM12.920 8.840h0.680v0.680h-0.680zM13.600 8.840h0.680v0.680h-0.680zM16.320 8.840h0.680v0.680h-0.680zM0.680 9.520h0.680v0.680h-0.680zM2.040 9.520h0.680v0.680h-0.680zM2.720 9.520h0.680v0.680h-0.680zM4.080 9.520h0.680v0.680h-0.680zM6.120 9.520h0.680v0.680h-0.680zM6.800 9.520h0.680v0.680h-0.680zM7.480 9.520h0.680v0.680h-0.680zM8.840 9.520h0.680v0.680h-0.680zM10.880 9.520h0.680v0.680h-0.680zM11.560 9.520h0.680v0.680h-0.680zM13.600 9.520h0.680v0.680h-0.680zM14.960 9.520h0.680v0.680h-0.680zM15.640 9.520h0.680v0.680h-0.680zM0.000 10.200h0.680v0.680h-0.680zM2.040 10.200h0.680v0.680h-0.680zM2.720 10.200h0.680v0.680h-0.680zM3.400 10.200h0.680v0.680h-0.680zM4.760 10.200h0.680v0.680h-0.680zM7.480 10.200h0.680v0.680h-0.680zM9.520 10.200h0.680v0.680h-0.680zM10.200 10.200h0.680v0.680h-0.680zM10.880 10.200h0.680v0.680h-0.680zM12.920 10.200h0.680v0.680h-0.680zM13.600 10.200h0.680v0.680h-0.680zM16.320 10.200h0.680v0.680h-0.680zM1.360 10.880h0.680v0.680h-0.680zM2.040 10.880h0.680v0.680h-0.680zM3.400 10.880h0.680v0.680h-0.680zM4.080 10.880h0.680v0.680h-0.680zM5.440 10.880h0.680v0.680h-0.680zM6.120 10.880h0.680v0.680h-0.680zM8.160 10.880h0.680v0.680h-0.680zM9.520 10.880h0.680v0.680h-0.680zM10.880 10.880h0.680v0.680h-0.680zM11.560 10.880h0.680v0.680h-0.680zM12.240 10.880h0.680v0.680h-0.680zM12.920 10.880h0.680v0.680h-0.680zM13.600 10.880h0.680v0.680h-0.680zM14.280 10.880h0.680v0.680h-0.680zM14.960 10.880h0.680v0.680h-0.680zM15.640 10.880h0.680v0.680h-0.680zM16.320 10.880h0.680v0.680h-0.680zM5.440 11.560h0.680v0.680h-0.680zM6.120 11.560h0.680v0.680h-0.680zM6.800 11.560h0.680v0.680h-0.680zM9.520 11.560h0.680v0.680h-0.680zM10.200 11.560h0.680v0.680h-0.680zM10.880 11.560h0.680v0.680h-0.680zM13.600 11.560h0.680v0.680h-0.680zM14.960 11.560h0.680v0.680h-0.680zM16.320 11.560h0.680v0.680h-0.680zM0.000 12.240h0.680v0.680h-0.680zM0.680 12.240h0.680v0.680h-0.680zM1.360 12.240h0.680v0.680h-0.680zM2.040 12.240h0.680v0.680h-0.680zM2.720 12.240h0.680v0.680h-0.680zM3.400 12.240h0.680v0.680h-0.680zM4.080 12.240h0.680v0.680h-0.680zM5.440 12.240h0.680v0.680h-0.680zM8.840 12.240h0.680v0.680h-0.680zM9.520 12.240h0.680v0.680h-0.680zM10.880 12.240h0.680v0.680h-0.680zM12.240 12.240h0.680v0.680h-0.680zM13.600 12.240h0.680v0.680h-0.680zM14.960 12.240h0.680v0.680h-0.680zM15.640 12.240h0.680v0.680h-0.680zM16.320 12.240h0.680v0.680h-0.680zM0.000 12.920h0.680v0.680h-0.680zM4.080 12.920h0.680v0.680h-0.680zM5.440 12.920h0.680v0.680h-0.680zM7.480 12.920h0.680v0.680h-0.680zM8.840 12.920h0.680v0.680h-0.680zM9.520 12.920h0.680v0.680h-0.680zM10.200 12.920h0.680v0.680h-0.680zM10.880 12.920h0.680v0.680h-0.680zM13.600 12.920h0.680v0.680h-0.680zM16.320 12.920h0.680v0.680h-0.680zM0.000 13.600h0.680v0.680h-0.680zM1.360 13.600h0.680v0.680h-0.680zM2.040 13.600h0.680v0.680h-0.680zM2.720 13.600h0.680v0.680h-0.680zM4.080 13.600h0.680v0.680h-0.680zM6.120 13.600h0.680v0.680h-0.680zM8.840 13.600h0.680v0.680h-0.680zM9.520 13.600h0.680v0.680h-0.680zM10.880 13.600h0.680v0.680h-0.680zM11.560 13.600h0.680v0.680h-0.680zM12.240 13.600h0.680v0.680h-0.680zM12.920 13.600h0.680v0.680h-0.680zM13.600 13.600h0.680v0.680h-0.680zM14.280 13.600h0.680v0.680h-0.680zM0.000 14.280h0.680v0.680h-0.680zM1.360 14.280h0.680v0.680h-0.680zM2.040 14.280h0.680v0.680h-0.680zM2.720 14.280h0.680v0.680h-0.680zM4.080 14.280h0.680v0.680h-0.680zM5.440 14.280h0.680v0.680h-0.680zM6.120 14.280h0.680v0.680h-0.680zM6.800 14.280h0.680v0.680h-0.680zM10.200 14.280h0.680v0.680h-0.680zM10.880 14.280h0.680v0.680h-0.680zM11.560 14.280h0.680v0.680h-0.680zM12.240 14.280h0.680v0.680h-0.680zM13.600 14.280h0.680v0.680h-0.680zM14.280 14.280h0.680v0.680h-0.680zM14.960 14.280h0.680v0.680h-0.680zM15.640 14.280h0.680v0.680h-0.680zM16.320 14.280h0.680v0.680h-0.680zM0.000 14.960h0.680v0.680h-0.680zM1.360 14.960h0.680v0.680h-0.680zM2.040 14.960h0.680v0.680h-0.680zM2.720 14.960h0.680v0.680h-0.680zM4.080 14.960h0.680v0.680h-0.680zM5.440 14.960h0.680v0.680h-0.680zM6.120 14.960h0.680v0.680h-0.680zM9.520 14.960h0.680v0.680h-0.680zM10.200 14.960h0.680v0.680h-0.680zM10.880 14.960h0.680v0.680h-0.680zM11.560 14.960h0.680v0.680h-0.680zM12.240 14.960h0.680v0.680h-0.680zM13.600 14.960h0.680v0.680h-0.680zM14.960 14.960h0.680v0.680h-0.680zM15.640 14.960h0.680v0.680h-0.680zM0.000 15.640h0.680v0.680h-0.680zM4.080 15.640h0.680v0.680h-0.680zM6.800 15.640h0.680v0.680h-0.680zM7.480 15.640h0.680v0.680h-0.680zM8.160 15.640h0.680v0.680h-0.680zM8.840 15.640h0.680v0.680h-0.680zM9.520 15.640h0.680v0.680h-0.680zM13.600 15.640h0.680v0.680h-0.680zM14.960 15.640h0.680v0.680h-0.680zM0.000 16.320h0.680v0.680h-0.680zM0.680 16.320h0.680v0.680h-0.680zM1.360 16.320h0.680v0.680h-0.680zM2.040 16.320h0.680v0.680h-0.680zM2.720 16.320h0.680v0.680h-0.680zM3.400 16.320h0.680v0.680h-0.680zM4.080 16.320h0.680v0.680h-0.680zM5.440 16.320h0.680v0.680h-0.680zM6.120 16.320h0.680v0.680h-0.680zM6.800 16.320h0.680v0.680h-0.680zM7.480 16.320h0.680v0.680h-0.680zM11.560 16.320h0.680v0.680h-0.680zM12.240 16.320h0.680v0.680h-0.680zM12.920 16.320h0.680v0.680h-0.680zM13.600 16.320h0.680v0.680h-0.680zM14.280 16.320h0.680v0.680h-0.680zM14.960 16.320h0.680v0.680h-0.680zM15.640 16.320h0.680v0.680h-0.680zM16.320 16.320h0.680v0.680h-0.680z" transform="translate(60.5 7)" fill="#1F2D45"/>
+        <text class="lv-texto" x="69" y="30" font-size="2" font-weight="600" letter-spacing="0.12" text-anchor="middle" fill="#566F90">ESCANÉAME</text>
+        <text class="lv-texto" x="6" y="50" font-size="2.3" fill="#56657C">Lo que el levante trae, Levanter lo mide.</text>
+        <text class="lv-palabra" x="79" y="50.4" font-size="5" text-anchor="end" fill="#566F90">levanter</text>
+    </svg></div>
+<p class="small" style="text-align:center;margin-top:-2pt">Figura 5. Tarjeta de visita (anverso y reverso). El correo y la web son de ejemplo.</p></div>
 <h3>2º) El merchandising</h3>
-<p>Levanter no tiene tienda física: vende online y en persona. El merchandising se aplica en: un <b>stand portátil</b> para ferias (Feria de la Ciencia, ferias de emprendimiento y de piscinas) con roll-up, una <b>estación de demostración funcionando</b> conectada a una pantalla con el panel en tiempo real y un cubo de agua donde el público puede cambiar el pH; <b>expositores pequeños</b> con folletos y una estación de muestra en las tiendas de piscinas colaboradoras; y la <b>web</b> como escaparate, con fotos reales, vídeo y panel de demostración en vivo.</p>
+<p>Levanter no tiene tienda física: vende online y en persona. El merchandising se aplica en: una <b>estación de demostración funcionando</b>, que se lleva a las visitas a colegios y comunidades, conectada a una pantalla con el panel en tiempo real y un cubo de agua donde se puede cambiar el pH para ver cómo reacciona; <b>expositores pequeños</b> con folletos y una estación de muestra en las tiendas de piscinas colaboradoras; y la <b>web</b> como escaparate, con fotos reales, vídeo y panel de demostración en vivo. Un <b>stand con roll-up</b> para ferias queda como idea a futuro.</p>
 <h3>3º) Promoción de ventas</h3>
 <p><b>Prueba gratuita de 30 días</b> para centros educativos (si no les convence, la devuelven); <b>sorteo de una estación</b> entre los colegios que participen en los talleres; <b>regalo de una sonda de repuesto</b> por la compra de un Pack Comunidad durante la pre-temporada; <b>3 meses de Pro gratis</b> con cada estación; y código descuento del 10 % para seguidores en redes durante el lanzamiento.</p>
 <h3>4º) Fidelización</h3>
 <p><b>Programa «Amigos de Levanter»</b>: por cada cliente recomendado que compre, el cliente que recomienda recibe 6 meses de Pro gratis o una sonda de repuesto; <b>descuento del 20 % en repuestos</b> y recalibraciones para clientes; <b>recordatorios automáticos</b> de mantenimiento y calibración en el panel; boletín trimestral con consejos de calidad del aire y del agua; y prioridad para probar las nuevas funciones.</p>
 <h3>5º) Relaciones públicas</h3>
-<p>Patrocinio de una <b>Feria de la Ciencia escolar</b> del Campo de Gibraltar con un premio al mejor proyecto ambiental; colaboración en <b>jornadas de limpieza de playas</b> del Estrecho midiendo en directo la calidad del agua; <b>donación de una estación</b> a un colegio público por cada 20 vendidas; y publicación de un <b>mapa abierto</b> de calidad del aire de la zona con los datos que los clientes decidan compartir.</p>
+<p>La acción principal y viable desde ya son las <b>jornadas de limpieza de playas</b> del Estrecho y del Campo de Gibraltar: además de recoger residuos, se lleva una estación Levanter para <b>tomar valores del agua y del aire en directo</b> (pH, temperatura, turbidez, partículas…), se explican los datos a los voluntarios y se publican en redes y en la web. Da visibilidad a la marca, genera datos reales para enseñar a los clientes y encaja con los valores del proyecto.</p>
+<p>Como <b>proyectos a futuro</b>, solo si la empresa llega a tener ingresos (en esta fase Levanter es un proyecto y no puede patrocinar ni montar stands): presentar Levanter en ferias de ciencia y tecnología como <b>Diverciencia</b> (Algeciras), <b>ROByCAD</b> o <b>FANTEC</b>, en las que el fundador participó como estudiante (aunque se dirigen sobre todo al alumnado de ESO, algunas tienen puestos para adultos) y patrocinar en ellas un premio al mejor proyecto ambiental; <b>donar una estación</b> a un colegio público por cada 20 vendidas; y publicar un <b>mapa abierto</b> de calidad del aire de la zona con los datos que los clientes decidan compartir.</p>
 <h3>6º) Venta directa</h3>
 <p>Al principio vende el <b>propio fundador</b>. Sus actividades: <b>informar</b> (demostraciones en colegios, juntas de vecinos y reuniones con administradores de fincas), <b>persuadir</b> (mostrar datos reales de las instalaciones piloto y el ahorro frente a medir a mano), <b>cerrar la venta</b> con presupuesto en el momento y <b>recoger información</b> (necesidades, objeciones, sugerencias) que se registra en una hoja de seguimiento de clientes (CRM sencillo). Más adelante, las empresas de mantenimiento de piscinas actuarán como vendedores a comisión.</p>
 
 <h2>5. Distribución y plan de atención al cliente</h2>
 <h3>El canal de distribución</h3>
 <ul>
-  <li><b>a) Canal directo (principal):</b> Levanter es fabricante (monta, calibra y programa las estaciones) y vende directamente al cliente final a través de su <b>página web con tienda online</b>, por <b>venta personal</b> (visitas a colegios, comunidades y ayuntamientos) y en ferias. Esto permite precios bajos (sin intermediarios) y trato cercano.</li>
+  <li><b>a) Canal directo (principal):</b> Levanter es fabricante (monta, calibra y programa las estaciones) y vende directamente al cliente final a través de su <b>página web con tienda online</b>, y por <b>venta personal</b> (visitas a colegios, comunidades y ayuntamientos). Esto permite precios bajos (sin intermediarios) y trato cercano.</li>
   <li><b>b) Canal indirecto (corto):</b> venta a través de <b>minoristas</b>: tiendas de piscinas y de riego de la zona y <b>empresas de mantenimiento de piscinas</b>, que revenden e instalan la estación con un margen del 15–20 %. Para colegios, a través de <b>distribuidores de material educativo</b>. No se usarán mayoristas al principio.</li>
   <li><b>c) Nuevas formas de distribución:</b> venta en <b>marketplaces</b> (Amazon) para llegar a toda España, venta por <b>correo electrónico y teléfono/WhatsApp</b> con presupuesto personalizado y participación en <b>contratos menores</b> de las administraciones. La <b>franquicia no tiene sentido</b> en esta fase porque no hay tienda física que replicar.</li>
 </ul>
@@ -241,28 +325,28 @@
 <h3>Estrategia de posicionamiento calidad-precio</h3>
 <p>Levanter se posiciona como un producto de <b>calidad media-alta a precio bajo</b>: por 99–149 € ofrece lo que la competencia vende por 180–300 € midiendo una sola cosa, o por más de 1.500 € en equipos profesionales. Como muestra el mapa de posicionamiento (figura 1), ocupa un hueco libre del mercado, el de buena calidad a precio bajo, frente a Kunak, Libelium y YSI (calidad y precio muy altos), Aranet, Airthings, IQAir y Blue Connect (calidad alta, precio medio-alto y un solo medio) y los medidores portátiles y tiras reactivas (baratos pero manuales). Queremos que el cliente perciba tranquilidad, control y una compra inteligente, y reforzaremos la calidad percibida con un diseño cuidado, certificado de calibración, garantía y testimonios de clientes piloto.</p>
 <h3>El producto</h3>
-<p>El producto básico es saber en todo momento si el agua y el aire son saludables y enterarse a tiempo de los problemas, para cuidar la salud y cumplir la normativa. El producto formal es una estación modular en tres configuraciones (Aula, Piscina y Completo) con caja estanca, cabezal sumergible, sensores calibrados de agua y aire, envase de cartón reciclado y panel web gratuito, bajo la marca Levanter, cuyo logotipo une líneas de viento y una ola y cuyo eslogan es <i>«Tu agua y tu aire, siempre bajo control»</i>. El producto ampliado incluye instalación, garantía de 3 años, recalibración el primer año, envío gratuito, pago fraccionado y suscripción Pro con informes para inspecciones. Sus sustitutivos son las tiras reactivas, los medidores portátiles y los equipos de un solo medio, y sus complementarios las sondas y soluciones de calibración y los sistemas de ventilación y dosificación. Está en la fase de <b>introducción (producto incógnita)</b>, por lo que la estrategia es darlo a conocer con pilotos, precios de lanzamiento y demostraciones, diferenciándolo por medir agua y aire sin cuotas, con datos propiedad del cliente y soporte local, e incorporando servicios como alertas, informes y talleres. El diseño modular permitirá alargar su vida con nuevos sensores, batería solar e inteligencia artificial.</p>
+<p>El producto básico es saber en todo momento si el agua y el aire son saludables y enterarse a tiempo de los problemas, para cuidar la salud y cumplir la normativa. El producto formal es una estación modular en tres configuraciones (Aula, Piscina y Completo) con caja estanca, cabezal sumergible, sensores calibrados de agua y aire, envase de cartón reciclado y panel web gratuito, bajo la marca Levanter, con un logotipo en minúsculas acompañado del lema <i>«Mide lo invisible»</i>, una identidad visual que hace un guiño a Algeciras y al Campo de Gibraltar y el eslogan <i>«Lo que el levante trae, Levanter lo mide»</i>. El producto ampliado incluye instalación, garantía de 3 años, recalibración el primer año, envío gratuito, pago fraccionado y suscripción Pro con informes para inspecciones. Sus sustitutivos son las tiras reactivas, los medidores portátiles y los equipos de un solo medio, y sus complementarios las sondas y soluciones de calibración y los sistemas de ventilación y dosificación. Está en la fase de <b>introducción (producto incógnita)</b>, por lo que la estrategia es darlo a conocer con pilotos, precios de lanzamiento y demostraciones, diferenciándolo por medir agua y aire sin cuotas, con datos propiedad del cliente y soporte local, e incorporando servicios como alertas, informes y talleres. El diseño modular permitirá alargar su vida con nuevos sensores, batería solar e inteligencia artificial.</p>
 <h3>Estrategia de precios</h3>
-<p>El precio se fija <b>según la competencia y lo que el cliente está dispuesto a pagar</b>, cubriendo siempre los costes. Usamos una estrategia de <b>penetración</b>, con el Kit Aula a 99 € como producto gancho y un precio de lanzamiento de 119 € en el Kit Piscina; <b>precios psicológicos</b> (99, 139, 149, 19 € y 3,99 €/mes); <b>discriminación</b> con un 15 % de descuento para centros públicos y ONG; un <b>precio de prestigio</b> de 199 € para la versión Pro Calibrada; <b>descuentos</b> por volumen, pronto pago y campañas de pre-temporada de piscinas y vuelta al cole; <b>packs</b> (Pack Comunidad a 179 € y Pack Centro a 279 €) y un modelo de <b>precio en dos partes</b>: la estación más la suscripción Pro opcional. La promoción combina web con tienda y demo en vivo, redes sociales, mailing a colegios y administradores de fincas, buzoneo en urbanizaciones, prensa local, ferias con una estación de demostración, prueba gratuita de 30 días, un programa de recomendación, patrocinio de ferias de ciencia y jornadas de limpieza de playas, y venta directa del fundador.</p>
+<p>El precio se fija <b>según la competencia y lo que el cliente está dispuesto a pagar</b>, cubriendo siempre los costes. Usamos una estrategia de <b>penetración</b>, con el Kit Aula a 99 € como producto gancho y un precio de lanzamiento de 119 € en el Kit Piscina; <b>precios psicológicos</b> (99, 139, 149, 19 € y 3,99 €/mes); <b>discriminación</b> con un 15 % de descuento para centros públicos y ONG; un <b>precio de prestigio</b> de 199 € para la versión Pro Calibrada; <b>descuentos</b> por volumen, pronto pago y campañas de pre-temporada de piscinas y vuelta al cole; <b>packs</b> (Pack Comunidad a 179 € y Pack Centro a 279 €) y un modelo de <b>precio en dos partes</b>: la estación más la suscripción Pro opcional. La promoción combina web con tienda y demo en vivo, redes sociales, mailing a colegios y administradores de fincas, buzoneo en urbanizaciones, prensa local, demostraciones con una estación funcionando, prueba gratuita de 30 días, un programa de recomendación, jornadas de limpieza de playas en las que se miden el agua y el aire en directo y venta directa del fundador; la presencia en ferias de ciencia y tecnología queda como proyecto a futuro.</p>
 <h3>Distribución</h3>
-<p>Levanter usará principalmente el <b>canal directo</b>: fabrica las estaciones y las vende al cliente final por su tienda online, en visitas personales y en ferias. Lo complementa con un <b>canal indirecto corto</b> a través de tiendas de piscinas, empresas de mantenimiento que revenden e instalan con un margen del 15–20 % y distribuidores de material educativo, y con nuevas formas de venta como Amazon, el correo electrónico, el teléfono y WhatsApp y los contratos menores públicos. No se plantea la franquicia en esta fase.</p>
+<p>Levanter usará principalmente el <b>canal directo</b>: fabrica las estaciones y las vende al cliente final por su tienda online y en visitas personales. Lo complementa con un <b>canal indirecto corto</b> a través de tiendas de piscinas, empresas de mantenimiento que revenden e instalan con un margen del 15–20 % y distribuidores de material educativo, y con nuevas formas de venta como Amazon, el correo electrónico, el teléfono y WhatsApp y los contratos menores públicos. No se plantea la franquicia en esta fase.</p>
 <h3>Atención al cliente</h3>
 <p>La atención al cliente la realiza el fundador de lunes a viernes, y también los sábados en temporada de piscinas, por teléfono, WhatsApp, correo y la pestaña «Soporte» de la web, registrando cada consulta como incidencia numerada en el panel. Las reclamaciones se contestan por escrito en menos de 48 horas y siempre está disponible la hoja oficial de reclamaciones; las sugerencias se revisan cada mes. Ofrecemos garantía de 3 años, 14 días de desistimiento, comprobación técnica de cada devolución y servicios postventa de diagnóstico remoto, recalibración, repuestos y actualizaciones. Enviamos encuestas de satisfacción al mes de la instalación y cada año, y transmitimos la orientación al cliente con un manual de bienvenida y reuniones mensuales: responder rápido, explicar sin tecnicismos y resolver a la primera.</p>
 
 <!-- ===== ANEXO: FOLLETO ===== -->
 <div class="flyer">
   <div class="top">
-    <svg width="270" height="81" viewBox="0 0 300 90" xmlns="http://www.w3.org/2000/svg" font-family="Calibri, Arial, sans-serif">
-      <circle cx="45" cy="45" r="38" fill="none" stroke="#fff" stroke-width="2"/>
-      <path d="M20 30 Q34 24 48 30 T70 30" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-      <path d="M24 39 Q36 34 48 39 T66 38" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".85"/>
-      <path d="M30 47 Q40 43 50 47" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".7"/>
-      <path d="M14 64 Q25 56 36 64 T58 64 T78 62" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <text x="96" y="47" font-size="31" font-weight="bold" fill="#fff" letter-spacing="1.5">LEVANTER</text>
-      <text x="98" y="66" font-size="11.5" fill="#fff" letter-spacing=".6">WATER &amp; AIR MONITORING</text>
+    <svg height="70" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="levanter, Mide lo invisible" viewBox="-9.88 -107.88 418.14 143.26">
+        
+        <rect class="lv-fondo" fill="none" x="-9.88" y="-107.88" width="418.14" height="143.26"/>
+        <g class="lv-contenido">
+        <text class="lv-palabra" x="0" y="0" font-size="100" fill="#A8E2E4">levanter</text>
+        <text class="lv-lema" font-size="17" fill="#A8E2E4"><tspan x="304.4114990234375" y="-42">MIDE</tspan><tspan x="304.4114990234375" y="-21">LO</tspan><tspan x="304.4114990234375" y="0">INVISIBLE</tspan></text>
+    </g>
     </svg>
     <div class="claim">¿Cómo está el aire de tu aula?<br>¿Y el agua de tu piscina?</div>
     <div class="subc">Compruébalo desde el móvil, en tiempo real, las 24 horas. Sin tiras, sin apuntes en papel, sin sustos.</div>
+    <svg class="penon" viewBox="0 20 1000 147" preserveAspectRatio="none" height="50" aria-hidden="true"><circle cx="520" cy="70" r="40" fill="#E8673A"/><path d="M0 167 L0 160 L30 155 L40 140 L52 130 L62 121 L72 98 L84 80 L100 70 L125 66 L145 68 L165 77 L190 83 L208 93 L230 89 L255 81 L300 81 L350 80 L385 76 L415 76 L440 86 L465 89 L500 79 L530 73 L550 71 L575 73 L615 76 L640 77 L665 92 L700 110 L730 130 L760 138 L790 143 L840 148 L900 150 L960 154 L1000 157 L1000 167 Z" fill="#4D6584"/></svg>
   </div>
   <div class="mid">
     <h3 style="margin-top:0">Una sola estación. Agua y aire. Alertas al instante.</h3>
@@ -278,7 +362,7 @@
     </ul>
     <div class="grid">
       <div class="card"><div class="nm">Kit Aula</div><div class="pr">99 €</div><div class="ds">Calidad del aire para aulas, oficinas y viviendas</div></div>
-      <div class="card" style="border-width:2pt;border-color:#1F3864"><div class="nm">Kit Piscina</div><div class="pr">139 €</div><div class="ds">Agua + aire para piscinas comunitarias y depósitos<br><b>Lanzamiento: 119 €</b></div></div>
+      <div class="card dest"><div class="nm">Kit Piscina</div><div class="pr">139 €</div><div class="ds">Agua + aire para piscinas comunitarias y depósitos</div><span class="lz">Lanzamiento: 119 €</span></div>
       <div class="card"><div class="nm">Kit Completo</div><div class="pr">149 €</div><div class="ds">Todos los sensores, para invernaderos y acuarios</div></div>
     </div>
     <h3>Así de fácil</h3>
@@ -288,15 +372,15 @@
       <div class="step"><b class="n">3</b><b>Te avisa al móvil</b> si el pH, el CO₂ o la turbidez se salen de lo recomendado.</div>
     </div>
     <div class="offer"><b>Pack Comunidad 179 €</b>: Kit Piscina + instalación + 1 año de panel Pro &nbsp;·&nbsp; <b>Colegios: prueba gratis 30 días</b> y −15 % en centros públicos</div>
-    <p style="font-size:9.5pt;color:#444;margin-top:8pt">Panel Pro opcional: 3,99 €/mes (histórico ilimitado, alertas por Telegram y correo, informes PDF). Descuentos por volumen a partir de 3 estaciones. IVA incluido.</p>
-    <p style="font-size:11pt;color:#1F3864;font-weight:bold;text-align:center;margin-top:12pt">«Tu agua y tu aire, siempre bajo control.»</p>
+    <p style="font-size:9.3pt;color:#56657C;margin-top:8pt">Panel Pro opcional: 3,99 €/mes (histórico ilimitado, alertas por Telegram y correo, informes PDF). Descuentos por volumen a partir de 3 estaciones. IVA incluido.</p>
+    <p class="eslogan">Lo que el levante trae, Levanter lo mide.</p>
   </div>
   <div class="bot">
-    <div><b>Levanter</b> · Algeciras (Cádiz) · Campo de Gibraltar<br>Instalamos en toda la zona del Estrecho · Envío gratis en Andalucía</div>
-    <div style="text-align:right">☎ 600 123 456 · WhatsApp<br>✉ hola@levanter-monitor.es<br><b>www.levanter-monitor.es</b></div>
+    <div><b>levanter</b> · Algeciras (Cádiz) · Campo de Gibraltar<br>Instalamos en toda la zona del Estrecho · Envío gratis en Andalucía</div>
+    <div style="text-align:right">hola@levanter.es<br><b>levanter.es</b></div>
   </div>
 </div>
-<p class="small" style="text-align:center">Anexo: folleto publicitario de una página. Teléfono, correo y web son de ejemplo.</p>
+<p class="small" style="text-align:center">Anexo: folleto publicitario de una página. El correo y la web son de ejemplo.</p>
 
 </body>
 </html>
